@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { LanguageSelector } from './LanguageSelector';
+import { ThemeToggle } from './ThemeToggle';
 import { useAuth } from '@/hooks/useAuth';
 import { Menu, X } from 'lucide-react';
 import { useState } from 'react';
@@ -57,6 +58,7 @@ export function Header() {
           </nav>
 
           <div className="flex items-center space-x-4">
+            <ThemeToggle />
             <LanguageSelector />
             
             {isAuthenticated ? (
