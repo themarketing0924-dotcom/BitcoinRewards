@@ -12,24 +12,46 @@ import Home from "@/pages/Home";
 import Dashboard from "@/pages/Dashboard";
 import Stores from "@/pages/Stores";
 import DailyStack from "@/pages/DailyStack";
+import Earn from "@/pages/Earn";
+import Blog from "@/pages/Blog";
+import Help from "@/pages/Help";
+import WalletBalance from "@/pages/WalletBalance";
+import WalletActivity from "@/pages/WalletActivity";
+import ProfileSettings from "@/pages/ProfileSettings";
+import LinkedCards from "@/pages/LinkedCards";
+import Taxes from "@/pages/Taxes";
 
 function Router() {
   const { isAuthenticated, isLoading } = useAuth();
 
   return (
     <Switch>
+      {/* Public routes accessible to everyone */}
+      <Route path="/earn" component={Earn} />
+      <Route path="/stores" component={Stores} />
+      <Route path="/blog" component={Blog} />
+      <Route path="/help" component={Help} />
+      
+      {/* Main route - authenticated vs non-authenticated */}
       {isLoading || !isAuthenticated ? (
         <Route path="/" component={Landing} />
       ) : (
         <>
           <Route path="/" component={Home} />
           <Route path="/dashboard" component={Dashboard} />
-          <Route path="/stores" component={Stores} />
           <Route path="/daily-stack" component={DailyStack} />
+          
+          {/* Protected wallet routes */}
+          <Route path="/wallet/balance" component={WalletBalance} />
+          <Route path="/wallet/activity" component={WalletActivity} />
+          
+          {/* Protected profile routes */}
+          <Route path="/profile/settings" component={ProfileSettings} />
+          <Route path="/profile/linked-cards" component={LinkedCards} />
+          <Route path="/profile/taxes" component={Taxes} />
         </>
       )}
-      {/* Public routes accessible to everyone */}
-      <Route path="/stores" component={Stores} />
+      
       {/* Fallback to 404 */}
       <Route component={NotFound} />
     </Switch>

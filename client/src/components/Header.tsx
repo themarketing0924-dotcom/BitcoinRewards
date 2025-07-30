@@ -25,22 +25,32 @@ export function Header() {
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex space-x-8">
-            <Link href="/stores">
-              <a className="text-muted-foreground hover:text-foreground transition-colors">
-                {t('nav.stores')}
-              </a>
+            <Link href="/earn">
+              <span className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer">
+                {t('nav.earn', 'Earn')}
+              </span>
+            </Link>
+            <Link href="/blog">
+              <span className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer">
+                {t('nav.blog', 'Blog')}
+              </span>
+            </Link>
+            <Link href="/help">
+              <span className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer">
+                {t('nav.help', 'Help')}
+              </span>
             </Link>
             {isAuthenticated && (
               <>
-                <Link href="/dashboard">
-                  <a className="text-muted-foreground hover:text-foreground transition-colors">
-                    {t('nav.dashboard')}
-                  </a>
+                <Link href="/wallet/balance">
+                  <span className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer">
+                    {t('nav.wallet', 'Wallet')}
+                  </span>
                 </Link>
-                <Link href="/daily-stack">
-                  <a className="text-muted-foreground hover:text-foreground transition-colors">
-                    {t('nav.dailyStack')}
-                  </a>
+                <Link href="/profile/settings">
+                  <span className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer">
+                    {t('nav.profile', 'Profile')}
+                  </span>
                 </Link>
               </>
             )}
@@ -53,12 +63,12 @@ export function Header() {
               <div className="flex items-center space-x-4">
                 <div className="hidden sm:flex items-center space-x-2">
                   <img
-                    src={user?.profileImageUrl || '/api/placeholder/32/32'}
-                    alt={user?.firstName || 'User'}
+                    src={(user as any)?.profileImageUrl || '/api/placeholder/32/32'}
+                    alt={(user as any)?.firstName || 'User'}
                     className="w-8 h-8 rounded-full object-cover"
                   />
                   <span className="text-sm font-medium">
-                    {user?.firstName || t('common.user')}
+                    {(user as any)?.firstName || t('common.user')}
                   </span>
                 </div>
                 <Button
@@ -103,22 +113,32 @@ export function Header() {
         {mobileMenuOpen && (
           <div className="md:hidden border-t border-border py-4">
             <nav className="flex flex-col space-y-2">
-              <Link href="/stores">
-                <a className="px-2 py-2 text-muted-foreground hover:text-foreground transition-colors">
-                  {t('nav.stores')}
-                </a>
+              <Link href="/earn">
+                <span className="px-2 py-2 text-muted-foreground hover:text-foreground transition-colors cursor-pointer block">
+                  {t('nav.earn', 'Earn')}
+                </span>
+              </Link>
+              <Link href="/blog">
+                <span className="px-2 py-2 text-muted-foreground hover:text-foreground transition-colors cursor-pointer block">
+                  {t('nav.blog', 'Blog')}
+                </span>
+              </Link>
+              <Link href="/help">
+                <span className="px-2 py-2 text-muted-foreground hover:text-foreground transition-colors cursor-pointer block">
+                  {t('nav.help', 'Help')}
+                </span>
               </Link>
               {isAuthenticated && (
                 <>
-                  <Link href="/dashboard">
-                    <a className="px-2 py-2 text-muted-foreground hover:text-foreground transition-colors">
-                      {t('nav.dashboard')}
-                    </a>
+                  <Link href="/wallet/balance">
+                    <span className="px-2 py-2 text-muted-foreground hover:text-foreground transition-colors cursor-pointer block">
+                      {t('nav.wallet', 'Wallet')}
+                    </span>
                   </Link>
-                  <Link href="/daily-stack">
-                    <a className="px-2 py-2 text-muted-foreground hover:text-foreground transition-colors">
-                      {t('nav.dailyStack')}
-                    </a>
+                  <Link href="/profile/settings">
+                    <span className="px-2 py-2 text-muted-foreground hover:text-foreground transition-colors cursor-pointer block">
+                      {t('nav.profile', 'Profile')}
+                    </span>
                   </Link>
                 </>
               )}
