@@ -17,7 +17,7 @@ import Blog from "@/pages/Blog";
 import Help from "@/pages/Help";
 import WalletBalance from "@/pages/WalletBalance";
 import WalletActivity from "@/pages/WalletActivity";
-import ProfileSettings from "@/pages/ProfileSettings";
+import ProfileSettings from "@/pages/ProfileSettingsNew";
 import LinkedCards from "@/pages/LinkedCards";
 import Taxes from "@/pages/Taxes";
 
