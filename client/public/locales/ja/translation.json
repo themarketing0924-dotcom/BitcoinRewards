@@ -1,0 +1,161 @@
+{
+  "nav": {
+    "stores": "ストア",
+    "dashboard": "ダッシュボード",
+    "dailyStack": "デイリースタック"
+  },
+  "auth": {
+    "login": "ログイン",
+    "logout": "ログアウト",
+    "signup": "サインアップ",
+    "unauthorized": "未認証",
+    "redirectingToLogin": "ログアウトしました。再度ログインします...",
+    "loginRequired": "ログインが必要",
+    "loginToEarn": "キャッシュバック報酬を獲得するにはログインしてください。"
+  },
+  "common": {
+    "loading": "読み込み中...",
+    "error": "エラー",
+    "user": "ユーザー",
+    "viewAll": "すべて表示"
+  },
+  "hero": {
+    "title": {
+      "part1": "25,000以上のトップストアで無料報酬を獲得",
+      "part2": "無料報酬を獲得"
+    },
+    "subtitle": {
+      "part1": "無料のLolliブラウザ拡張機能とモバイルアプリで",
+      "highlight": "最大30%の現金またはビットコイン",
+      "part2": "を取り戻しましょう"
+    },
+    "cta": {
+      "linkCard": "カードをリンク",
+      "addChrome": "Chromeに追加",
+      "getStarted": "開始"
+    },
+    "notInUS": "米国にいませんか？",
+    "joinWaitlist": "ウェイトリストに参加"
+  },
+  "stats": {
+    "avgReward": "平均報酬",
+    "upTo": "最大",
+    "maxReward": "現金またはビットコインでの報酬",
+    "topStores": "トップストア"
+  },
+  "partners": {
+    "title": "25,000以上のトップストアから最大30%のキャッシュバック！",
+    "description": "どのように？あなたが買い物をするとストアが私たちに支払います。チェックアウトが完了すると、ストアが私たちに支払い、私たちがあなたに支払い、無料のお金をあなたのLolliウォレットに送金します。",
+    "upTo": "最大"
+  },
+  "howItWorks": {
+    "title": "仕組み",
+    "subtitle": "お金を稼ぐのは簡単です！",
+    "step1": {
+      "title": "Lolliを無料で入手。",
+      "description": "App StoreとGoogle Play StoreからLolliをダウンロードしてください。"
+    },
+    "step2": {
+      "title": "アプリで買い物。",
+      "description": "コーヒーを注文し、旅行を予約し、アプリを通じて買い物をしてください。"
+    },
+    "step3": {
+      "title": "お金を稼ぐ。",
+      "description": "Lolliでチェックアウトすると無料のビットコインまたは現金を獲得できます。"
+    }
+  },
+  "dailyStack": {
+    "title": "デイリースタック",
+    "subtitle": "もっと欲しいですか？100ドル以上はいかがですか？",
+    "description": "モバイルアプリでデイリースタックをプレイして、毎日最大100ドル以上を獲得するチャンスを得ましょう！",
+    "playNow": "今すぐプレイ",
+    "playing": "プレイ中...",
+    "revealing": "公開中...",
+    "congratulations": "おめでとうございます！",
+    "wonAmount": "${{amount}}を獲得しました！",
+    "alreadyPlayed": "今日はすでにプレイしました！",
+    "comeBackTomorrow": "明日また来て、別の勝利のチャンスを得てください。",
+    "resetsAt": "深夜にリセット",
+    "readyToPlay": "今日のデイリースタックをプレイする準備はできていますか？",
+    "dailyReward": "デイリースタック報酬",
+    "totalWinnings": "総獲得額",
+    "fromDailyStack": "デイリースタックから",
+    "daysPlayed": "プレイ日数",
+    "consecutiveDays": "総日数",
+    "avgWinning": "平均獲得額",
+    "perPlay": "プレイあたり",
+    "recentWinnings": "最近の獲得額",
+    "noWinningsYet": "まだ獲得額がありません。最初のデイリースタックをプレイしてください！",
+    "landing": {
+      "title": "デイリースタックをプレイ",
+      "question": "もっと欲しいですか？100ドル以上はいかがですか？",
+      "description": "モバイルアプリでデイリースタックをプレイして、毎日最大100ドル以上を獲得するチャンスを得ましょう！",
+      "cta": "開始"
+    }
+  },
+  "press": {
+    "title": "Lolliユーザーが大きく稼いでいます！今日参加しましょう！",
+    "subtitle": "すでに稼いでいる何千人ものユーザーに参加しましょう。",
+    "asSeenOn": "掲載メディア"
+  },
+  "stores": {
+    "title": "パートナーストア",
+    "subtitle": "25,000以上のストアで買い物をして、すべての購入でキャッシュバックを獲得しましょう。",
+    "searchPlaceholder": "ストアを検索...",
+    "allCategories": "すべてのカテゴリ",
+    "featured": "おすすめ",
+    "upTo": "最大",
+    "maxCashback": "最大キャッシュバック",
+    "earn": "獲得",
+    "allStores": "すべてのストア",
+    "noStoresFound": "条件に一致するストアが見つかりませんでした。",
+    "purchaseSuccess": "購入成功！",
+    "cashbackAdded": "キャッシュバックがアカウントに追加されました。"
+  },
+  "home": {
+    "welcome": "お帰りなさい、{{name}}さん！",
+    "subtitle": "こちらがあなたの収益概要と最新の機会です。",
+    "quickActions": "クイックアクション",
+    "browseStores": "ストアを閲覧",
+    "viewEarnings": "収益を表示",
+    "playDailyStack": "デイリースタックをプレイ",
+    "featuredStores": "おすすめストア"
+  },
+  "dashboard": {
+    "title": "ダッシュボード",
+    "subtitle": "収益と取引履歴を追跡します。",
+    "totalEarnings": "総収益",
+    "allTime": "全期間",
+    "monthlyEarnings": "月間収益",
+    "last30Days": "過去30日間",
+    "transactions": "取引",
+    "totalTransactions": "総取引数",
+    "availableBalance": "利用可能残高",
+    "readyToWithdraw": "出金または使用準備完了",
+    "transactionHistory": "取引履歴",
+    "noTransactions": "まだ取引がありません。買い物を始めてキャッシュバックを獲得しましょう！",
+    "completed": "完了",
+    "pending": "保留中",
+    "failed": "失敗",
+    "transactionTypes": {
+      "purchase": "購入",
+      "cashback": "キャッシュバック",
+      "referral": "紹介ボーナス",
+      "daily_stack": "デイリースタック",
+      "withdrawal": "出金"
+    }
+  },
+  "footer": {
+    "description": "25,000以上のストアで最大30%のキャッシュバックを獲得。",
+    "company": "会社",
+    "blog": "ブログ",
+    "help": "ヘルプ",
+    "contact": "お問い合わせ",
+    "legal": "法的事項",
+    "terms": "利用規約",
+    "privacy": "プライバシーポリシー",
+    "cookies": "クッキーポリシー",
+    "downloadApp": "アプリをダウンロード",
+    "allRightsReserved": "全著作権所有。"
+  }
+}

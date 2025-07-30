@@ -1,0 +1,161 @@
+{
+  "nav": {
+    "stores": "Geschäfte",
+    "dashboard": "Dashboard",
+    "dailyStack": "Täglicher Stapel"
+  },
+  "auth": {
+    "login": "Anmelden",
+    "logout": "Abmelden",
+    "signup": "Registrieren",
+    "unauthorized": "Nicht autorisiert",
+    "redirectingToLogin": "Sie sind abgemeldet. Melde Sie wieder an...",
+    "loginRequired": "Anmeldung Erforderlich",
+    "loginToEarn": "Bitte melden Sie sich an, um Cashback-Belohnungen zu verdienen."
+  },
+  "common": {
+    "loading": "Lädt...",
+    "error": "Fehler",
+    "user": "Benutzer",
+    "viewAll": "Alle Anzeigen"
+  },
+  "hero": {
+    "title": {
+      "part1": "Verdienen Sie kostenlose Belohnungen in über 25.000 Top-Shops",
+      "part2": "Erhalten Sie kostenlose Belohnungen"
+    },
+    "subtitle": {
+      "part1": "Erhalten Sie bis zu",
+      "highlight": "30% zurück in bar oder Bitcoin",
+      "part2": "mit der kostenlosen Lolli Browser-Erweiterung und mobilen App"
+    },
+    "cta": {
+      "linkCard": "Meine Karte Verknüpfen",
+      "addChrome": "Zu Chrome Hinzufügen",
+      "getStarted": "Loslegen"
+    },
+    "notInUS": "Nicht in den USA?",
+    "joinWaitlist": "Warteliste Beitreten"
+  },
+  "stats": {
+    "avgReward": "Durchschnittliche Belohnungen",
+    "upTo": "Bis zu",
+    "maxReward": "Belohnungen in bar oder Bitcoin",
+    "topStores": "Top-Shops"
+  },
+  "partners": {
+    "title": "Bis zu 30% zurück von über 25.000 Top-Shops!",
+    "description": "Wie? Geschäfte bezahlen uns, wenn Sie einkaufen. Sobald Sie zur Kasse gehen, bezahlen die Geschäfte uns und wir bezahlen Sie, indem wir kostenloses Geld an Ihr Lolli-Wallet senden.",
+    "upTo": "Bis zu"
+  },
+  "howItWorks": {
+    "title": "So Funktioniert Es",
+    "subtitle": "Geld verdienen ist einfach!",
+    "step1": {
+      "title": "Holen Sie sich Lolli kostenlos.",
+      "description": "Laden Sie Lolli aus dem App Store und Google Play Store herunter."
+    },
+    "step2": {
+      "title": "Kaufen Sie in der App ein.",
+      "description": "Bestellen Sie Kaffee, buchen Sie Reisen und kaufen Sie über die App ein."
+    },
+    "step3": {
+      "title": "Verdienen Sie Geld.",
+      "description": "Verdienen Sie kostenloses Bitcoin oder Bargeld, wenn Sie mit Lolli bezahlen."
+    }
+  },
+  "dailyStack": {
+    "title": "Täglicher Stapel",
+    "subtitle": "Wollen Sie mehr? Wie wäre es mit 100$+?",
+    "description": "Spielen Sie den Täglichen Stapel in unserer mobilen App für die Chance, täglich bis zu 100$+ zu gewinnen!",
+    "playNow": "Jetzt Spielen",
+    "playing": "Spielen...",
+    "revealing": "Aufdecken...",
+    "congratulations": "Glückwunsch!",
+    "wonAmount": "Sie haben {{amount}}$ gewonnen!",
+    "alreadyPlayed": "Sie haben heute bereits gespielt!",
+    "comeBackTomorrow": "Kommen Sie morgen wieder für eine weitere Gewinnchance.",
+    "resetsAt": "Setzt um Mitternacht zurück",
+    "readyToPlay": "Bereit, den heutigen Täglichen Stapel zu spielen?",
+    "dailyReward": "Tägliche Stapel-Belohnung",
+    "totalWinnings": "Gesamtgewinne",
+    "fromDailyStack": "Vom Täglichen Stapel",
+    "daysPlayed": "Gespielte Tage",
+    "consecutiveDays": "Gesamttage",
+    "avgWinning": "Durchschnittlicher Gewinn",
+    "perPlay": "Pro Spiel",
+    "recentWinnings": "Aktuelle Gewinne",
+    "noWinningsYet": "Noch keine Gewinne. Spielen Sie Ihren ersten Täglichen Stapel!",
+    "landing": {
+      "title": "Spielen Sie den Täglichen Stapel",
+      "question": "Wollen Sie mehr? Wie wäre es mit 100$+?",
+      "description": "Spielen Sie den Täglichen Stapel in unserer mobilen App für die Chance, täglich bis zu 100$+ zu gewinnen!",
+      "cta": "Loslegen"
+    }
+  },
+  "press": {
+    "title": "Lolli-Benutzer verdienen groß! Treten Sie heute bei!",
+    "subtitle": "Schließen Sie sich Tausenden von Benutzern an, die bereits verdienen.",
+    "asSeenOn": "Wie gesehen auf"
+  },
+  "stores": {
+    "title": "Partner-Shops",
+    "subtitle": "Kaufen Sie in über 25.000 Shops ein und verdienen Sie Cashback bei jedem Kauf.",
+    "searchPlaceholder": "Shops suchen...",
+    "allCategories": "Alle Kategorien",
+    "featured": "Empfohlen",
+    "upTo": "Bis zu",
+    "maxCashback": "Maximales Cashback",
+    "earn": "Verdienen",
+    "allStores": "Alle Shops",
+    "noStoresFound": "Keine Shops gefunden, die Ihren Kriterien entsprechen.",
+    "purchaseSuccess": "Kauf Erfolgreich!",
+    "cashbackAdded": "Cashback wurde zu Ihrem Konto hinzugefügt."
+  },
+  "home": {
+    "welcome": "Willkommen zurück, {{name}}!",
+    "subtitle": "Hier ist Ihre Verdienstübersicht und die neuesten Möglichkeiten.",
+    "quickActions": "Schnelle Aktionen",
+    "browseStores": "Shops Durchsuchen",
+    "viewEarnings": "Verdienste Anzeigen",
+    "playDailyStack": "Täglichen Stapel Spielen",
+    "featuredStores": "Empfohlene Shops"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "subtitle": "Verfolgen Sie Ihre Verdienste und Transaktionshistorie.",
+    "totalEarnings": "Gesamtverdienste",
+    "allTime": "Alle Zeit",
+    "monthlyEarnings": "Monatliche Verdienste",
+    "last30Days": "Letzten 30 Tage",
+    "transactions": "Transaktionen",
+    "totalTransactions": "Gesamttransaktionen",
+    "availableBalance": "Verfügbares Guthaben",
+    "readyToWithdraw": "Bereit zum Abheben oder Ausgeben",
+    "transactionHistory": "Transaktionshistorie",
+    "noTransactions": "Noch keine Transaktionen. Beginnen Sie mit dem Einkaufen, um Cashback zu verdienen!",
+    "completed": "Abgeschlossen",
+    "pending": "Ausstehend",
+    "failed": "Fehlgeschlagen",
+    "transactionTypes": {
+      "purchase": "Kauf",
+      "cashback": "Cashback",
+      "referral": "Empfehlungsbonus",
+      "daily_stack": "Täglicher Stapel",
+      "withdrawal": "Abhebung"
+    }
+  },
+  "footer": {
+    "description": "Erhalten Sie bis zu 30% Cashback in über 25.000 Shops.",
+    "company": "Unternehmen",
+    "blog": "Blog",
+    "help": "Hilfe",
+    "contact": "Kontakt",
+    "legal": "Rechtliches",
+    "terms": "Nutzungsbedingungen",
+    "privacy": "Datenschutzrichtlinie",
+    "cookies": "Cookie-Richtlinie",
+    "downloadApp": "App Herunterladen",
+    "allRightsReserved": "Alle Rechte vorbehalten."
+  }
+}

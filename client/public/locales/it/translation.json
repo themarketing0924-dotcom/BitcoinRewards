@@ -1,0 +1,161 @@
+{
+  "nav": {
+    "stores": "Negozi",
+    "dashboard": "Dashboard",
+    "dailyStack": "Stack Giornaliero"
+  },
+  "auth": {
+    "login": "Accedi",
+    "logout": "Esci",
+    "signup": "Registrati",
+    "unauthorized": "Non autorizzato",
+    "redirectingToLogin": "Sei stato disconnesso. Accesso in corso...",
+    "loginRequired": "Accesso Richiesto",
+    "loginToEarn": "Effettua l'accesso per iniziare a guadagnare ricompense cashback."
+  },
+  "common": {
+    "loading": "Caricamento...",
+    "error": "Errore",
+    "user": "Utente",
+    "viewAll": "Visualizza Tutto"
+  },
+  "hero": {
+    "title": {
+      "part1": "Guadagna ricompense gratuite in oltre 25.000 negozi principali",
+      "part2": "Ottieni ricompense gratuite"
+    },
+    "subtitle": {
+      "part1": "Ottieni fino al",
+      "highlight": "30% indietro in contanti o bitcoin",
+      "part2": "con l'estensione gratuita del browser Lolli e l'app mobile"
+    },
+    "cta": {
+      "linkCard": "Collega la Mia Carta",
+      "addChrome": "Aggiungi a Chrome",
+      "getStarted": "Inizia"
+    },
+    "notInUS": "Non negli Stati Uniti?",
+    "joinWaitlist": "Unisciti alla Lista d'Attesa"
+  },
+  "stats": {
+    "avgReward": "Ricompense medie",
+    "upTo": "Fino al",
+    "maxReward": "Ricompense in contanti o bitcoin",
+    "topStores": "Negozi principali"
+  },
+  "partners": {
+    "title": "Fino al 30% indietro da oltre 25.000 negozi principali!",
+    "description": "Come? I negozi ci pagano quando acquisti. Una volta completato l'acquisto, i negozi ci pagano e noi paghiamo te, inviando denaro gratuito al tuo portafoglio Lolli.",
+    "upTo": "Fino al"
+  },
+  "howItWorks": {
+    "title": "Come Funziona",
+    "subtitle": "Guadagnare denaro è facile!",
+    "step1": {
+      "title": "Ottieni Lolli gratuitamente.",
+      "description": "Scarica Lolli dall'App Store e Google Play Store."
+    },
+    "step2": {
+      "title": "Acquista nell'app.",
+      "description": "Ordina caffè, prenota viaggi e acquista tramite l'app."
+    },
+    "step3": {
+      "title": "Guadagna denaro.",
+      "description": "Guadagna bitcoin gratuiti o contanti quando paghi con Lolli."
+    }
+  },
+  "dailyStack": {
+    "title": "Stack Giornaliero",
+    "subtitle": "Vuoi di più? Che ne dici di $100+?",
+    "description": "Gioca al Daily Stack nella nostra app mobile per avere la possibilità di vincere fino a $100+ ogni giorno!",
+    "playNow": "Gioca Ora",
+    "playing": "Giocando...",
+    "revealing": "Rivelando...",
+    "congratulations": "Congratulazioni!",
+    "wonAmount": "Hai vinto ${{amount}}!",
+    "alreadyPlayed": "Hai già giocato oggi!",
+    "comeBackTomorrow": "Torna domani per un'altra possibilità di vincere.",
+    "resetsAt": "Si resetta a mezzanotte",
+    "readyToPlay": "Pronto a giocare il Daily Stack di oggi?",
+    "dailyReward": "Ricompensa Daily Stack",
+    "totalWinnings": "Vincite Totali",
+    "fromDailyStack": "Dal Daily Stack",
+    "daysPlayed": "Giorni Giocati",
+    "consecutiveDays": "Giorni totali",
+    "avgWinning": "Vincita Media",
+    "perPlay": "Per giocata",
+    "recentWinnings": "Vincite Recenti",
+    "noWinningsYet": "Nessuna vincita ancora. Gioca il tuo primo Daily Stack!",
+    "landing": {
+      "title": "Gioca al Daily Stack",
+      "question": "Vuoi di più? Che ne dici di $100+?",
+      "description": "Gioca al Daily Stack nella nostra app mobile per avere la possibilità di vincere fino a $100+ ogni giorno!",
+      "cta": "Inizia"
+    }
+  },
+  "press": {
+    "title": "Gli utenti di Lolli stanno guadagnando molto! Unisciti oggi!",
+    "subtitle": "Unisciti a migliaia di utenti che stanno già guadagnando.",
+    "asSeenOn": "Come visto su"
+  },
+  "stores": {
+    "title": "Negozi Partner",
+    "subtitle": "Acquista in oltre 25.000 negozi e guadagna cashback su ogni acquisto.",
+    "searchPlaceholder": "Cerca negozi...",
+    "allCategories": "Tutte le Categorie",
+    "featured": "In Evidenza",
+    "upTo": "Fino al",
+    "maxCashback": "Cashback massimo",
+    "earn": "Guadagna",
+    "allStores": "Tutti i Negozi",
+    "noStoresFound": "Nessun negozio trovato che corrisponda ai tuoi criteri.",
+    "purchaseSuccess": "Acquisto Riuscito!",
+    "cashbackAdded": "Il cashback è stato aggiunto al tuo account."
+  },
+  "home": {
+    "welcome": "Bentornato, {{name}}!",
+    "subtitle": "Ecco la tua panoramica dei guadagni e le ultime opportunità.",
+    "quickActions": "Azioni Rapide",
+    "browseStores": "Sfoglia Negozi",
+    "viewEarnings": "Visualizza Guadagni",
+    "playDailyStack": "Gioca Daily Stack",
+    "featuredStores": "Negozi in Evidenza"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "subtitle": "Traccia i tuoi guadagni e la cronologia delle transazioni.",
+    "totalEarnings": "Guadagni Totali",
+    "allTime": "Di sempre",
+    "monthlyEarnings": "Guadagni Mensili",
+    "last30Days": "Ultimi 30 giorni",
+    "transactions": "Transazioni",
+    "totalTransactions": "Transazioni totali",
+    "availableBalance": "Saldo Disponibile",
+    "readyToWithdraw": "Pronto per prelevare o spendere",
+    "transactionHistory": "Cronologia Transazioni",
+    "noTransactions": "Nessuna transazione ancora. Inizia a fare acquisti per guadagnare cashback!",
+    "completed": "Completato",
+    "pending": "In sospeso",
+    "failed": "Fallito",
+    "transactionTypes": {
+      "purchase": "Acquisto",
+      "cashback": "Cashback",
+      "referral": "Bonus Referral",
+      "daily_stack": "Daily Stack",
+      "withdrawal": "Prelievo"
+    }
+  },
+  "footer": {
+    "description": "Ottieni fino al 30% di cashback in oltre 25.000 negozi.",
+    "company": "Azienda",
+    "blog": "Blog",
+    "help": "Aiuto",
+    "contact": "Contatti",
+    "legal": "Legale",
+    "terms": "Termini di Servizio",
+    "privacy": "Privacy Policy",
+    "cookies": "Cookie Policy",
+    "downloadApp": "Scarica App",
+    "allRightsReserved": "Tutti i diritti riservati."
+  }
+}

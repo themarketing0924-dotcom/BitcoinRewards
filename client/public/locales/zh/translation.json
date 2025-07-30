@@ -1,0 +1,161 @@
+{
+  "nav": {
+    "stores": "商店",
+    "dashboard": "仪表板",
+    "dailyStack": "每日叠加"
+  },
+  "auth": {
+    "login": "登录",
+    "logout": "登出",
+    "signup": "注册",
+    "unauthorized": "未授权",
+    "redirectingToLogin": "您已登出。正在重新登录...",
+    "loginRequired": "需要登录",
+    "loginToEarn": "请登录以开始获得返现奖励。"
+  },
+  "common": {
+    "loading": "加载中...",
+    "error": "错误",
+    "user": "用户",
+    "viewAll": "查看全部"
+  },
+  "hero": {
+    "title": {
+      "part1": "在25,000+顶级商店获得免费奖励",
+      "part2": "获得免费奖励"
+    },
+    "subtitle": {
+      "part1": "通过免费的Lolli浏览器扩展和手机应用获得",
+      "highlight": "高达30%的现金或比特币",
+      "part2": "返现"
+    },
+    "cta": {
+      "linkCard": "绑定我的卡",
+      "addChrome": "添加到Chrome",
+      "getStarted": "开始使用"
+    },
+    "notInUS": "不在美国？",
+    "joinWaitlist": "加入等待名单"
+  },
+  "stats": {
+    "avgReward": "平均奖励",
+    "upTo": "高达",
+    "maxReward": "现金或比特币奖励",
+    "topStores": "顶级商店"
+  },
+  "partners": {
+    "title": "从25,000+顶级商店获得高达30%返现！",
+    "description": "如何运作？当您购物时，商店会付钱给我们。一旦您结账完成，商店付钱给我们，我们付钱给您，将免费资金发送到您的Lolli钱包。",
+    "upTo": "高达"
+  },
+  "howItWorks": {
+    "title": "运作原理",
+    "subtitle": "赚钱很简单！",
+    "step1": {
+      "title": "免费获取Lolli。",
+      "description": "从App Store和Google Play商店下载Lolli。"
+    },
+    "step2": {
+      "title": "在应用中购物。",
+      "description": "通过应用订购咖啡、预订旅行和购物。"
+    },
+    "step3": {
+      "title": "赚钱。",
+      "description": "使用Lolli结账时获得免费比特币或现金。"
+    }
+  },
+  "dailyStack": {
+    "title": "每日叠加",
+    "subtitle": "想要更多？100美元+怎么样？",
+    "description": "在我们的手机应用中玩每日叠加，有机会每天赢得高达100美元+！",
+    "playNow": "立即游玩",
+    "playing": "游玩中...",
+    "revealing": "揭晓中...",
+    "congratulations": "恭喜！",
+    "wonAmount": "您赢得了${{amount}}！",
+    "alreadyPlayed": "今天已经玩过了！",
+    "comeBackTomorrow": "明天再来获得另一次获胜机会。",
+    "resetsAt": "午夜重置",
+    "readyToPlay": "准备好玩今天的每日叠加了吗？",
+    "dailyReward": "每日叠加奖励",
+    "totalWinnings": "总奖金",
+    "fromDailyStack": "来自每日叠加",
+    "daysPlayed": "游玩天数",
+    "consecutiveDays": "总天数",
+    "avgWinning": "平均奖金",
+    "perPlay": "每次游玩",
+    "recentWinnings": "最近奖金",
+    "noWinningsYet": "还没有奖金。玩您的第一次每日叠加！",
+    "landing": {
+      "title": "玩每日叠加",
+      "question": "想要更多？100美元+怎么样？",
+      "description": "在我们的手机应用中玩每日叠加，有机会每天赢得高达100美元+！",
+      "cta": "开始使用"
+    }
+  },
+  "press": {
+    "title": "Lolli用户正在大赚特赚！今天就加入！",
+    "subtitle": "加入已经在赚钱的数千名用户。",
+    "asSeenOn": "媒体报道"
+  },
+  "stores": {
+    "title": "合作商店",
+    "subtitle": "在25,000+商店购物，每次购买都能获得返现。",
+    "searchPlaceholder": "搜索商店...",
+    "allCategories": "所有类别",
+    "featured": "精选",
+    "upTo": "高达",
+    "maxCashback": "最高返现",
+    "earn": "赚取",
+    "allStores": "所有商店",
+    "noStoresFound": "未找到符合您条件的商店。",
+    "purchaseSuccess": "购买成功！",
+    "cashbackAdded": "返现已添加到您的账户。"
+  },
+  "home": {
+    "welcome": "欢迎回来，{{name}}！",
+    "subtitle": "这里是您的收益概览和最新机会。",
+    "quickActions": "快速操作",
+    "browseStores": "浏览商店",
+    "viewEarnings": "查看收益",
+    "playDailyStack": "玩每日叠加",
+    "featuredStores": "精选商店"
+  },
+  "dashboard": {
+    "title": "仪表板",
+    "subtitle": "追踪您的收益和交易历史。",
+    "totalEarnings": "总收益",
+    "allTime": "所有时间",
+    "monthlyEarnings": "月度收益",
+    "last30Days": "过去30天",
+    "transactions": "交易",
+    "totalTransactions": "总交易数",
+    "availableBalance": "可用余额",
+    "readyToWithdraw": "准备提取或消费",
+    "transactionHistory": "交易历史",
+    "noTransactions": "还没有交易。开始购物以获得返现！",
+    "completed": "已完成",
+    "pending": "待处理",
+    "failed": "失败",
+    "transactionTypes": {
+      "purchase": "购买",
+      "cashback": "返现",
+      "referral": "推荐奖金",
+      "daily_stack": "每日叠加",
+      "withdrawal": "提取"
+    }
+  },
+  "footer": {
+    "description": "在25,000+商店获得高达30%返现。",
+    "company": "公司",
+    "blog": "博客",
+    "help": "帮助",
+    "contact": "联系",
+    "legal": "法律",
+    "terms": "服务条款",
+    "privacy": "隐私政策",
+    "cookies": "Cookie政策",
+    "downloadApp": "下载应用",
+    "allRightsReserved": "版权所有。"
+  }
+}

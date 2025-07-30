@@ -1,0 +1,161 @@
+{
+  "nav": {
+    "stores": "쇼핑",
+    "dashboard": "대시보드",
+    "dailyStack": "데일리 스택"
+  },
+  "auth": {
+    "login": "로그인",
+    "logout": "로그아웃",
+    "signup": "가입하기",
+    "unauthorized": "인증되지 않음",
+    "redirectingToLogin": "로그아웃되었습니다. 다시 로그인합니다...",
+    "loginRequired": "로그인 필요",
+    "loginToEarn": "캐시백 보상을 받으려면 로그인하세요."
+  },
+  "common": {
+    "loading": "로딩 중...",
+    "error": "오류",
+    "user": "사용자",
+    "viewAll": "모두 보기"
+  },
+  "hero": {
+    "title": {
+      "part1": "25,000개 이상의 인기 매장에서",
+      "part2": "무료 보상을 받으세요"
+    },
+    "subtitle": {
+      "part1": "무료 Lolli 브라우저 확장 프로그램 및 모바일 앱을 사용하면",
+      "highlight": "최대 30%의 현금 또는 비트코인",
+      "part2": "을 돌려받을 수 있습니다"
+    },
+    "cta": {
+      "linkCard": "카드 연결하기",
+      "addChrome": "Chrome에 추가하기",
+      "getStarted": "시작하기"
+    },
+    "notInUS": "미국에 없나요?",
+    "joinWaitlist": "대기자 명단에 가입하세요"
+  },
+  "stats": {
+    "avgReward": "평균 보상",
+    "upTo": "최대",
+    "maxReward": "현금 또는 비트코인으로 보상",
+    "topStores": "최고의 매장"
+  },
+  "partners": {
+    "title": "25,000개 이상의 인기 매장에서 최대 30% 할인!",
+    "description": "어떻게요? 매장에서 쇼핑할 때 저희에게 돈을 지불합니다. 결제를 마치면 매장에서 저희에게 돈을 지불하고, 저희는 고객님에게 돈을 지불합니다. 고객님의 Lolli 지갑으로 무료 금액을 전송해 드립니다.",
+    "upTo": "최대"
+  },
+  "howItWorks": {
+    "title": "작동 원리",
+    "subtitle": "돈을 버는 것은 쉽습니다!",
+    "step1": {
+      "title": "롤리를 다운로드하세요.",
+      "description": "App Store와 Google Play Store에서 Lolli를 다운로드하세요."
+    },
+    "step2": {
+      "title": "앱에서 쇼핑하세요.",
+      "description": "앱을 통해 커피를 주문하고, 여행을 예약하고, 쇼핑을 해보세요."
+    },
+    "step3": {
+      "title": "돈을 벌어라.",
+      "description": "Lolli에서 결제하면 무료 비트코인이나 현금을 받으세요."
+    }
+  },
+  "dailyStack": {
+    "title": "데일리 스택",
+    "subtitle": "더 원하세요? 100달러 이상은 어때요?",
+    "description": "모바일 앱에서 Daily Stack을 플레이하면 매일 최대 100달러 이상을 얻을 수 있는 기회가 주어집니다!",
+    "playNow": "지금 플레이",
+    "playing": "플레이 중...",
+    "revealing": "공개 중...",
+    "congratulations": "축하합니다!",
+    "wonAmount": "${{amount}}를 획득했습니다!",
+    "alreadyPlayed": "오늘 이미 플레이했습니다!",
+    "comeBackTomorrow": "내일 다시 와서 또 다른 기회를 잡으세요.",
+    "resetsAt": "자정에 리셋됩니다",
+    "readyToPlay": "오늘의 데일리 스택을 플레이할 준비가 되셨나요?",
+    "dailyReward": "데일리 스택 보상",
+    "totalWinnings": "총 상금",
+    "fromDailyStack": "데일리 스택에서",
+    "daysPlayed": "플레이한 날",
+    "consecutiveDays": "총 일수",
+    "avgWinning": "평균 상금",
+    "perPlay": "플레이당",
+    "recentWinnings": "최근 상금",
+    "noWinningsYet": "아직 상금이 없습니다. 첫 번째 데일리 스택을 플레이하세요!",
+    "landing": {
+      "title": "데일리 스택을 플레이하세요",
+      "question": "더 원하세요? 100달러 이상은 어때요?",
+      "description": "모바일 앱에서 Daily Stack을 플레이하면 매일 최대 100달러 이상을 얻을 수 있는 기회가 주어집니다!",
+      "cta": "시작하기"
+    }
+  },
+  "press": {
+    "title": "롤리 사용자들이 큰돈을 벌고 있습니다! 지금 가입하세요!",
+    "subtitle": "이미 수익을 올리고 있는 수천 명의 사용자와 함께하세요.",
+    "asSeenOn": "언론에서 본 것처럼"
+  },
+  "stores": {
+    "title": "파트너 매장",
+    "subtitle": "25,000개 이상의 매장에서 쇼핑하고 모든 구매에서 캐시백을 받으세요.",
+    "searchPlaceholder": "매장 검색...",
+    "allCategories": "모든 카테고리",
+    "featured": "추천",
+    "upTo": "최대",
+    "maxCashback": "최대 캐시백",
+    "earn": "적립",
+    "allStores": "모든 매장",
+    "noStoresFound": "조건에 맞는 매장을 찾을 수 없습니다.",
+    "purchaseSuccess": "구매 성공!",
+    "cashbackAdded": "캐시백이 계정에 추가되었습니다."
+  },
+  "home": {
+    "welcome": "다시 오신 것을 환영합니다, {{name}}님!",
+    "subtitle": "여기 수익 개요와 최신 기회가 있습니다.",
+    "quickActions": "빠른 작업",
+    "browseStores": "매장 탐색",
+    "viewEarnings": "수익 보기",
+    "playDailyStack": "데일리 스택 플레이",
+    "featuredStores": "추천 매장"
+  },
+  "dashboard": {
+    "title": "대시보드",
+    "subtitle": "수익과 거래 내역을 추적하세요.",
+    "totalEarnings": "총 수익",
+    "allTime": "전체 기간",
+    "monthlyEarnings": "월간 수익",
+    "last30Days": "지난 30일",
+    "transactions": "거래",
+    "totalTransactions": "총 거래",
+    "availableBalance": "사용 가능 잔액",
+    "readyToWithdraw": "출금 또는 사용 준비 완료",
+    "transactionHistory": "거래 내역",
+    "noTransactions": "아직 거래가 없습니다. 쇼핑을 시작해서 캐시백을 받으세요!",
+    "completed": "완료",
+    "pending": "대기 중",
+    "failed": "실패",
+    "transactionTypes": {
+      "purchase": "구매",
+      "cashback": "캐시백",
+      "referral": "추천 보너스",
+      "daily_stack": "데일리 스택",
+      "withdrawal": "출금"
+    }
+  },
+  "footer": {
+    "description": "25,000개 이상의 매장에서 최대 30%의 캐시백을 받으세요.",
+    "company": "회사",
+    "blog": "블로그",
+    "help": "도움말",
+    "contact": "문의하기",
+    "legal": "법적 고지",
+    "terms": "이용약관",
+    "privacy": "개인정보 보호정책",
+    "cookies": "쿠키 정책",
+    "downloadApp": "앱 다운로드",
+    "allRightsReserved": "모든 권리 보유."
+  }
+}

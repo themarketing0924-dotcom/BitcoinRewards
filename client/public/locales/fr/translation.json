@@ -1,0 +1,161 @@
+{
+  "nav": {
+    "stores": "Magasins",
+    "dashboard": "Tableau de Bord",
+    "dailyStack": "Pile Quotidienne"
+  },
+  "auth": {
+    "login": "Se Connecter",
+    "logout": "Se Déconnecter",
+    "signup": "S'inscrire",
+    "unauthorized": "Non autorisé",
+    "redirectingToLogin": "Vous êtes déconnecté. Reconnexion en cours...",
+    "loginRequired": "Connexion Requise",
+    "loginToEarn": "Veuillez vous connecter pour commencer à gagner des récompenses de cashback."
+  },
+  "common": {
+    "loading": "Chargement...",
+    "error": "Erreur",
+    "user": "Utilisateur",
+    "viewAll": "Voir Tout"
+  },
+  "hero": {
+    "title": {
+      "part1": "Gagnez des récompenses gratuites dans plus de 25 000 magasins de premier plan",
+      "part2": "Obtenez des récompenses gratuites"
+    },
+    "subtitle": {
+      "part1": "Récupérez jusqu'à",
+      "highlight": "30% en espèces ou en bitcoin",
+      "part2": "avec l'extension de navigateur gratuite Lolli et l'application mobile"
+    },
+    "cta": {
+      "linkCard": "Lier Ma Carte",
+      "addChrome": "Ajouter à Chrome",
+      "getStarted": "Commencer"
+    },
+    "notInUS": "Pas aux États-Unis ?",
+    "joinWaitlist": "Rejoindre la Liste d'Attente"
+  },
+  "stats": {
+    "avgReward": "Récompenses moyennes",
+    "upTo": "Jusqu'à",
+    "maxReward": "Récompenses en espèces ou bitcoin",
+    "topStores": "Magasins de premier plan"
+  },
+  "partners": {
+    "title": "Jusqu'à 30% de remise dans plus de 25 000 magasins de premier plan !",
+    "description": "Comment ? Les magasins nous paient quand vous achetez. Une fois que vous finalisez votre achat, les magasins nous paient et nous vous payons, envoyant de l'argent gratuit dans votre portefeuille Lolli.",
+    "upTo": "Jusqu'à"
+  },
+  "howItWorks": {
+    "title": "Comment Ça Marche",
+    "subtitle": "Gagner de l'argent est facile !",
+    "step1": {
+      "title": "Obtenez Lolli gratuitement.",
+      "description": "Téléchargez Lolli depuis l'App Store et Google Play Store."
+    },
+    "step2": {
+      "title": "Achetez dans l'application.",
+      "description": "Commandez du café, réservez des voyages et achetez via l'application."
+    },
+    "step3": {
+      "title": "Gagnez de l'argent.",
+      "description": "Gagnez du bitcoin gratuit ou de l'argent quand vous payez avec Lolli."
+    }
+  },
+  "dailyStack": {
+    "title": "Pile Quotidienne",
+    "subtitle": "Vous en voulez plus ? Que diriez-vous de 100$+ ?",
+    "description": "Jouez à la Pile Quotidienne dans notre application mobile pour avoir une chance de gagner jusqu'à 100$+ chaque jour !",
+    "playNow": "Jouer Maintenant",
+    "playing": "En train de jouer...",
+    "revealing": "Révélation...",
+    "congratulations": "Félicitations !",
+    "wonAmount": "Vous avez gagné {{amount}}$ !",
+    "alreadyPlayed": "Vous avez déjà joué aujourd'hui !",
+    "comeBackTomorrow": "Revenez demain pour une autre chance de gagner.",
+    "resetsAt": "Se remet à zéro à minuit",
+    "readyToPlay": "Prêt à jouer à la Pile Quotidienne d'aujourd'hui ?",
+    "dailyReward": "Récompense de Pile Quotidienne",
+    "totalWinnings": "Gains Totaux",
+    "fromDailyStack": "De la Pile Quotidienne",
+    "daysPlayed": "Jours Joués",
+    "consecutiveDays": "Jours totaux",
+    "avgWinning": "Gain Moyen",
+    "perPlay": "Par partie",
+    "recentWinnings": "Gains Récents",
+    "noWinningsYet": "Pas encore de gains. Jouez votre première Pile Quotidienne !",
+    "landing": {
+      "title": "Jouez à la Pile Quotidienne",
+      "question": "Vous en voulez plus ? Que diriez-vous de 100$+ ?",
+      "description": "Jouez à la Pile Quotidienne dans notre application mobile pour avoir une chance de gagner jusqu'à 100$+ chaque jour !",
+      "cta": "Commencer"
+    }
+  },
+  "press": {
+    "title": "Les utilisateurs de Lolli gagnent gros ! Rejoignez-nous aujourd'hui !",
+    "subtitle": "Rejoignez des milliers d'utilisateurs qui gagnent déjà.",
+    "asSeenOn": "Comme vu sur"
+  },
+  "stores": {
+    "title": "Magasins Partenaires",
+    "subtitle": "Achetez dans plus de 25 000 magasins et gagnez du cashback sur chaque achat.",
+    "searchPlaceholder": "Rechercher des magasins...",
+    "allCategories": "Toutes les Catégories",
+    "featured": "En Vedette",
+    "upTo": "Jusqu'à",
+    "maxCashback": "Cashback maximum",
+    "earn": "Gagner",
+    "allStores": "Tous les Magasins",
+    "noStoresFound": "Aucun magasin trouvé correspondant à vos critères.",
+    "purchaseSuccess": "Achat Réussi !",
+    "cashbackAdded": "Le cashback a été ajouté à votre compte."
+  },
+  "home": {
+    "welcome": "Bon retour, {{name}} !",
+    "subtitle": "Voici votre aperçu des gains et les dernières opportunités.",
+    "quickActions": "Actions Rapides",
+    "browseStores": "Parcourir les Magasins",
+    "viewEarnings": "Voir les Gains",
+    "playDailyStack": "Jouer à la Pile Quotidienne",
+    "featuredStores": "Magasins en Vedette"
+  },
+  "dashboard": {
+    "title": "Tableau de Bord",
+    "subtitle": "Suivez vos gains et votre historique de transactions.",
+    "totalEarnings": "Gains Totaux",
+    "allTime": "Tout le temps",
+    "monthlyEarnings": "Gains Mensuels",
+    "last30Days": "30 derniers jours",
+    "transactions": "Transactions",
+    "totalTransactions": "Transactions totales",
+    "availableBalance": "Solde Disponible",
+    "readyToWithdraw": "Prêt à retirer ou dépenser",
+    "transactionHistory": "Historique des Transactions",
+    "noTransactions": "Pas encore de transactions. Commencez vos achats pour gagner du cashback !",
+    "completed": "Terminé",
+    "pending": "En attente",
+    "failed": "Échoué",
+    "transactionTypes": {
+      "purchase": "Achat",
+      "cashback": "Cashback",
+      "referral": "Bonus de Parrainage",
+      "daily_stack": "Pile Quotidienne",
+      "withdrawal": "Retrait"
+    }
+  },
+  "footer": {
+    "description": "Obtenez jusqu'à 30% de cashback dans plus de 25 000 magasins.",
+    "company": "Entreprise",
+    "blog": "Blog",
+    "help": "Aide",
+    "contact": "Contact",
+    "legal": "Légal",
+    "terms": "Conditions de Service",
+    "privacy": "Politique de Confidentialité",
+    "cookies": "Politique des Cookies",
+    "downloadApp": "Télécharger l'App",
+    "allRightsReserved": "Tous droits réservés."
+  }
+}

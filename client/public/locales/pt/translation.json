@@ -1,0 +1,161 @@
+{
+  "nav": {
+    "stores": "Lojas",
+    "dashboard": "Painel",
+    "dailyStack": "Pilha Diária"
+  },
+  "auth": {
+    "login": "Entrar",
+    "logout": "Sair",
+    "signup": "Cadastrar",
+    "unauthorized": "Não autorizado",
+    "redirectingToLogin": "Você foi desconectado. Fazendo login novamente...",
+    "loginRequired": "Login Necessário",
+    "loginToEarn": "Por favor, faça login para começar a ganhar recompensas de cashback."
+  },
+  "common": {
+    "loading": "Carregando...",
+    "error": "Erro",
+    "user": "Usuário",
+    "viewAll": "Ver Tudo"
+  },
+  "hero": {
+    "title": {
+      "part1": "Ganhe recompensas grátis em mais de 25.000 lojas principais",
+      "part2": "Obtenha recompensas grátis"
+    },
+    "subtitle": {
+      "part1": "Obtenha até",
+      "highlight": "30% de volta em dinheiro ou bitcoin",
+      "part2": "com a extensão gratuita do navegador Lolli e aplicativo móvel"
+    },
+    "cta": {
+      "linkCard": "Vincular Meu Cartão",
+      "addChrome": "Adicionar ao Chrome",
+      "getStarted": "Começar"
+    },
+    "notInUS": "Não está nos EUA?",
+    "joinWaitlist": "Entrar na Lista de Espera"
+  },
+  "stats": {
+    "avgReward": "Recompensas médias",
+    "upTo": "Até",
+    "maxReward": "Recompensas em dinheiro ou bitcoin",
+    "topStores": "Lojas principais"
+  },
+  "partners": {
+    "title": "Até 30% de volta de mais de 25.000 lojas principais!",
+    "description": "Como? As lojas nos pagam quando você compra. Assim que você finaliza a compra, as lojas nos pagam e nós pagamos você, enviando dinheiro grátis para sua carteira Lolli.",
+    "upTo": "Até"
+  },
+  "howItWorks": {
+    "title": "Como Funciona",
+    "subtitle": "Ganhar dinheiro é fácil!",
+    "step1": {
+      "title": "Obtenha o Lolli gratuitamente.",
+      "description": "Baixe o Lolli da App Store e Google Play Store."
+    },
+    "step2": {
+      "title": "Compre no aplicativo.",
+      "description": "Peça café, reserve viagens e compre através do aplicativo."
+    },
+    "step3": {
+      "title": "Ganhe dinheiro.",
+      "description": "Ganhe bitcoin grátis ou dinheiro quando pagar com Lolli."
+    }
+  },
+  "dailyStack": {
+    "title": "Pilha Diária",
+    "subtitle": "Quer mais? Que tal $100+?",
+    "description": "Jogue a Pilha Diária em nosso aplicativo móvel para ter a chance de ganhar até $100+ todos os dias!",
+    "playNow": "Jogar Agora",
+    "playing": "Jogando...",
+    "revealing": "Revelando...",
+    "congratulations": "Parabéns!",
+    "wonAmount": "Você ganhou ${{amount}}!",
+    "alreadyPlayed": "Já jogou hoje!",
+    "comeBackTomorrow": "Volte amanhã para outra chance de ganhar.",
+    "resetsAt": "Reinicia à meia-noite",
+    "readyToPlay": "Pronto para jogar a Pilha Diária de hoje?",
+    "dailyReward": "Recompensa da Pilha Diária",
+    "totalWinnings": "Ganhos Totais",
+    "fromDailyStack": "Da Pilha Diária",
+    "daysPlayed": "Dias Jogados",
+    "consecutiveDays": "Dias totais",
+    "avgWinning": "Ganho Médio",
+    "perPlay": "Por jogo",
+    "recentWinnings": "Ganhos Recentes",
+    "noWinningsYet": "Ainda não há ganhos. Jogue sua primeira Pilha Diária!",
+    "landing": {
+      "title": "Jogue a Pilha Diária",
+      "question": "Quer mais? Que tal $100+?",
+      "description": "Jogue a Pilha Diária em nosso aplicativo móvel para ter a chance de ganhar até $100+ todos os dias!",
+      "cta": "Começar"
+    }
+  },
+  "press": {
+    "title": "Usuários do Lolli estão ganhando muito! Junte-se hoje!",
+    "subtitle": "Junte-se a milhares de usuários que já estão ganhando.",
+    "asSeenOn": "Como visto em"
+  },
+  "stores": {
+    "title": "Lojas Parceiras",
+    "subtitle": "Compre em mais de 25.000 lojas e ganhe cashback em cada compra.",
+    "searchPlaceholder": "Buscar lojas...",
+    "allCategories": "Todas as Categorias",
+    "featured": "Destaque",
+    "upTo": "Até",
+    "maxCashback": "Cashback máximo",
+    "earn": "Ganhar",
+    "allStores": "Todas as Lojas",
+    "noStoresFound": "Nenhuma loja encontrada que corresponda aos seus critérios.",
+    "purchaseSuccess": "Compra Bem-sucedida!",
+    "cashbackAdded": "Cashback foi adicionado à sua conta."
+  },
+  "home": {
+    "welcome": "Bem-vindo de volta, {{name}}!",
+    "subtitle": "Aqui está sua visão geral de ganhos e as últimas oportunidades.",
+    "quickActions": "Ações Rápidas",
+    "browseStores": "Navegar Lojas",
+    "viewEarnings": "Ver Ganhos",
+    "playDailyStack": "Jogar Pilha Diária",
+    "featuredStores": "Lojas em Destaque"
+  },
+  "dashboard": {
+    "title": "Painel",
+    "subtitle": "Acompanhe seus ganhos e histórico de transações.",
+    "totalEarnings": "Ganhos Totais",
+    "allTime": "Todo o tempo",
+    "monthlyEarnings": "Ganhos Mensais",
+    "last30Days": "Últimos 30 dias",
+    "transactions": "Transações",
+    "totalTransactions": "Total de transações",
+    "availableBalance": "Saldo Disponível",
+    "readyToWithdraw": "Pronto para sacar ou gastar",
+    "transactionHistory": "Histórico de Transações",
+    "noTransactions": "Ainda não há transações. Comece a comprar para ganhar cashback!",
+    "completed": "Concluído",
+    "pending": "Pendente",
+    "failed": "Falhou",
+    "transactionTypes": {
+      "purchase": "Compra",
+      "cashback": "Cashback",
+      "referral": "Bônus de Indicação",
+      "daily_stack": "Pilha Diária",
+      "withdrawal": "Saque"
+    }
+  },
+  "footer": {
+    "description": "Obtenha até 30% de cashback em mais de 25.000 lojas.",
+    "company": "Empresa",
+    "blog": "Blog",
+    "help": "Ajuda",
+    "contact": "Contato",
+    "legal": "Legal",
+    "terms": "Termos de Serviço",
+    "privacy": "Política de Privacidade",
+    "cookies": "Política de Cookies",
+    "downloadApp": "Baixar App",
+    "allRightsReserved": "Todos os direitos reservados."
+  }
+}

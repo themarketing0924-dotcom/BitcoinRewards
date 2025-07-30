@@ -1,0 +1,161 @@
+{
+  "nav": {
+    "stores": "Tiendas",
+    "dashboard": "Panel",
+    "dailyStack": "Pila Diaria"
+  },
+  "auth": {
+    "login": "Iniciar Sesión",
+    "logout": "Cerrar Sesión",
+    "signup": "Registrarse",
+    "unauthorized": "No autorizado",
+    "redirectingToLogin": "Has cerrado sesión. Iniciando sesión de nuevo...",
+    "loginRequired": "Inicio de sesión requerido",
+    "loginToEarn": "Por favor inicia sesión para comenzar a ganar recompensas de cashback."
+  },
+  "common": {
+    "loading": "Cargando...",
+    "error": "Error",
+    "user": "Usuario",
+    "viewAll": "Ver Todo"
+  },
+  "hero": {
+    "title": {
+      "part1": "Gana recompensas gratis en más de 25,000 tiendas principales",
+      "part2": "Obtén recompensas gratis"
+    },
+    "subtitle": {
+      "part1": "Obtén hasta",
+      "highlight": "30% de vuelta en efectivo o bitcoin",
+      "part2": "con la extensión gratuita de navegador Lolli y aplicación móvil"
+    },
+    "cta": {
+      "linkCard": "Vincular Mi Tarjeta",
+      "addChrome": "Agregar a Chrome",
+      "getStarted": "Comenzar"
+    },
+    "notInUS": "¿No estás en EE.UU.?",
+    "joinWaitlist": "Unirse a Lista de Espera"
+  },
+  "stats": {
+    "avgReward": "Recompensas promedio",
+    "upTo": "Hasta",
+    "maxReward": "Recompensas en efectivo o bitcoin",
+    "topStores": "Tiendas principales"
+  },
+  "partners": {
+    "title": "¡Hasta 30% de vuelta de más de 25,000 tiendas principales!",
+    "description": "¿Cómo? Las tiendas nos pagan cuando compras. Una vez que finalizas la compra, las tiendas nos pagan y nosotros te pagamos a ti, enviando dinero gratis a tu billetera Lolli.",
+    "upTo": "Hasta"
+  },
+  "howItWorks": {
+    "title": "Cómo Funciona",
+    "subtitle": "¡Ganar dinero es fácil!",
+    "step1": {
+      "title": "Obtén Lolli gratis.",
+      "description": "Descarga Lolli de App Store y Google Play Store."
+    },
+    "step2": {
+      "title": "Compra en la aplicación.",
+      "description": "Pide café, reserva viajes y compra a través de la aplicación."
+    },
+    "step3": {
+      "title": "Gana dinero.",
+      "description": "Gana bitcoin gratis o efectivo cuando pagues con Lolli."
+    }
+  },
+  "dailyStack": {
+    "title": "Pila Diaria",
+    "subtitle": "¿Quieres más? ¿Qué tal $100+?",
+    "description": "¡Juega la Pila Diaria en nuestra aplicación móvil para tener la oportunidad de ganar hasta $100+ todos los días!",
+    "playNow": "Jugar Ahora",
+    "playing": "Jugando...",
+    "revealing": "Revelando...",
+    "congratulations": "¡Felicidades!",
+    "wonAmount": "¡Ganaste ${{amount}}!",
+    "alreadyPlayed": "¡Ya jugaste hoy!",
+    "comeBackTomorrow": "Vuelve mañana para otra oportunidad de ganar.",
+    "resetsAt": "Se reinicia a medianoche",
+    "readyToPlay": "¿Listo para jugar la Pila Diaria de hoy?",
+    "dailyReward": "Recompensa de Pila Diaria",
+    "totalWinnings": "Ganancias Totales",
+    "fromDailyStack": "De Pila Diaria",
+    "daysPlayed": "Días Jugados",
+    "consecutiveDays": "Días totales",
+    "avgWinning": "Ganancia Promedio",
+    "perPlay": "Por juego",
+    "recentWinnings": "Ganancias Recientes",
+    "noWinningsYet": "Aún no hay ganancias. ¡Juega tu primera Pila Diaria!",
+    "landing": {
+      "title": "Juega la Pila Diaria",
+      "question": "¿Quieres más? ¿Qué tal $100+?",
+      "description": "¡Juega la Pila Diaria en nuestra aplicación móvil para tener la oportunidad de ganar hasta $100+ todos los días!",
+      "cta": "Comenzar"
+    }
+  },
+  "press": {
+    "title": "¡Los usuarios de Lolli están ganando en grande! ¡Únete hoy!",
+    "subtitle": "Únete a miles de usuarios que ya están ganando.",
+    "asSeenOn": "Como se ve en"
+  },
+  "stores": {
+    "title": "Tiendas Asociadas",
+    "subtitle": "Compra en más de 25,000 tiendas y gana cashback en cada compra.",
+    "searchPlaceholder": "Buscar tiendas...",
+    "allCategories": "Todas las Categorías",
+    "featured": "Destacadas",
+    "upTo": "Hasta",
+    "maxCashback": "Cashback máximo",
+    "earn": "Ganar",
+    "allStores": "Todas las Tiendas",
+    "noStoresFound": "No se encontraron tiendas que coincidan con tus criterios.",
+    "purchaseSuccess": "¡Compra Exitosa!",
+    "cashbackAdded": "El cashback ha sido agregado a tu cuenta."
+  },
+  "home": {
+    "welcome": "¡Bienvenido de vuelta, {{name}}!",
+    "subtitle": "Aquí está tu resumen de ganancias y las últimas oportunidades.",
+    "quickActions": "Acciones Rápidas",
+    "browseStores": "Explorar Tiendas",
+    "viewEarnings": "Ver Ganancias",
+    "playDailyStack": "Jugar Pila Diaria",
+    "featuredStores": "Tiendas Destacadas"
+  },
+  "dashboard": {
+    "title": "Panel",
+    "subtitle": "Rastrea tus ganancias e historial de transacciones.",
+    "totalEarnings": "Ganancias Totales",
+    "allTime": "Todo el tiempo",
+    "monthlyEarnings": "Ganancias Mensuales",
+    "last30Days": "Últimos 30 días",
+    "transactions": "Transacciones",
+    "totalTransactions": "Transacciones totales",
+    "availableBalance": "Saldo Disponible",
+    "readyToWithdraw": "Listo para retirar o gastar",
+    "transactionHistory": "Historial de Transacciones",
+    "noTransactions": "Aún no hay transacciones. ¡Comienza a comprar para ganar cashback!",
+    "completed": "Completado",
+    "pending": "Pendiente",
+    "failed": "Falló",
+    "transactionTypes": {
+      "purchase": "Compra",
+      "cashback": "Cashback",
+      "referral": "Bono de Referido",
+      "daily_stack": "Pila Diaria",
+      "withdrawal": "Retiro"
+    }
+  },
+  "footer": {
+    "description": "Obtén hasta 30% de cashback en más de 25,000 tiendas.",
+    "company": "Empresa",
+    "blog": "Blog",
+    "help": "Ayuda",
+    "contact": "Contacto",
+    "legal": "Legal",
+    "terms": "Términos de Servicio",
+    "privacy": "Política de Privacidad",
+    "cookies": "Política de Cookies",
+    "downloadApp": "Descargar App",
+    "allRightsReserved": "Todos los derechos reservados."
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "nav": {
+    "stores": "Stores",
+    "dashboard": "Dashboard",
+    "dailyStack": "Daily Stack"
+  },
+  "auth": {
+    "login": "Log In",
+    "logout": "Log Out",
+    "signup": "Sign Up",
+    "unauthorized": "Unauthorized",
+    "redirectingToLogin": "You are logged out. Logging in again...",
+    "loginRequired": "Login Required",
+    "loginToEarn": "Please log in to start earning cashback rewards."
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "Error",
+    "user": "User",
+    "viewAll": "View All"
+  },
+  "hero": {
+    "title": {
+      "part1": "Earn free rewards at 25,000+ top stores",
+      "part2": "Get free rewards"
+    },
+    "subtitle": {
+      "part1": "Get up to",
+      "highlight": "30% back in cash or bitcoin",
+      "part2": "with the free Lolli browser extension & mobile app"
+    },
+    "cta": {
+      "linkCard": "Link My Card",
+      "addChrome": "Add to Chrome",
+      "getStarted": "Get Started"
+    },
+    "notInUS": "Not in the US?",
+    "joinWaitlist": "Join Waitlist"
+  },
+  "stats": {
+    "avgReward": "Average rewards",
+    "upTo": "Up to",
+    "maxReward": "Rewards in cash or bitcoin",
+    "topStores": "Top stores"
+  },
+  "partners": {
+    "title": "Up to 30% back from 25,000+ top stores!",
+    "description": "How? Stores pay us when you shop. Once you check out, stores pay us and we pay you, sending free money to your Lolli wallet.",
+    "upTo": "Up to"
+  },
+  "howItWorks": {
+    "title": "How it Works",
+    "subtitle": "Earning money is easy!",
+    "step1": {
+      "title": "Get Lolli for free.",
+      "description": "Download Lolli from the App Store and Google Play Store."
+    },
+    "step2": {
+      "title": "Shop in the app.",
+      "description": "Order coffee, book travel and shop through the app."
+    },
+    "step3": {
+      "title": "Earn money.",
+      "description": "Earn free bitcoin or cash when you check out with Lolli."
+    }
+  },
+  "dailyStack": {
+    "title": "Daily Stack",
+    "subtitle": "Want more? How about $100+?",
+    "description": "Play the Daily Stack in our mobile app for a chance to win up to $100+ every day!",
+    "playNow": "Play Now",
+    "playing": "Playing...",
+    "revealing": "Revealing...",
+    "congratulations": "Congratulations!",
+    "wonAmount": "You won ${{amount}}!",
+    "alreadyPlayed": "Already played today!",
+    "comeBackTomorrow": "Come back tomorrow for another chance to win.",
+    "resetsAt": "Resets at midnight",
+    "readyToPlay": "Ready to play today's Daily Stack?",
+    "dailyReward": "Daily Stack Reward",
+    "totalWinnings": "Total Winnings",
+    "fromDailyStack": "From Daily Stack",
+    "daysPlayed": "Days Played",
+    "consecutiveDays": "Total days",
+    "avgWinning": "Average Win",
+    "perPlay": "Per play",
+    "recentWinnings": "Recent Winnings",
+    "noWinningsYet": "No winnings yet. Play your first Daily Stack!",
+    "landing": {
+      "title": "Play the Daily Stack",
+      "question": "Want more? How about $100+?",
+      "description": "Play the Daily Stack in our mobile app for a chance to win up to $100+ every day!",
+      "cta": "Get Started"
+    }
+  },
+  "press": {
+    "title": "Lolli users are earning big! Join today!",
+    "subtitle": "Join thousands of users already earning.",
+    "asSeenOn": "As seen on"
+  },
+  "stores": {
+    "title": "Partner Stores",
+    "subtitle": "Shop at 25,000+ stores and earn cashback on every purchase.",
+    "searchPlaceholder": "Search stores...",
+    "allCategories": "All Categories",
+    "featured": "Featured",
+    "upTo": "Up to",
+    "maxCashback": "Max cashback",
+    "earn": "Earn",
+    "allStores": "All Stores",
+    "noStoresFound": "No stores found matching your criteria.",
+    "purchaseSuccess": "Purchase Successful!",
+    "cashbackAdded": "Cashback has been added to your account."
+  },
+  "home": {
+    "welcome": "Welcome back, {{name}}!",
+    "subtitle": "Here's your earning overview and latest opportunities.",
+    "quickActions": "Quick Actions",
+    "browseStores": "Browse Stores",
+    "viewEarnings": "View Earnings",
+    "playDailyStack": "Play Daily Stack",
+    "featuredStores": "Featured Stores"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "subtitle": "Track your earnings and transaction history.",
+    "totalEarnings": "Total Earnings",
+    "allTime": "All time",
+    "monthlyEarnings": "Monthly Earnings",
+    "last30Days": "Last 30 days",
+    "transactions": "Transactions",
+    "totalTransactions": "Total transactions",
+    "availableBalance": "Available Balance",
+    "readyToWithdraw": "Ready to withdraw or spend",
+    "transactionHistory": "Transaction History",
+    "noTransactions": "No transactions yet. Start shopping to earn cashback!",
+    "completed": "Completed",
+    "pending": "Pending",
+    "failed": "Failed",
+    "transactionTypes": {
+      "purchase": "Purchase",
+      "cashback": "Cashback",
+      "referral": "Referral Bonus",
+      "daily_stack": "Daily Stack",
+      "withdrawal": "Withdrawal"
+    }
+  },
+  "footer": {
+    "description": "Get up to 30% cashback at 25,000+ stores.",
+    "company": "Company",
+    "blog": "Blog",
+    "help": "Help",
+    "contact": "Contact",
+    "legal": "Legal",
+    "terms": "Terms of Service",
+    "privacy": "Privacy Policy",
+    "cookies": "Cookie Policy",
+    "downloadApp": "Download App",
+    "allRightsReserved": "All rights reserved."
+  }
+}

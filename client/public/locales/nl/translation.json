@@ -1,0 +1,161 @@
+{
+  "nav": {
+    "stores": "Winkels",
+    "dashboard": "Dashboard",
+    "dailyStack": "Dagelijkse Stack"
+  },
+  "auth": {
+    "login": "Inloggen",
+    "logout": "Uitloggen",
+    "signup": "Registreren",
+    "unauthorized": "Niet geautoriseerd",
+    "redirectingToLogin": "Je bent uitgelogd. Opnieuw inloggen...",
+    "loginRequired": "Inloggen Vereist",
+    "loginToEarn": "Log in om cashback beloningen te gaan verdienen."
+  },
+  "common": {
+    "loading": "Laden...",
+    "error": "Fout",
+    "user": "Gebruiker",
+    "viewAll": "Alles Bekijken"
+  },
+  "hero": {
+    "title": {
+      "part1": "Verdien gratis beloningen bij 25.000+ topwinkels",
+      "part2": "Krijg gratis beloningen"
+    },
+    "subtitle": {
+      "part1": "Krijg tot",
+      "highlight": "30% terug in contant geld of bitcoin",
+      "part2": "met de gratis Lolli browserextensie en mobiele app"
+    },
+    "cta": {
+      "linkCard": "Mijn Kaart Koppelen",
+      "addChrome": "Toevoegen aan Chrome",
+      "getStarted": "Beginnen"
+    },
+    "notInUS": "Niet in de VS?",
+    "joinWaitlist": "Sluit je aan bij de Wachtlijst"
+  },
+  "stats": {
+    "avgReward": "Gemiddelde beloningen",
+    "upTo": "Tot",
+    "maxReward": "Beloningen in contant geld of bitcoin",
+    "topStores": "Topwinkels"
+  },
+  "partners": {
+    "title": "Tot 30% terug van 25.000+ topwinkels!",
+    "description": "Hoe? Winkels betalen ons wanneer je winkelt. Zodra je afrekent, betalen winkels ons en wij betalen jou, door gratis geld naar je Lolli portemonnee te sturen.",
+    "upTo": "Tot"
+  },
+  "howItWorks": {
+    "title": "Hoe Het Werkt",
+    "subtitle": "Geld verdienen is makkelijk!",
+    "step1": {
+      "title": "Krijg Lolli gratis.",
+      "description": "Download Lolli van de App Store en Google Play Store."
+    },
+    "step2": {
+      "title": "Winkel in de app.",
+      "description": "Bestel koffie, boek reizen en winkel via de app."
+    },
+    "step3": {
+      "title": "Verdien geld.",
+      "description": "Verdien gratis bitcoin of contant geld wanneer je afrekent met Lolli."
+    }
+  },
+  "dailyStack": {
+    "title": "Dagelijkse Stack",
+    "subtitle": "Wil je meer? Wat dacht je van $100+?",
+    "description": "Speel de Dagelijkse Stack in onze mobiele app voor een kans om elke dag tot $100+ te winnen!",
+    "playNow": "Nu Spelen",
+    "playing": "Aan het spelen...",
+    "revealing": "Aan het onthullen...",
+    "congratulations": "Gefeliciteerd!",
+    "wonAmount": "Je hebt ${{amount}} gewonnen!",
+    "alreadyPlayed": "Je hebt vandaag al gespeeld!",
+    "comeBackTomorrow": "Kom morgen terug voor nog een kans om te winnen.",
+    "resetsAt": "Reset om middernacht",
+    "readyToPlay": "Klaar om de Dagelijkse Stack van vandaag te spelen?",
+    "dailyReward": "Dagelijkse Stack Beloning",
+    "totalWinnings": "Totale Winsten",
+    "fromDailyStack": "Van Dagelijkse Stack",
+    "daysPlayed": "Dagen Gespeeld",
+    "consecutiveDays": "Totaal dagen",
+    "avgWinning": "Gemiddelde Winst",
+    "perPlay": "Per spel",
+    "recentWinnings": "Recente Winsten",
+    "noWinningsYet": "Nog geen winsten. Speel je eerste Dagelijkse Stack!",
+    "landing": {
+      "title": "Speel de Dagelijkse Stack",
+      "question": "Wil je meer? Wat dacht je van $100+?",
+      "description": "Speel de Dagelijkse Stack in onze mobiele app voor een kans om elke dag tot $100+ te winnen!",
+      "cta": "Beginnen"
+    }
+  },
+  "press": {
+    "title": "Lolli gebruikers verdienen veel! Doe vandaag mee!",
+    "subtitle": "Sluit je aan bij duizenden gebruikers die al verdienen.",
+    "asSeenOn": "Zoals gezien op"
+  },
+  "stores": {
+    "title": "Partner Winkels",
+    "subtitle": "Winkel bij 25.000+ winkels en verdien cashback bij elke aankoop.",
+    "searchPlaceholder": "Winkels zoeken...",
+    "allCategories": "Alle Categorieën",
+    "featured": "Uitgelicht",
+    "upTo": "Tot",
+    "maxCashback": "Maximale cashback",
+    "earn": "Verdienen",
+    "allStores": "Alle Winkels",
+    "noStoresFound": "Geen winkels gevonden die aan je criteria voldoen.",
+    "purchaseSuccess": "Aankoop Succesvol!",
+    "cashbackAdded": "Cashback is toegevoegd aan je account."
+  },
+  "home": {
+    "welcome": "Welkom terug, {{name}}!",
+    "subtitle": "Hier is je verdiensten overzicht en de laatste kansen.",
+    "quickActions": "Snelle Acties",
+    "browseStores": "Winkels Bekijken",
+    "viewEarnings": "Verdiensten Bekijken",
+    "playDailyStack": "Dagelijkse Stack Spelen",
+    "featuredStores": "Uitgelichte Winkels"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "subtitle": "Volg je verdiensten en transactiegeschiedenis.",
+    "totalEarnings": "Totale Verdiensten",
+    "allTime": "Alle tijd",
+    "monthlyEarnings": "Maandelijkse Verdiensten",
+    "last30Days": "Laatste 30 dagen",
+    "transactions": "Transacties",
+    "totalTransactions": "Totaal transacties",
+    "availableBalance": "Beschikbaar Saldo",
+    "readyToWithdraw": "Klaar om op te nemen of uit te geven",
+    "transactionHistory": "Transactiegeschiedenis",
+    "noTransactions": "Nog geen transacties. Begin met winkelen om cashback te verdienen!",
+    "completed": "Voltooid",
+    "pending": "In behandeling",
+    "failed": "Mislukt",
+    "transactionTypes": {
+      "purchase": "Aankoop",
+      "cashback": "Cashback",
+      "referral": "Verwijzingsbonus",
+      "daily_stack": "Dagelijkse Stack",
+      "withdrawal": "Opname"
+    }
+  },
+  "footer": {
+    "description": "Krijg tot 30% cashback bij 25.000+ winkels.",
+    "company": "Bedrijf",
+    "blog": "Blog",
+    "help": "Hulp",
+    "contact": "Contact",
+    "legal": "Juridisch",
+    "terms": "Servicevoorwaarden",
+    "privacy": "Privacybeleid",
+    "cookies": "Cookiebeleid",
+    "downloadApp": "App Downloaden",
+    "allRightsReserved": "Alle rechten voorbehouden."
+  }
+}
