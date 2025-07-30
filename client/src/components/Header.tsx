@@ -28,29 +28,29 @@ export function Header() {
           <nav className="hidden md:flex space-x-8">
             <Link href="/earn">
               <span className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer">
-                {t('nav.earn', 'Earn')}
+                {t('nav.earn', '적립')}
               </span>
             </Link>
             <Link href="/blog">
               <span className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer">
-                {t('nav.blog', 'Blog')}
+                {t('nav.blog', '블로그')}
               </span>
             </Link>
             <Link href="/help">
               <span className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer">
-                {t('nav.help', 'Help')}
+                {t('nav.help', '도움말')}
               </span>
             </Link>
             {isAuthenticated && (
               <>
                 <Link href="/wallet/balance">
                   <span className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer">
-                    {t('nav.wallet', 'Wallet')}
+                    {t('nav.wallet', '지갑')}
                   </span>
                 </Link>
                 <Link href="/profile/settings">
                   <span className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer">
-                    {t('nav.profile', 'Profile')}
+                    {t('nav.profile', '프로필')}
                   </span>
                 </Link>
               </>
@@ -117,29 +117,29 @@ export function Header() {
             <nav className="flex flex-col space-y-2">
               <Link href="/earn">
                 <span className="px-2 py-2 text-muted-foreground hover:text-foreground transition-colors cursor-pointer block">
-                  {t('nav.earn', 'Earn')}
+                  {t('nav.earn', '적립')}
                 </span>
               </Link>
               <Link href="/blog">
                 <span className="px-2 py-2 text-muted-foreground hover:text-foreground transition-colors cursor-pointer block">
-                  {t('nav.blog', 'Blog')}
+                  {t('nav.blog', '블로그')}
                 </span>
               </Link>
               <Link href="/help">
                 <span className="px-2 py-2 text-muted-foreground hover:text-foreground transition-colors cursor-pointer block">
-                  {t('nav.help', 'Help')}
+                  {t('nav.help', '도움말')}
                 </span>
               </Link>
               {isAuthenticated && (
                 <>
                   <Link href="/wallet/balance">
                     <span className="px-2 py-2 text-muted-foreground hover:text-foreground transition-colors cursor-pointer block">
-                      {t('nav.wallet', 'Wallet')}
+                      {t('nav.wallet', '지갑')}
                     </span>
                   </Link>
                   <Link href="/profile/settings">
                     <span className="px-2 py-2 text-muted-foreground hover:text-foreground transition-colors cursor-pointer block">
-                      {t('nav.profile', 'Profile')}
+                      {t('nav.profile', '프로필')}
                     </span>
                   </Link>
                 </>
