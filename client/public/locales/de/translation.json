@@ -118,6 +118,9 @@
     "cashbackAdded": "Cashback wurde zu Ihrem Konto hinzugefügt."
   },
   "home": {
+    "title": "Startseite",
+    "welcomeMessage": "Verdienen Sie beim Einkaufen - Cashback bei jedem Kauf",
+    "subMessage": "Schließen Sie sich Millionen an, die bis zu 30% Cashback in über 25.000 Geschäften verdienen",
     "welcome": "Willkommen zurück, {{name}}!",
     "welcomeBack": "Willkommen zurück",
     "continueEarning": "Hier ist Ihre Verdienstübersicht und die neuesten Möglichkeiten.",

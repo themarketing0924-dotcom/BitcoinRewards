@@ -118,6 +118,9 @@
     "cashbackAdded": "El cashback ha sido agregado a tu cuenta."
   },
   "home": {
+    "title": "Inicio",
+    "welcomeMessage": "Gana dinero mientras compras - Recibe cashback en cada compra",
+    "subMessage": "Únete a millones ganando hasta 30% de cashback en más de 25,000 tiendas",
     "welcome": "¡Bienvenido de vuelta, {{name}}!",
     "welcomeBack": "Bienvenido de vuelta",
     "continueEarning": "Aquí está tu resumen de ganancias y las últimas oportunidades.",

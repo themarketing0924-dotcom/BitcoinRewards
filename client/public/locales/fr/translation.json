@@ -118,6 +118,9 @@
     "cashbackAdded": "Le cashback a été ajouté à votre compte."
   },
   "home": {
+    "title": "Accueil",
+    "welcomeMessage": "Gagnez de l'argent en faisant du shopping - Cashback sur chaque achat",
+    "subMessage": "Rejoignez des millions d'utilisateurs gagnant jusqu'à 30% de cashback dans plus de 25 000 magasins",
     "welcome": "Bon retour, {{name}} !",
     "welcomeBack": "Bon retour",
     "continueEarning": "Voici votre aperçu des gains et les dernières opportunités.",
