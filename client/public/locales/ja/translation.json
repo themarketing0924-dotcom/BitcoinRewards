@@ -2,7 +2,12 @@
   "nav": {
     "stores": "ストア",
     "dashboard": "ダッシュボード",
-    "dailyStack": "デイリースタック"
+    "dailyStack": "デイリースタック",
+    "earn": "獲得",
+    "blog": "ブログ",
+    "help": "ヘルプ",
+    "wallet": "ウォレット",
+    "profile": "プロフィール"
   },
   "auth": {
     "login": "ログイン",

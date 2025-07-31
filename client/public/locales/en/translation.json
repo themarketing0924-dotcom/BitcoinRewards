@@ -2,7 +2,12 @@
   "nav": {
     "stores": "Stores",
     "dashboard": "Dashboard",
-    "dailyStack": "Daily Stack"
+    "dailyStack": "Daily Stack",
+    "earn": "Earn",
+    "blog": "Blog",
+    "help": "Help",
+    "wallet": "Wallet",
+    "profile": "Profile"
   },
   "auth": {
     "login": "Log In",

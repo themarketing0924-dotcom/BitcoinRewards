@@ -2,7 +2,12 @@
   "nav": {
     "stores": "商店",
     "dashboard": "仪表板",
-    "dailyStack": "每日叠加"
+    "dailyStack": "每日叠加",
+    "earn": "赚取",
+    "blog": "博客",
+    "help": "帮助",
+    "wallet": "钱包",
+    "profile": "个人资料"
   },
   "auth": {
     "login": "登录",

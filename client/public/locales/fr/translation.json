@@ -2,7 +2,12 @@
   "nav": {
     "stores": "Magasins",
     "dashboard": "Tableau de Bord",
-    "dailyStack": "Pile Quotidienne"
+    "dailyStack": "Pile Quotidienne",
+    "earn": "Gagner",
+    "blog": "Blog",
+    "help": "Aide",
+    "wallet": "Portefeuille",
+    "profile": "Profil"
   },
   "auth": {
     "login": "Se Connecter",

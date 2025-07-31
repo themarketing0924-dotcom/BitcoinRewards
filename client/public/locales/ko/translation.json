@@ -2,7 +2,12 @@
   "nav": {
     "stores": "쇼핑",
     "dashboard": "대시보드",
-    "dailyStack": "데일리 스택"
+    "dailyStack": "데일리 스택",
+    "earn": "적립",
+    "blog": "블로그",
+    "help": "도움말",
+    "wallet": "지갑",
+    "profile": "프로필"
   },
   "auth": {
     "login": "로그인",

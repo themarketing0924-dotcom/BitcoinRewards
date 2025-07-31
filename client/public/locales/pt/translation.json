@@ -2,7 +2,12 @@
   "nav": {
     "stores": "Lojas",
     "dashboard": "Painel",
-    "dailyStack": "Pilha Diária"
+    "dailyStack": "Pilha Diária",
+    "earn": "Ganhar",
+    "blog": "Blog",
+    "help": "Ajuda",
+    "wallet": "Carteira",
+    "profile": "Perfil"
   },
   "auth": {
     "login": "Entrar",

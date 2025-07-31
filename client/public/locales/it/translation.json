@@ -2,7 +2,12 @@
   "nav": {
     "stores": "Negozi",
     "dashboard": "Dashboard",
-    "dailyStack": "Stack Giornaliero"
+    "dailyStack": "Stack Giornaliero",
+    "earn": "Guadagna",
+    "blog": "Blog",
+    "help": "Aiuto",
+    "wallet": "Portafoglio",
+    "profile": "Profilo"
   },
   "auth": {
     "login": "Accedi",
