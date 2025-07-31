@@ -119,6 +119,8 @@
   },
   "home": {
     "welcome": "欢迎回来，{{name}}！",
+    "welcomeBack": "欢迎回来",
+    "continueEarning": "这里是您的收益概览和最新机会。",
     "subtitle": "这里是您的收益概览和最新机会。",
     "quickActions": "快速操作",
     "browseStores": "浏览商店",

@@ -119,6 +119,8 @@
   },
   "home": {
     "welcome": "Willkommen zurück, {{name}}!",
+    "welcomeBack": "Willkommen zurück",
+    "continueEarning": "Hier ist Ihre Verdienstübersicht und die neuesten Möglichkeiten.",
     "subtitle": "Hier ist Ihre Verdienstübersicht und die neuesten Möglichkeiten.",
     "quickActions": "Schnelle Aktionen",
     "browseStores": "Shops Durchsuchen",

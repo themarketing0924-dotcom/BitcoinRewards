@@ -119,6 +119,8 @@
   },
   "home": {
     "welcome": "Bentornato, {{name}}!",
+    "welcomeBack": "Bentornato",
+    "continueEarning": "Ecco la tua panoramica dei guadagni e le ultime opportunità.",
     "subtitle": "Ecco la tua panoramica dei guadagni e le ultime opportunità.",
     "quickActions": "Azioni Rapide",
     "browseStores": "Sfoglia Negozi",

@@ -2,7 +2,12 @@
   "nav": {
     "stores": "Winkels",
     "dashboard": "Dashboard",
-    "dailyStack": "Dagelijkse Stack"
+    "dailyStack": "Dagelijkse Stack",
+    "earn": "Verdienen",
+    "blog": "Blog",
+    "help": "Hulp",
+    "wallet": "Portemonnee",
+    "profile": "Profiel"
   },
   "auth": {
     "login": "Inloggen",

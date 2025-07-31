@@ -119,6 +119,8 @@
   },
   "home": {
     "welcome": "お帰りなさい、{{name}}さん！",
+    "welcomeBack": "お帰りなさい",
+    "continueEarning": "こちらがあなたの収益概要と最新の機会です。",
     "subtitle": "こちらがあなたの収益概要と最新の機会です。",
     "quickActions": "クイックアクション",
     "browseStores": "ストアを閲覧",

@@ -119,6 +119,8 @@
   },
   "home": {
     "welcome": "다시 오신 것을 환영합니다, {{name}}님!",
+    "welcomeBack": "다시 오신 것을 환영합니다",
+    "continueEarning": "여기 수익 개요와 최신 기회가 있습니다.",
     "subtitle": "여기 수익 개요와 최신 기회가 있습니다.",
     "quickActions": "빠른 작업",
     "browseStores": "매장 탐색",

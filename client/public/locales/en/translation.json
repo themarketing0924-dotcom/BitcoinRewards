@@ -119,6 +119,8 @@
   },
   "home": {
     "welcome": "Welcome back, {{name}}!",
+    "welcomeBack": "Welcome back",
+    "continueEarning": "Here's your earning overview and latest opportunities.",
     "subtitle": "Here's your earning overview and latest opportunities.",
     "quickActions": "Quick Actions",
     "browseStores": "Browse Stores",

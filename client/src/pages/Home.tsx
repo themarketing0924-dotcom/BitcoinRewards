@@ -68,10 +68,10 @@ export default function Home() {
         {/* Welcome Section */}
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-foreground mb-2">
-            {t('home.welcomeBack', '다시 오신 것을 환영합니다')}, {(user as any)?.firstName || t('common.user', '사용자')}님!
+            {t('home.welcomeBack', 'Welcome back')}, {(user as any)?.firstName || t('common.user', 'User')}!
           </h1>
           <p className="text-muted-foreground">
-            {t('home.continueEarning', '여기 수익 개요와 최신 기회가 있습니다.')}
+            {t('home.continueEarning', "Here's your earning overview and latest opportunities.")}
           </p>
         </div>
 

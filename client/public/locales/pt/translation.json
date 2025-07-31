@@ -119,6 +119,8 @@
   },
   "home": {
     "welcome": "Bem-vindo de volta, {{name}}!",
+    "welcomeBack": "Bem-vindo de volta",
+    "continueEarning": "Aqui está sua visão geral de ganhos e as últimas oportunidades.",
     "subtitle": "Aqui está sua visão geral de ganhos e as últimas oportunidades.",
     "quickActions": "Ações Rápidas",
     "browseStores": "Navegar Lojas",
