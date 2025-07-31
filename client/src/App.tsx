@@ -20,6 +20,7 @@ import WalletActivity from "@/pages/WalletActivity";
 import ProfileSettings from "@/pages/ProfileSettingsNew";
 import LinkedCards from "@/pages/LinkedCards";
 import Taxes from "@/pages/Taxes";
+import LoginPage from "@/pages/LoginPage";
 
 function Router() {
   const { isAuthenticated, isLoading } = useAuth();
@@ -31,6 +32,7 @@ function Router() {
       <Route path="/stores" component={Stores} />
       <Route path="/blog" component={Blog} />
       <Route path="/help" component={Help} />
+      <Route path="/login" component={LoginPage} />
       
       {/* Main route - authenticated vs non-authenticated */}
       {isLoading || !isAuthenticated ? (

@@ -85,13 +85,13 @@ export function Header() {
               <div className="flex items-center space-x-2">
                 <Button
                   variant="ghost"
-                  onClick={() => window.location.href = '/api/login'}
+                  onClick={() => window.location.href = '/login'}
                   className="text-sm"
                 >
                   {t('auth.login')}
                 </Button>
                 <Button
-                  onClick={() => window.location.href = '/api/login'}
+                  onClick={() => window.location.href = '/login'}
                   className="text-sm"
                 >
                   {t('auth.signup')}
