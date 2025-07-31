@@ -24,7 +24,7 @@ export default function LoginPage() {
 
   if (showEmailSent) {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-purple-600 to-purple-700 flex items-center justify-center p-4">
+      <div className="min-h-screen bg-gradient-to-b from-orange-500 to-red-600 flex items-center justify-center p-4">
         <Card className="w-full max-w-md mx-auto">
           <CardContent className="p-8">
             <div className="text-center space-y-6">
@@ -36,10 +36,10 @@ export default function LoginPage() {
               </button>
               
               <div className="flex justify-center">
-                <div className="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center">
+                <div className="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center">
                   <div className="relative">
-                    <Mail className="h-8 w-8 text-purple-600" />
-                    <div className="absolute -top-1 -right-1 w-5 h-5 bg-purple-600 rounded-full flex items-center justify-center">
+                    <Mail className="h-8 w-8 text-orange-500" />
+                    <div className="absolute -top-1 -right-1 w-5 h-5 bg-orange-500 rounded-full flex items-center justify-center">
                       <span className="text-white text-xs font-bold">1</span>
                     </div>
                   </div>
@@ -71,12 +71,12 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-purple-600 to-purple-700">
+    <div className="min-h-screen bg-gradient-to-b from-orange-500 to-red-600">
       <div className="container mx-auto px-4 py-8">
         <div className="max-w-md mx-auto">
           {/* Logo Area */}
           <div className="text-center mb-8">
-            <h1 className="text-white text-2xl font-bold">lolli</h1>
+            <h1 className="text-white text-2xl font-bold">BitBack</h1>
           </div>
 
           {/* Main Login Card */}
@@ -88,15 +88,15 @@ export default function LoginPage() {
                   <TabsList className="grid w-full grid-cols-2 bg-transparent h-auto">
                     <TabsTrigger 
                       value="signin" 
-                      className="data-[state=active]:bg-transparent data-[state=active]:border-b-2 data-[state=active]:border-purple-600 data-[state=active]:text-purple-600 rounded-none py-4 text-base font-medium"
+                      className="data-[state=active]:bg-transparent data-[state=active]:border-b-2 data-[state=active]:border-orange-500 data-[state=active]:text-orange-500 rounded-none py-4 text-base font-medium"
                     >
                       {t('login.signIn', '로그인')}
                     </TabsTrigger>
                     <TabsTrigger 
                       value="signup" 
-                      className="data-[state=active]:bg-transparent data-[state=active]:border-b-2 data-[state=active]:border-purple-600 data-[state=active]:text-purple-600 rounded-none py-4 text-base font-medium"
+                      className="data-[state=active]:bg-transparent data-[state=active]:border-b-2 data-[state=active]:border-orange-500 data-[state=active]:text-orange-500 rounded-none py-4 text-base font-medium"
                     >
-                      {t('login.joinLolli', '롤리에 가입하세요')}
+                      {t('login.joinBitBack', 'BitBack에 가입하세요')}
                     </TabsTrigger>
                   </TabsList>
                 </div>
@@ -123,14 +123,14 @@ export default function LoginPage() {
                     
                     <Button 
                       onClick={handleSendSignInLink}
-                      className="w-full h-12 bg-purple-600 hover:bg-purple-700 text-white"
+                      className="w-full h-12 bg-orange-500 hover:bg-orange-600 text-white"
                     >
                       {t('login.sendSignInLink', '로그인 링크 보내기')}
                     </Button>
 
                     <Button 
                       variant="link" 
-                      className="w-full text-purple-600 hover:text-purple-700"
+                      className="w-full text-orange-500 hover:text-orange-600"
                       onClick={handleReplitAuth}
                     >
                       {t('login.signInWithPassword', '비밀번호로 로그인')}
@@ -142,10 +142,10 @@ export default function LoginPage() {
                 <TabsContent value="signup" className="p-8 space-y-6">
                   <div className="text-center space-y-2">
                     <h2 className="text-xl font-bold text-gray-900">
-                      {t('login.joinLolliTitle', 'Lolli에 가입하여 수익을 올리세요')}
+                      {t('login.joinBitBackTitle', 'BitBack에 가입하여 수익을 올리세요')}
                     </h2>
                     <p className="text-gray-600">
-                      {t('login.joinLolliSubtitle', '오늘 무료 보상을 받으세요!')}
+                      {t('login.joinBitBackSubtitle', 'BitBack을 만나면, 매일의 소비가 자산이 됩니다.')}
                     </p>
                   </div>
 
@@ -160,28 +160,28 @@ export default function LoginPage() {
                     
                     <Button 
                       onClick={handleSendSignInLink}
-                      className="w-full h-12 bg-purple-600 hover:bg-purple-700 text-white"
+                      className="w-full h-12 bg-orange-500 hover:bg-orange-600 text-white"
                     >
                       {t('login.getStarted', '계속하다')}
                     </Button>
 
                     <div className="text-xs text-gray-500 text-center leading-relaxed">
-                      {t('login.termsAgreement', '가입함으로써, 저는 Lolli의')} {' '}
-                      <a href="/terms" className="text-purple-600 underline">
+                      {t('login.termsAgreement', '가입함으로써, 저는 BitBack의')} {' '}
+                      <a href="/terms" className="text-orange-500 underline">
                         {t('login.serviceTerms', '서비스 약관')}
                       </a>
                       {' '}{t('login.and', '및')}{' '}
-                      <a href="/privacy" className="text-purple-600 underline">
+                      <a href="/privacy" className="text-orange-500 underline">
                         {t('login.privacyPolicy', '개인정보 처리방침')}
                       </a>
                       {' '}{t('login.agree', '에 동의합니다.')}
                     </div>
 
                     <div className="text-center">
-                      <span className="text-gray-600">{t('login.notInUS', '미국에 없나요?')} </span>
+                      <span className="text-gray-600">{t('login.notInKorea', '한국에 없나요?')} </span>
                       <button 
                         onClick={handleReplitAuth}
-                        className="text-purple-600 hover:text-purple-700 underline"
+                        className="text-orange-500 hover:text-orange-600 underline"
                       >
                         {t('login.registerHere', '대기자 명단에 가입하세요')}
                       </button>

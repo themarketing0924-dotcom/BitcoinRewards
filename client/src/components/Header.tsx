@@ -19,7 +19,7 @@ export function Header() {
           <div className="flex items-center">
             <Link href="/">
               <div className="text-2xl font-bold text-primary cursor-pointer">
-                lolli
+                BitBack
               </div>
             </Link>
           </div>
