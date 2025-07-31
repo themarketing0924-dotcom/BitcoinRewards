@@ -32,7 +32,7 @@
     "subtitle": {
       "part1": "Get up to",
       "highlight": "30% back in cash or bitcoin",
-      "part2": "with the free Lolli browser extension & mobile app"
+      "part2": "with the free BitBack browser extension & mobile app"
     },
     "cta": {
       "linkCard": "Link My Card",
@@ -50,15 +50,15 @@
   },
   "partners": {
     "title": "Up to 30% back from 25,000+ top stores!",
-    "description": "How? Stores pay us when you shop. Once you check out, stores pay us and we pay you, sending free money to your Lolli wallet.",
+    "description": "How? Stores pay us when you shop. Once you check out, stores pay us and we pay you, sending free money to your BitBack wallet.",
     "upTo": "Up to"
   },
   "howItWorks": {
     "title": "How it Works",
     "subtitle": "Earning money is easy!",
     "step1": {
-      "title": "Get Lolli for free.",
-      "description": "Download Lolli from the App Store and Google Play Store."
+      "title": "Get BitBack for free.",
+      "description": "Download BitBack from the App Store and Google Play Store."
     },
     "step2": {
       "title": "Shop in the app.",
@@ -66,7 +66,7 @@
     },
     "step3": {
       "title": "Earn money.",
-      "description": "Earn free bitcoin or cash when you check out with Lolli."
+      "description": "Earn free bitcoin or cash when you check out with BitBack."
     }
   },
   "dailyStack": {

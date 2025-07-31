@@ -30,7 +30,7 @@
       "part2": "무료 보상을 받으세요"
     },
     "subtitle": {
-      "part1": "무료 Lolli 브라우저 확장 프로그램 및 모바일 앱을 사용하면",
+      "part1": "무료 BitBack 브라우저 확장 프로그램 및 모바일 앱을 사용하면",
       "highlight": "최대 30%의 현금 또는 비트코인",
       "part2": "을 돌려받을 수 있습니다"
     },
@@ -39,7 +39,7 @@
       "addChrome": "Chrome에 추가하기",
       "getStarted": "시작하기"
     },
-    "notInUS": "미국에 없나요?",
+    "notInUS": "한국에 없나요?",
     "joinWaitlist": "대기자 명단에 가입하세요"
   },
   "stats": {
@@ -50,15 +50,15 @@
   },
   "partners": {
     "title": "25,000개 이상의 인기 매장에서 최대 30% 할인!",
-    "description": "어떻게요? 매장에서 쇼핑할 때 저희에게 돈을 지불합니다. 결제를 마치면 매장에서 저희에게 돈을 지불하고, 저희는 고객님에게 돈을 지불합니다. 고객님의 Lolli 지갑으로 무료 금액을 전송해 드립니다.",
+    "description": "어떻게요? 매장에서 쇼핑할 때 저희에게 돈을 지불합니다. 결제를 마치면 매장에서 저희에게 돈을 지불하고, 저희는 고객님에게 돈을 지불합니다. 고객님의 BitBack 지갑으로 무료 금액을 전송해 드립니다.",
     "upTo": "최대"
   },
   "howItWorks": {
     "title": "작동 원리",
     "subtitle": "돈을 버는 것은 쉽습니다!",
     "step1": {
-      "title": "롤리를 다운로드하세요.",
-      "description": "App Store와 Google Play Store에서 Lolli를 다운로드하세요."
+      "title": "BitBack을 다운로드하세요.",
+      "description": "App Store와 Google Play Store에서 BitBack을 다운로드하세요."
     },
     "step2": {
       "title": "앱에서 쇼핑하세요.",
@@ -66,7 +66,7 @@
     },
     "step3": {
       "title": "돈을 벌어라.",
-      "description": "Lolli에서 결제하면 무료 비트코인이나 현금을 받으세요."
+      "description": "BitBack에서 결제하면 무료 비트코인이나 현금을 받으세요."
     }
   },
   "dailyStack": {
