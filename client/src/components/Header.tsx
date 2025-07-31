@@ -18,7 +18,7 @@ export function Header() {
         <div className="flex justify-between items-center h-16">
           <div className="flex items-center">
             <Link href="/">
-              <div className="text-2xl font-bold text-primary cursor-pointer">
+              <div className="text-xl font-bold text-primary cursor-pointer">
                 BitBack
               </div>
             </Link>
