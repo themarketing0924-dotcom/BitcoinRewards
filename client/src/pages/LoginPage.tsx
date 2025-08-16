@@ -5,7 +5,6 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ArrowLeft, Mail } from "lucide-react";
-import { useTranslation } from "react-i18next";
 // 1) 언어코드 정규화 함수 (en-US -> en, pt-BR -> pt 등)
 const normalizeLang = (raw?: string) => {
   const s = (raw || "").toLowerCase();
