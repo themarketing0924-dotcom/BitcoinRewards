@@ -5,54 +5,56 @@ import { ThemeToggle } from './ThemeToggle';
 import { useAuth } from '@/hooks/useAuth';
 import { Menu, X } from 'lucide-react';
 import { useState } from 'react';
-import { Link } from 'wouter';
+
+// 언어코드 정규화
+const norm = (raw?: string) => {
+  const v = (raw || '').toLowerCase();
+  if (v.startsWith('ko')) return 'ko';
+  if (v.startsWith('ja')) return 'ja';
+  if (v.startsWith('zh')) return 'zh';
+  if (v.startsWith('es')) return 'es';
+  if (v.startsWith('fr')) return 'fr';
+  if (v.startsWith('de')) return 'de';
+  if (v.startsWith('pt')) return 'pt';
+  if (v.startsWith('ru')) return 'ru';
+  if (v.startsWith('ar')) return 'ar';
+  if (v.startsWith('it')) return 'it';
+  if (v.startsWith('nl')) return 'nl';
+  return 'en';
+};
+
+// 현재 언어를 보존한 로그인/가입 URL 생성
+const buildLoginUrl = (tab: 'signin' | 'signup') => {
+  const url = new URL(window.location.href);
+  const fromQS = url.searchParams.get('lang') || '';
+  const fromLS = localStorage.getItem('lang') || '';
+  const guess = navigator.language || '';
+  const lang = norm(fromQS || fromLS || guess || 'en');
+  return `/login?tab=${tab}&lang=${lang}`;
+};
 
 export function Header() {
   const { t } = useTranslation();
   const { user, isAuthenticated } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+  const loginUrl = buildLoginUrl('signin');
+  const signupUrl = buildLoginUrl('signup');
+
   return (
     <header className="bg-background/95 backdrop-blur-sm border-b border-border sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
-          <div className="flex items-center">
-            <Link href="/">
-              <div className="text-xl font-bold text-primary cursor-pointer">
-                BitBack
-              </div>
-            </Link>
-          </div>
+          <a href="/" className="text-xl font-bold text-primary">BitBack</a>
 
-          {/* Desktop Navigation */}
           <nav className="hidden md:flex space-x-8">
-            <Link href="/earn">
-              <span className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer">
-                {t('nav.earn', '적립')}
-              </span>
-            </Link>
-            <Link href="/blog">
-              <span className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer">
-                {t('nav.blog', '블로그')}
-              </span>
-            </Link>
-            <Link href="/help">
-              <span className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer">
-                {t('nav.help', '도움말')}
-              </span>
-            </Link>
+            <a href="/earn" className="text-muted-foreground hover:text-foreground">{t('nav.earn','적립')}</a>
+            <a href="/blog" className="text-muted-foreground hover:text-foreground">{t('nav.blog','블로그')}</a>
+            <a href="/help" className="text-muted-foreground hover:text-foreground">{t('nav.help','도움말')}</a>
             {isAuthenticated && (
               <>
-                <Link href="/wallet/balance">
-                  <span className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer">
-                    {t('nav.wallet', '지갑')}
-                  </span>
-                </Link>
-                <Link href="/profile/settings">
-                  <span className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer">
-                    {t('nav.profile', '프로필')}
-                  </span>
-                </Link>
+                <a href="/wallet/balance" className="text-muted-foreground hover:text-foreground">{t('nav.wallet','지갑')}</a>
+                <a href="/profile/settings" className="text-muted-foreground hover:text-foreground">{t('nav.profile','프로필')}</a>
               </>
             )}
           </nav>
@@ -60,89 +62,46 @@ export function Header() {
           <div className="flex items-center space-x-4">
             <ThemeToggle />
             <LanguageSelector />
-            
+
             {isAuthenticated ? (
-              <div className="flex items-center space-x-4">
-                <div className="hidden sm:flex items-center space-x-2">
-                  <img
-                    src={(user as any)?.profileImageUrl || '/api/placeholder/32/32'}
-                    alt={(user as any)?.firstName || 'User'}
-                    className="w-8 h-8 rounded-full object-cover"
-                  />
-                  <span className="text-sm font-medium">
-                    {(user as any)?.firstName || t('common.user')}
-                  </span>
-                </div>
-                <Button
-                  variant="ghost"
-                  onClick={() => window.location.href = '/api/logout'}
-                  className="text-sm"
-                >
+              <div className="flex items-center space-x-3">
+                <img
+                  src={(user as any)?.profileImageUrl || '/api/placeholder/32/32'}
+                  alt="user"
+                  className="w-8 h-8 rounded-full object-cover hidden sm:block"
+                />
+                <Button variant="ghost" onClick={() => (window.location.href = '/api/logout')} className="text-sm">
                   {t('auth.logout')}
                 </Button>
               </div>
             ) : (
               <div className="flex items-center space-x-2">
-                <Button
-                  variant="ghost"
-                  onClick={() => window.location.href = '/login'}
-                  className="text-sm"
-                >
-                  {t('auth.login')}
-                </Button>
-                <Button
-                  onClick={() => window.location.href = '/login'}
-                  className="text-sm"
-                >
-                  {t('auth.signup')}
-                </Button>
+                <a href={loginUrl} className="px-3 py-2 text-sm text-muted-foreground hover:text-foreground">
+                  {t('auth.login','로그인')}
+                </a>
+                <a href={signupUrl} className="text-sm px-3 py-2 rounded-md bg-primary text-primary-foreground hover:opacity-90">
+                  {t('auth.signup','가입하기')}
+                </a>
               </div>
             )}
 
-            {/* Mobile menu button */}
-            <Button
-              variant="ghost"
-              size="sm"
-              className="md:hidden"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            >
+            <Button variant="ghost" size="sm" className="md:hidden" onClick={() => setMobileMenuOpen(v=>!v)}>
               {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </Button>
           </div>
         </div>
 
-        {/* Mobile Navigation */}
         {mobileMenuOpen && (
           <div className="md:hidden border-t border-border py-4">
             <nav className="flex flex-col space-y-2">
-              <Link href="/earn">
-                <span className="px-2 py-2 text-muted-foreground hover:text-foreground transition-colors cursor-pointer block">
-                  {t('nav.earn', '적립')}
-                </span>
-              </Link>
-              <Link href="/blog">
-                <span className="px-2 py-2 text-muted-foreground hover:text-foreground transition-colors cursor-pointer block">
-                  {t('nav.blog', '블로그')}
-                </span>
-              </Link>
-              <Link href="/help">
-                <span className="px-2 py-2 text-muted-foreground hover:text-foreground transition-colors cursor-pointer block">
-                  {t('nav.help', '도움말')}
-                </span>
-              </Link>
-              {isAuthenticated && (
-                <>
-                  <Link href="/wallet/balance">
-                    <span className="px-2 py-2 text-muted-foreground hover:text-foreground transition-colors cursor-pointer block">
-                      {t('nav.wallet', '지갑')}
-                    </span>
-                  </Link>
-                  <Link href="/profile/settings">
-                    <span className="px-2 py-2 text-muted-foreground hover:text-foreground transition-colors cursor-pointer block">
-                      {t('nav.profile', '프로필')}
-                    </span>
-                  </Link>
-                </>
+              <a href="/earn" className="px-2 py-2 text-muted-foreground hover:text-foreground block">{t('nav.earn','적립')}</a>
+              <a href="/blog" className="px-2 py-2 text-muted-foreground hover:text-foreground block">{t('nav.blog','블로그')}</a>
+              <a href="/help" className="px-2 py-2 text-muted-foreground hover:text-foreground block">{t('nav.help','도움말')}</a>
+              {!isAuthenticated && (
+                <div className="flex gap-2 pt-2">
+                  <a href={loginUrl} className="flex-1 text-center px-3 py-2 rounded-md border">{t('auth.login','로그인')}</a>
+                  <a href={signupUrl} className="flex-1 text-center px-3 py-2 rounded-md bg-primary text-primary-foreground">{t('auth.signup','가입하기')}</a>
+                </div>
               )}
             </nav>
           </div>
