@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>브랜드 검색 | 카테고리</title>
+  <style>
+    :root{
+      --bg:#ffffff; --text:#0f172a; --muted:#64748b;
+      --brand:#7c3aed; --brand-weak:#ede9fe; --line:#e2e8f0; --card:#fafafa;
+      --radius:14px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Apple SD Gothic Neo,Noto Sans KR,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text)}
+    .wrap{max-width:1024px;margin:0 auto;padding:12px 16px 40px}
+    /* sticky 검색헤더 */
+    .search-bar{position:sticky;top:0;z-index:20;background:var(--bg);padding:8px 0 12px;border-bottom:1px solid var(--line)}
+    .row{display:flex;gap:8px;align-items:center}
+    .input{flex:1;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:10px 12px;background:#fff}
+    .input input{border:0;outline:0;width:100%;font-size:16px;background:transparent}
+    .btn{appearance:none;border:0;border-radius:999px;background:var(--brand);color:#fff;padding:10px 14px;font-weight:600}
+    .btn.ghost{background:var(--brand-weak);color:var(--brand)}
+    .hint{font-size:12px;color:var(--muted);margin-top:6px}
+    /* 업로드 구역 */
+    .uploader{margin-top:10px;border:1.5px dashed var(--line);border-radius:var(--radius);padding:14px;background:var(--card)}
+    .uploader .up-row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+    .uploader .left{display:flex;gap:10px;align-items:center}
+    .preview{width:44px;height:44px;border-radius:10px;background:#f1f5f9;object-fit:cover;display:none}
+    /* 배너 */
+    .banner{margin:16px 0 6px}
+    .carousel{display:flex;gap:10px;overflow:auto;padding-bottom:4px;scroll-snap-type:x mandatory}
+    .carousel::-webkit-scrollbar{height:6px}
+    .carousel::-webkit-scrollbar-thumb{background:#e9d5ff;border-radius:8px}
+    .slide{min-width:84%;scroll-snap-align:center;background:linear-gradient(130deg,#ede9fe,#fff);border:1px solid var(--line);border-radius:16px;padding:18px 16px;display:flex;align-items:center;justify-content:space-between}
+    .slide h3{margin:0;font-size:18px}
+    .slide p{margin:6px 0 0;color:var(--muted);font-size:13px}
+    /* 목록 */
+    .grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:10px}
+    @media(min-width:560px){ .grid{grid-template-columns:repeat(2,1fr)} .slide{min-width:55%} }
+    @media(min-width:860px){ .grid{grid-template-columns:repeat(3,1fr)} .slide{min-width:40%} }
+    .card{display:flex;align-items:center;gap:12px;border:1px solid var(--line);background:#fff;border-radius:16px;padding:12px}
+    .logo{width:42px;height:42px;border-radius:999px;object-fit:cover;background:#f1f5f9;border:1px solid #e2e8f0}
+    .meta{flex:1;min-width:0}
+    .brand{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .sub{color:var(--muted);font-size:13px}
+    .pill{border:1px solid #c4b5fd;color:var(--brand);background:#faf5ff;font-weight:700;border-radius:999px;padding:6px 10px;font-size:13px}
+    .toolbar{display:flex;justify-content:space-between;align-items:center;margin:10px 2px 4px}
+    .sort{appearance:none;border:1px solid var(--line);border-radius:999px;padding:8px 12px;background:#fff}
+    .empty{padding:24px;border:1px dashed var(--line);border-radius:16px;color:var(--muted);text-align:center}
+    /* 안전영역 */
+    @supports(padding:max(0px)) {
+      .wrap{padding-bottom:max(40px,env(safe-area-inset-bottom))}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- 검색 엔진(텍스트 + 이미지 업로드) -->
+    <header class="search-bar" role="search">
+      <div class="row">
+        <div class="input" aria-label="브랜드 또는 상품 검색">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 21l-4.3-4.3M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z" stroke="#64748b" stroke-width="2" stroke-linecap="round"/></svg>
+          <input id="q" type="search" placeholder="브랜드, 상품, 카테고리 검색" autocomplete="off" />
+        </div>
+        <button class="btn" id="btnSearch">검색</button>
+      </div>
+
+      <div class="uploader" id="dropzone">
+        <div class="up-row">
+          <div class="left">
+            <img id="preview" class="preview" alt="업로드 미리보기"/>
+            <div>
+              <strong>이미지로 찾기(베타)</strong>
+              <div class="hint">사진을 올리면 AI가 브랜드를 인식하고 비슷한 옷을 **가격 낮은 순**으로 추천할 예정입니다.</div>
+            </div>
+          </div>
+          <div>
+            <input type="file" id="file" accept="image/*" hidden />
+            <button class="btn ghost" id="btnUpload">이미지 업로드</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 브랜드 배너(슬라이드) -->
+    <section class="banner" aria-label="브랜드 하이라이트">
+      <div class="carousel" id="carousel">
+        <div class="slide">
+          <div>
+            <h3>🔥 오늘의 특가 브랜드</h3>
+            <p>최대 6.5% 캐시백 / 한정 수량</p>
+          </div>
+          <button class="btn">보러가기</button>
+        </div>
+        <div class="slide">
+          <div>
+            <h3>신규 입점: ATHLETIC+</h3>
+            <p>런칭 주간 무료 배송</p>
+          </div>
+          <button class="btn">쇼핑하기</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 정렬 & 결과 수 -->
+    <div class="toolbar">
+      <div id="count" class="hint">0개 결과</div>
+      <select id="sort" class="sort" aria-label="정렬">
+        <option value="priceAsc">가격 낮은 순</option>
+        <option value="priceDesc">가격 높은 순</option>
+        <option value="cashbackDesc">캐시백 높은 순</option>
+        <option value="nameAsc">가나다/ABC 순</option>
+      </select>
+    </div>
+
+    <!-- 브랜드 목록 -->
+    <section id="list" class="grid" aria-live="polite"></section>
+    <div id="empty" class="empty" style="display:none">검색 결과가 없습니다.</div>
+  </div>
+
+  <script>
+    // ---- 샘플 데이터(나중에 API/AI로 교체) ----
+    const BRANDS = [
+      {id:1, name:"CVS", logo:"https://logo.clearbit.com/cvs.com", cashback:2, minPrice:6.9, tags:["헬스","약국"]},
+      {id:2, name:"Faherty", logo:"https://logo.clearbit.com/fahertybrand.com", cashback:3, minPrice:29, tags:["패션","셔츠"]},
+      {id:3, name:"Groupon", logo:"https://logo.clearbit.com/groupon.com", cashback:6.5, minPrice:5.5, tags:["딜","쿠폰"]},
+      {id:4, name:"Adidas", logo:"https://logo.clearbit.com/adidas.com", cashback:5, minPrice:19, tags:["스니커즈","스포츠"]},
+      {id:5, name:"Ulta", logo:"https://logo.clearbit.com/ulta.com", cashback:3.5, minPrice:7.9, tags:["코스메틱"]},
+      {id:6, name:"Office Depot", logo:"https://logo.clearbit.com/officedepot.com", cashback:3, minPrice:2.9, tags:["오피스"]},
+    ];
+
+    // 상태
+    let state = {
+      query:"",
+      sort:"priceAsc",
+      imageHint:null, // 이미지 업로드시 추정된 브랜드명(향후 AI 연결)
+    };
+
+    // DOM
+    const $q = document.getElementById('q');
+    const $btnSearch = document.getElementById('btnSearch');
+    const $sort = document.getElementById('sort');
+    const $list = document.getElementById('list');
+    const $count = document.getElementById('count');
+    const $empty = document.getElementById('empty');
+    const $file = document.getElementById('file');
+    const $btnUpload = document.getElementById('btnUpload');
+    const $preview = document.getElementById('preview');
+    const $drop = document.getElementById('dropzone');
+
+    // 렌더
+    function render(){
+      let items = BRANDS.slice();
+
+      // 이미지 힌트가 있으면 가중치 줌(간단 부스팅)
+      if(state.imageHint){
+        const hint = state.imageHint.toLowerCase();
+        items.sort((a,b)=>{
+          const ah = a.name.toLowerCase().includes(hint) ? -1 : 0;
+          const bh = b.name.toLowerCase().includes(hint) ? -1 : 0;
+          return ah - bh;
+        });
+      }
+
+      // 검색
+      const q = state.query.trim().toLowerCase();
+      if(q){
+        items = items.filter(b =>
+          b.name.toLowerCase().includes(q) ||
+          (b.tags||[]).some(t=>t.toLowerCase().includes(q))
+        );
+      }
+
+      // 정렬
+      const sort = state.sort;
+      items.sort((a,b)=>{
+        if(sort==="priceAsc") return a.minPrice - b.minPrice;
+        if(sort==="priceDesc") return b.minPrice - a.minPrice;
+        if(sort==="cashbackDesc") return (b.cashback||0) - (a.cashback||0);
+        if(sort==="nameAsc") return a.name.localeCompare(b.name,'ko');
+        return 0;
+      });
+
+      // 갯수/empty
+      $count.textContent = `${items.length}개 결과`;
+      $list.innerHTML = "";
+      $empty.style.display = items.length ? "none":"block";
+
+      // 카드 그리기
+      for(const b of items){
+        const el = document.createElement('article');
+        el.className = "card";
+        el.innerHTML = `
+          <img class="logo" src="${b.logo}" alt="${b.name} 로고" onerror="this.src='https://dummyimage.com/80x80/e2e8f0/94a3b8.png&text=%20'"/>
+          <div class="meta">
+            <div class="brand">${b.name}</div>
+            <div class="sub">최저가 약 $${b.minPrice.toFixed(2)} · 태그: ${(b.tags||[]).join(", ")}</div>
+          </div>
+          <div class="pill">${b.cashback ? `최대 ${b.cashback}% 환급` : '프로모션'}</div>
+        `;
+        $list.appendChild(el);
+      }
+    }
+
+    // 이벤트
+    $btnSearch.addEventListener('click', ()=>{ state.query = $q.value; render(); });
+    $q.addEventListener('input', ()=>{ state.query = $q.value; render(); });
+    $sort.addEventListener('change', ()=>{ state.sort = $sort.value; render(); });
+
+    // 업로드(드래그&드롭 + 버튼)
+    ['dragenter','dragover','dragleave','drop'].forEach(ev => {
+      $drop.addEventListener(ev, e => { e.preventDefault(); e.stopPropagation(); }, false);
+    });
+    $drop.addEventListener('drop', e => {
+      const file = e.dataTransfer.files?.[0];
+      if(file) handleFile(file);
+    });
+    $btnUpload.addEventListener('click', ()=> $file.click());
+    $file.addEventListener('change', e => {
+      const file = e.target.files?.[0];
+      if(file) handleFile(file);
+    });
+
+    function handleFile(file){
+      // 미리보기
+      const url = URL.createObjectURL(file);
+      $preview.src = url;
+      $preview.style.display = 'block';
+
+      // (향후) 업로드 → 백엔드 AI 인퍼런스 → 브랜드명 추론
+      // 여기선 파일명에서 간단히 힌트 추출(데모)
+      const guess = file.name.split('.')[0].replace(/[_-]/g,' ');
+      state.imageHint = guess;
+      if(!state.query) { state.query = guess; $q.value = guess; }
+      render();
+    }
+
+    // 초기 렌더
+    render();
+  </script>
+</body>
+</html>

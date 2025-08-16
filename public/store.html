@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="ko" data-theme="auto">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>Partner Stores – BitBack</title>
+<style>
+  /* ========== Brand Tokens (한 곳만 바꾸면 전체 테마 변경) ========== */
+  :root{
+    /* 브랜드 메인/서브/잉크 */
+    --brand:#6d28d9;        /* 퍼플 600 */
+    --brand-2:#3b82f6;      /* 블루 500 */
+    --brand-ink:#0f172a;    /* 잉크(텍스트 강조) */
+
+    /* 라이트 기본 팔레트 */
+    --bg:#ffffff; --text:#0f172a; --muted:#64748b; --line:#e2e8f0; --card:#ffffff;
+    --accent:var(--brand-2); --accent-weak:#dbeafe; --ok:#22c55e; --purple:var(--brand);
+    --radius:18px;
+  }
+
+  /* 시스템 다크 모드 (기본값 auto 일 때 따름) */
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0b1220; --text:#e5e7eb; --muted:#94a3b8; --line:#1f2937; --card:#0f172a;
+      --accent:#60a5fa; --accent-weak:#10223b; --ok:#22c55e; --purple:#a78bfa;
+    }
+  }
+
+  /* 강제 라이트/다크 (토글 사용 시) */
+  html[data-theme="light"]{
+    --bg:#ffffff; --text:#0f172a; --muted:#64748b; --line:#e2e8f0; --card:#ffffff;
+    --accent:#3b82f6; --accent-weak:#dbeafe; --ok:#22c55e; --purple:#8b5cf6;
+  }
+  html[data-theme="dark"]{
+    --bg:#0b1220; --text:#e5e7eb; --muted:#94a3b8; --line:#1f2937; --card:#0f172a;
+    --accent:#60a5fa; --accent-weak:#10223b; --ok:#22c55e; --purple:#a78bfa;
+  }
+
+  *{box-sizing:border-box}
+  a{color:inherit;text-decoration:none}
+  body{
+    margin:0; background:
+      radial-gradient(1200px 700px at -10% -10%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 50%),
+      radial-gradient(900px 600px at 110% -10%, color-mix(in srgb, var(--purple) 16%, transparent), transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font-family:-apple-system, Segoe UI, Roboto, Apple SD Gothic Neo, Noto Sans KR, Helvetica, Arial, sans-serif;
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:0 16px 120px}
+
+  /* Topbar */
+  .topbar{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:14px 0}
+  .brand{font-weight:900;letter-spacing:.2px}
+  .tools{display:flex;gap:8px}
+  .chipBtn{border:1px solid var(--line);background:var(--card);color:var(--text);padding:8px 12px;border-radius:10px;font-weight:800;cursor:pointer}
+
+  /* HERO */
+  .hero{padding:8px 0 16px}
+  .heroBanner{
+    background:
+      radial-gradient(1200px 600px at -10% -30%, color-mix(in srgb, var(--purple) 45%, transparent), transparent 55%),
+      linear-gradient(180deg, color-mix(in srgb, var(--purple) 78%, black 0%), var(--purple));
+    color:#fff; border-radius:28px; padding:28px 18px; text-align:center;
+  }
+  .heroBanner h1{margin:0 0 4px; font-weight:900; line-height:1.15; font-size:clamp(22px,6.4vw,38px)}
+  .heroBanner p{margin:0; opacity:.92; font-size:clamp(13px,2.8vw,16px)}
+
+  /* APP CARD */
+  .appCard{margin-top:-22px; padding:0 6px}
+  .phoneCard{background:var(--card); border:1px solid var(--line); border-radius:24px; padding:14px; box-shadow:0 10px 30px rgba(0,0,0,.08)}
+  .pill{display:flex;align-items:center;gap:10px; padding:12px 14px; border-radius:14px; font-weight:900}
+  .pill.green{background:color-mix(in srgb, var(--ok) 22%, transparent); color:#065f46}
+  .pill.purple{background:color-mix(in srgb, var(--purple) 16%, transparent); color:#4c1d95}
+  @media (prefers-color-scheme: dark){
+    .pill.green{background:#0b3b2b; color:#6ee7b7}
+    .pill.purple{background:#2b2148; color:#c4b5fd}
+  }
+  .pill .tag{margin-left:auto; font-size:12px; padding:4px 10px; border-radius:999px; border:2px solid currentColor; opacity:.9}
+  .promo{margin-top:10px; border-radius:16px; padding:16px; color:#fff; background:linear-gradient(135deg, var(--brand), color-mix(in srgb, var(--brand-2) 70%, var(--brand) 30%))}
+  .promo .cta{margin-top:10px; display:inline-block; background:#fde68a; color:#7c2d12; padding:8px 12px; border-radius:10px; font-weight:900}
+  @media (prefers-color-scheme: dark){ .promo{background:linear-gradient(135deg,#2a115a, var(--brand))} .promo .cta{background:#f59e0b;color:#0b1220}}
+
+  .searchRow{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--card); margin-top:12px}
+  .searchRow input{flex:1;border:0;outline:0;background:transparent;color:var(--text);font-size:16px}
+  .filterBtn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;border:0;border-radius:12px;padding:10px 14px;font-weight:900}
+  .badge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#fff;color:var(--accent);font-size:12px;font-weight:900}
+
+  .sectionTitle{font-weight:900;font-size:20px;margin:16px 0 8px;display:flex;align-items:center;gap:8px}
+  .seeAll{margin-left:auto;color:var(--accent);font-weight:800}
+
+  /* BOOSTS */
+  .boosts{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px}
+  .boost{min-width:240px;max-width:300px;border-radius:16px;color:#fff;padding:14px;display:flex;flex-direction:column;gap:10px; background:linear-gradient(135deg,#1e3a8a,var(--accent))}
+  .boost.alt2{background:linear-gradient(135deg,#0f172a,var(--brand-2))}
+  .boost.alt3{background:linear-gradient(135deg,#111827,color-mix(in srgb, var(--accent) 75%, var(--brand) 25%))}
+  .b-top{display:flex;align-items:center;gap:10px}
+  .b-logo{width:42px;height:42px;border-radius:999px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .b-logo img{width:100%;height:100%;object-fit:cover}
+  .b-name{font-weight:900}
+  .b-pill{margin-top:auto;border:2px solid rgba(255,255,255,.22);background:rgba(255,255,255,.12);backdrop-filter:blur(6px);
+          padding:6px 10px;border-radius:999px;font-weight:900;font-size:12px;align-self:flex-start}
+
+  /* LIST */
+  .list{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .row{display:flex;align-items:center;gap:12px;padding:14px;border-bottom:1px solid var(--line)}
+  .row:last-child{border-bottom:0}
+  .logo{width:42px;height:42px;border-radius:999px;object-fit:cover;background:#f3f4f6;border:1px solid var(--line)}
+  .meta{flex:1;min-width:0}
+  .name{font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rate{font-size:13px;font-weight:900;color:var(--accent)}
+  .cta{border:2px solid var(--accent);color:var(--accent);background:var(--accent-weak);border-radius:12px;padding:8px 14px;font-weight:900}
+
+  .pager{display:flex;gap:8px;justify-content:center;align-items:center;margin:14px 0 0}
+  .pagebtn{min-width:36px;height:36px;border:1px solid var(--line);background:var(--card);border-radius:10px;display:inline-flex;align-items:center;justify-content:center;padding:0 10px;cursor:pointer}
+  .pagebtn.active{background:var(--accent-weak);border-color:var(--accent);color:var(--accent);font-weight:900}
+  .pagebtn[disabled]{opacity:.5;cursor:not-allowed}
+  .empty{padding:28px;border:1.5px dashed var(--line);border-radius:16px;color:var(--muted);text-align:center;background:var(--card);margin-top:10px}
+
+  /* FILTER SHEET */
+  .filters{position:fixed; inset:0; display:none; z-index:50}
+  .filters.show{display:block}
+  .filters .overlay{position:absolute; inset:0; background:rgba(0,0,0,.4)}
+  .filters .panel{position:absolute; right:0; top:0; height:100%; width:min(420px,88%); background:var(--card); border-left:1px solid var(--line); padding:14px; display:flex; flex-direction:column; gap:12px}
+  .panelHeader{display:flex;align-items:center;gap:8px}
+  .panelHeader .sp{margin-left:auto}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{border:1px solid var(--line);background:var(--card);color:var(--text); padding:8px 12px;border-radius:999px;font-size:13px;cursor:pointer}
+  .chip.active{background:var(--accent-weak);border-color:var(--accent);color:var(--accent);font-weight:900}
+  .panelFooter{margin-top:auto;display:flex;gap:8px;justify-content:flex-end}
+  .ghost{border:1px solid var(--line);background:var(--card);padding:10px 12px;border-radius:10px}
+  .apply{background:var(--accent);color:#fff;border:0;padding:10px 14px;border-radius:10px;font-weight:900}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 상단 바: 브랜드, 언어/테마 토글 -->
+  <div class="topbar">
+    <div class="brand">BitBack</div>
+    <div class="tools">
+      <button id="btnLang" class="chipBtn" title="언어 전환">한국어</button>
+      <button id="btnTheme" class="chipBtn" title="테마 전환">Auto</button>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="heroBanner">
+      <h1 id="h-title">Get up to <span style="text-decoration:underline">30%</span> back in rewards at 25,000+ stores.</h1>
+      <p id="h-sub">Shop and earn bitcoin on everyday purchases.</p>
+    </div>
+  </div>
+
+  <div class="appCard">
+    <div class="phoneCard">
+
+      <div class="pill green">💵&nbsp;<span id="pill-earn">Get your daily stack!</span> <span class="tag" id="pill-tag">Get $</span></div>
+      <div class="promo">
+        <div style="font-weight:900;font-size:16px" id="promo-title">Lolli Arcade</div>
+        <div id="promo-desc">Earn rewards playing your favorite games!</div>
+        <a class="cta" id="promo-cta" href="#">Play Now</a>
+      </div>
+
+      <!-- 검색 -->
+      <div class="searchRow">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 21l-4.3-4.3M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="qHome" type="search" placeholder="Search Categories & Stores" autocomplete="off"/>
+        <button id="btnFiltersOpen" class="filterBtn" title="Filters">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 6h18M6 12h12M10 18h8" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+          <span id="badge" class="badge">0</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Card Boosts -->
+  <div class="sectionTitle"><span id="sec-boosts">Card Boosts</span> <a href="#" class="seeAll" id="sec-seeall">SEE ALL</a></div>
+  <div class="boosts" id="boosts"></div>
+
+  <!-- Online Offers -->
+  <div class="sectionTitle" style="margin-top:14px"><span id="sec-online">Online Offers</span></div>
+  <div class="list" id="list"></div>
+  <div id="pager" class="pager" aria-label="페이지 이동"></div>
+</div>
+
+<!-- 오른쪽 필터 패널 -->
+<div id="filtersWrap" class="filters" aria-hidden="true">
+  <div class="overlay" onclick="closeFilters()"></div>
+  <div class="panel" role="dialog" aria-modal="true">
+    <div class="panelHeader">
+      <strong id="filter-title">카테고리 선택</strong>
+      <span class="sp"></span>
+      <button class="ghost" onclick="resetFilters()" id="filter-reset">초기화</button>
+      <button class="apply" onclick="closeFilters()" id="filter-close">닫기</button>
+    </div>
+
+    <div>
+      <div style="font-weight:900;margin-bottom:6px" id="filter-cat-head">다나와 대분류</div>
+      <div class="chips" id="sheetCats"></div>
+    </div>
+
+    <div>
+      <div style="font-weight:900;margin:10px 0 6px" id="filter-tags-head">추천 키워드</div>
+      <div class="chips" id="sheetTags"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ---------------- i18n ---------------- */
+const i18n = {
+  en: {
+    title: "Partner Stores – BitBack",
+    heroTitle: "Get up to <u>30%</u> back in rewards at 25,000+ stores.",
+    heroSub: "Shop and earn bitcoin on everyday purchases.",
+    pillEarn: "Get your daily stack!",
+    pillTag: "Get $",
+    promoTitle: "Lolli Arcade",
+    promoDesc: "Earn rewards playing your favorite games!",
+    promoCta: "Play Now",
+    searchPH: "Search Categories & Stores",
+    secBoosts: "Card Boosts",
+    seeAll: "SEE ALL",
+    online: "Online Offers",
+    earn: "Earn",
+    rate: pct => `Up to ${pct}% BTC`,
+    noStore: "No stores match your filters.",
+    filterTitle: "Choose Category",
+    reset: "Reset",
+    close: "Close",
+    bigCat: "Main Categories",
+    tags: "Suggested Tags",
+    langBtn: "English",
+    themeBtn: {auto:"Auto", light:"Light", dark:"Dark"},
+    pagerLbl: "Go to page"
+  },
+  ko: {
+    title: "제휴 스토어 – BitBack",
+    heroTitle: "25,000+ 스토어에서 최대 <u>30%</u> 보상 적립.",
+    heroSub: "일상 쇼핑으로 비트코인을 적립하세요.",
+    pillEarn: "오늘도 꾸준히 적립!",
+    pillTag: "현금 적립",
+    promoTitle: "롤리 아케이드",
+    promoDesc: "좋아하는 게임만 플레이해도 보상을 받습니다!",
+    promoCta: "지금 플레이",
+    searchPH: "카테고리·스토어 검색",
+    secBoosts: "카드 부스트",
+    seeAll: "전체보기",
+    online: "온라인 제휴",
+    earn: "적립받기",
+    rate: pct => `최대 ${pct}% BTC`,
+    noStore: "조건에 맞는 스토어가 없습니다.",
+    filterTitle: "카테고리 선택",
+    reset: "초기화",
+    close: "닫기",
+    bigCat: "대분류",
+    tags: "추천 키워드",
+    langBtn: "한국어",
+    themeBtn: {auto:"Auto", light:"라이트", dark:"다크"},
+    pagerLbl: "페이지 이동"
+  }
+};
+
+/* ---------------- 데이터 ---------------- */
+const TAGS = ["mattress","education","software","home essentials","hobbies","beauty","outdoor","electronics","sports","sneakers"];
+const CATEGORIES = [
+  {id:"", labelKo:"전체", labelEn:"All"},
+  {id:"ai", labelKo:"AI", labelEn:"AI"},
+  {id:"tv",labelKo:"가전·TV", labelEn:"TV & Appliances"},
+  {id:"pc",labelKo:"컴퓨터·노트북·조립PC", labelEn:"Computers"},
+  {id:"mobile",labelKo:"태블릿·모바일·디카", labelEn:"Mobile & Camera"},
+  {id:"sport",labelKo:"스포츠·골프", labelEn:"Sports"},
+  {id:"auto",labelKo:"자동차·용품·공구", labelEn:"Auto & Tools"},
+  {id:"furniture",labelKo:"가구·조명", labelEn:"Furniture & Lighting"},
+  {id:"food",labelKo:"식품·유아·완구", labelEn:"Food & Kids"},
+  {id:"life",labelKo:"생활·주방·건강", labelEn:"Home & Health"},
+  {id:"fashion",labelKo:"패션·잡화·뷰티", labelEn:"Fashion & Beauty"},
+  {id:"pet",labelKo:"반려동물·취미·사무", labelEn:"Pets & Hobby"},
+  {id:"rocket",labelKo:"로켓배송관", labelEn:"Rocket"},
+];
+const BOOSTS = [
+  { id:"cvs",     name:"CVS",     logo:"https://logo.clearbit.com/cvs.com",          pillPct:2, tone:""    , link:"/go/cvs" },
+  { id:"faherty", name:"Faherty", logo:"https://logo.clearbit.com/fahertybrand.com", pillPct:3, tone:"alt2", link:"/go/faherty" },
+  { id:"allbirds",name:"Allbirds",logo:"https://logo.clearbit.com/allbirds.com",     pillPct:4, tone:"alt3", link:"/go/allbirds" },
+];
+function B(id,name,domain,ratePct,cat){ return { id, name, cat, logo:`https://logo.clearbit.com/${domain}`, ratePct, link:`/go/${id}` }; }
+const STORES = [
+  B("nike","Nike","nike.com",5,"fashion"),
+  B("adidas","Adidas","adidas.com",5,"fashion"),
+  B("puma","Puma","puma.com",4,"fashion"),
+  B("newbalance","New Balance","newbalance.com",4,"fashion"),
+  B("underarmour","Under Armour","underarmour.com",4,"fashion"),
+  B("reebok","Reebok","reebok.com",4,"fashion"),
+  B("asics","asics","asics.com",4,"fashion"),
+  B("lululemon","Lululemon","lululemon.com",5,"fashion"),
+  B("uniqlo","Uniqlo","uniqlo.com",3,"fashion"),
+  B("hm","H&M","hm.com",3,"fashion"),
+  B("zara","Zara","zara.com",3,"fashion"),
+  B("gap","Gap","gap.com",4,"fashion"),
+  B("levis","Levi\u2019s","levi.com",4,"fashion"),
+  B("footlocker","Foot Locker","footlocker.com",5,"fashion"),
+  B("finishline","Finish Line","finishline.com",5,"fashion"),
+  B("patagonia","Patagonia","patagonia.com",4,"fashion"),
+  B("thenorthface","The North Face","thenorthface.com",4,"fashion"),
+  B("columbia","Columbia","columbia.com",4,"fashion"),
+  B("sephora","Sephora","sephora.com",5,"life"),
+  B("ulta","Ulta Beauty","ulta.com",5,"life"),
+  B("bbw","Bath & Body Works","bathandbodyworks.com",4,"life"),
+  B("apple","Apple","apple.com",2,"pc"),
+  B("samsung","Samsung","samsung.com",3,"pc"),
+  B("bestbuy","Best Buy","bestbuy.com",3,"pc"),
+  B("bh","B&H Photo","bhphotovideo.com",3,"pc"),
+  B("microcenter","Micro Center","microcenter.com",2,"pc"),
+  B("newegg","Newegg","newegg.com",3,"pc"),
+  B("ikea","IKEA","ikea.com",2,"furniture"),
+  B("homedepot","Home Depot","homedepot.com",3,"furniture"),
+  B("lowes","Lowe\u2019s","lowes.com",3,"furniture"),
+  B("wayfair","Wayfair","wayfair.com",4,"furniture"),
+  B("chewy","Chewy","chewy.com",5,"pet"),
+  B("petco","Petco","petco.com",4,"pet"),
+  B("backcountry","Backcountry","backcountry.com",5,"sport"),
+  B("rei","REI","rei.com",4,"sport"),
+];
+
+const logoFallback = "https://dummyimage.com/80x80/0b1220/334155.png&text=%20";
+
+/* ---------------- 상태 ---------------- */
+const urlParams = new URLSearchParams(location.search);
+const savedLang = localStorage.getItem("bitback.lang");
+const sysLocale = (navigator.language||"en").toLowerCase();
+let lang = (urlParams.get("lang") || savedLang || (sysLocale.startsWith("ko")?"ko":"en")).toLowerCase();
+if (!["ko","en"].includes(lang)) lang = "en";
+
+const savedTheme = localStorage.getItem("bitback.theme") || "auto"; // auto|light|dark
+document.documentElement.setAttribute("data-theme", savedTheme);
+
+let state = { q:"", cat:"", page:1 };
+const PAGE_SIZE = 30;
+
+/* ---------------- DOM ---------------- */
+const $qHome = document.getElementById('qHome');
+const $badge = document.getElementById('badge');
+const $boosts = document.getElementById('boosts');
+const $list = document.getElementById('list');
+const $pager = document.getElementById('pager');
+const $filters = document.getElementById('filtersWrap');
+const $sheetCats = document.getElementById('sheetCats');
+const $sheetTags = document.getElementById('sheetTags');
+const $btnLang = document.getElementById('btnLang');
+const $btnTheme = document.getElementById('btnTheme');
+
+/* ---------------- 유틸 ---------------- */
+const t = (k,...a) => (typeof i18n[lang][k] === "function" ? i18n[lang][k](...a) : i18n[lang][k]);
+
+function setLang(newLang){
+  lang = newLang;
+  localStorage.setItem("bitback.lang", lang);
+  applyI18n();
+  renderSheet();
+  renderList();
+}
+function applyI18n(){
+  document.documentElement.lang = lang;
+  document.title = t("title");
+  document.getElementById("h-title").innerHTML = t("heroTitle");
+  document.getElementById("h-sub").textContent = t("heroSub");
+  document.getElementById("pill-earn").textContent = t("pillEarn");
+  document.getElementById("pill-tag").textContent = t("pillTag");
+  document.getElementById("promo-title").textContent = t("promoTitle");
+  document.getElementById("promo-desc").textContent = t("promoDesc");
+  document.getElementById("promo-cta").textContent = t("promoCta");
+  document.getElementById("sec-boosts").textContent = t("secBoosts");
+  document.getElementById("sec-seeall").textContent = t("seeAll");
+  document.getElementById("sec-online").textContent = t("online");
+  document.getElementById("filter-title").textContent = t("filterTitle");
+  document.getElementById("filter-reset").textContent = t("reset");
+  document.getElementById("filter-close").textContent = t("close");
+  document.getElementById("filter-cat-head").textContent = (lang==="ko")? "다나와 대분류" : "Main Categories";
+  document.getElementById("filter-tags-head").textContent = t("tags");
+  $qHome.placeholder = t("searchPH");
+  $btnLang.textContent = (lang==="ko")? "한국어" : "English";
+}
+
+function setTheme(mode){
+  document.documentElement.setAttribute("data-theme", mode);
+  localStorage.setItem("bitback.theme", mode);
+  $btnTheme.textContent = (mode==="auto") ? t("themeBtn").auto : (mode==="light" ? t("themeBtn").light : t("themeBtn").dark);
+}
+
+/* ---------------- 렌더 ---------------- */
+function renderBoosts(){
+  const rateLabel = pct => t("rate", pct);
+  $boosts.innerHTML = BOOSTS.map((b,i)=>`
+    <a class="boost ${i===1?'alt2':i===2?'alt3':''}" href="${b.link}" target="_blank" rel="nofollow sponsored noopener">
+      <div class="b-top">
+        <div class="b-logo"><img src="${b.logo}" alt="${b.name}" onerror="this.src='${logoFallback}'"></div>
+        <div class="b-name">${b.name}</div>
+      </div>
+      <div class="b-pill">${rateLabel(b.pillPct)}</div>
+    </a>
+  `).join("");
+}
+function filtered(){
+  const q = state.q.trim().toLowerCase();
+  return STORES
+    .filter(s => (!state.cat || s.cat===state.cat) && (!q || s.name.toLowerCase().includes(q)))
+    .sort((a,b)=> (b.ratePct - a.ratePct) || a.name.localeCompare(b.name,'en'));
+}
+function rowHTML(s){
+  const rateLabel = pct => t("rate", pct);
+  const earnLabel = t("earn");
+  return `
+    <a class="row" href="${s.link}" target="_blank" rel="nofollow sponsored noopener" aria-label="${s.name}">
+      <img class="logo" src="${s.logo}" alt="${s.name}" onerror="this.src='${logoFallback}'">
+      <div class="meta">
+        <div class="name">${s.name}</div>
+        <div class="rate">${rateLabel(s.ratePct)}</div>
+      </div>
+      <button class="cta" aria-label="${earnLabel}">${earnLabel}</button>
+    </a>
+  `;
+}
+function renderList(){
+  const items = filtered();
+  const start = (state.page-1)*PAGE_SIZE;
+  const slice = items.slice(start,start+PAGE_SIZE);
+  $list.innerHTML = slice.map(rowHTML).join("") || `<div class="empty">${t("noStore")}</div>`;
+  renderPager(items.length);
+}
+function renderPager(total){
+  const pages = Math.max(1, Math.ceil(total/PAGE_SIZE));
+  const cur = Math.min(state.page, pages);
+  const mk = (label, page, disabled=false, active=false) =>
+    `<button class="pagebtn${active?' active':''}" ${disabled?'disabled':''} onclick="goPage(${page})" aria-label="${t("pagerLbl")} ${page}">${label}</button>`;
+  let html = "";
+  html += mk("«",1,cur===1);
+  html += mk("‹",Math.max(1,cur-1),cur===1);
+  const windowSize = 10;
+  let start = Math.max(1, cur - Math.floor(windowSize/2));
+  let end   = Math.min(pages, start + windowSize - 1);
+  start = Math.max(1, end - windowSize + 1);
+  for(let i=start;i<=end;i++) html += mk(String(i), i, false, i===cur);
+  html += mk("›",Math.min(pages,cur+1),cur===pages);
+  html += mk("»",pages,cur===pages);
+  $pager.innerHTML = html;
+}
+window.goPage = (p)=>{ state.page=p; renderList(); }
+
+function renderSheet(){
+  const isKo = (lang==="ko");
+  const catLabel = c => isKo ? c.labelKo : c.labelEn;
+  document.getElementById('sheetCats').innerHTML =
+    CATEGORIES.map(c=>`<button class="chip ${state.cat===c.id?'active':''}" onclick="pickCat('${c.id}')">${catLabel(c)}</button>`).join("");
+  document.getElementById('sheetTags').innerHTML =
+    TAGS.map(tg=>`<button class="chip" onclick="pickTag('${tg}')"># ${tg}</button>`).join("");
+}
+
+/* ---------------- 패널/이벤트 ---------------- */
+function openFilters(){ $filters.classList.add('show'); $filters.setAttribute('aria-hidden','false'); }
+function closeFilters(){ $filters.classList.remove('show'); $filters.setAttribute('aria-hidden','true'); }
+function resetFilters(){ state.cat=""; state.q=""; state.page=1; $qHome.value=""; updateBadge(); renderSheet(); renderList(); }
+
+window.pickCat = (id)=>{ state.cat = (state.cat===id ? "" : id); state.page=1; updateBadge(); renderSheet(); renderList(); };
+window.pickTag = (t)=>{ state.q = t; $qHome.value=t; state.page=1; updateBadge(); renderList(); closeFilters(); };
+
+function updateBadge(){
+  const n=(state.cat?1:0)+(state.q.trim()?1:0);
+  $badge.textContent = String(n);
+}
+
+/* ---------------- 초기화 ---------------- */
+document.getElementById('btnFiltersOpen').onclick = openFilters;
+$qHome.addEventListener('input', ()=>{ state.q=$qHome.value; state.page=1; updateBadge(); renderList(); });
+
+$btnLang.addEventListener('click', ()=>{
+  const next = (lang==="ko")? "en" : "ko";
+  const newUrl = new URL(location.href);
+  newUrl.searchParams.set("lang", next);
+  history.replaceState(null,"",newUrl.toString());
+  setLang(next);
+});
+$btnTheme.addEventListener('click', ()=>{
+  const current = document.documentElement.getAttribute("data-theme") || "auto";
+  const next = current==="auto" ? "light" : (current==="light" ? "dark" : "auto");
+  setTheme(next);
+});
+
+applyI18n();
+setTheme(savedTheme);
+renderBoosts(); renderSheet(); renderList(); updateBadge();
+</script>
+</body>
+</html>

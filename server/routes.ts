@@ -1,177 +1,65 @@
-import type { Express } from "express";
+// server/routes.ts
+import type { Express, Request, Response } from "express";
 import { createServer, type Server } from "http";
-import { storage } from "./storage";
-import { setupAuth, isAuthenticated } from "./replitAuth";
+import path from "path";
+import { fileURLToPath } from "url";
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+/**
+ * 이 함수 안에서 라우트를 전부 등록하고,
+ * 마지막에 HTTP 서버를 만들어서 index.ts로 돌려줍니다.
+ */
 export async function registerRoutes(app: Express): Promise<Server> {
-  // Auth middleware
-  await setupAuth(app);
-
-  // Auth routes
-  app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
-    try {
-      const userId = req.user.claims.sub;
-      const user = await storage.getUser(userId);
-      res.json(user);
-    } catch (error) {
-      console.error("Error fetching user:", error);
-      res.status(500).json({ message: "Failed to fetch user" });
-    }
+  // 1) /store, /stores → public/store.html 보여주기
+  app.get(["/store", "/stores"], (_req: Request, res: Response) => {
+    res.sendFile(path.resolve(__dirname, "../public/store.html"));
   });
 
-  // Store routes
-  app.get('/api/stores', async (req, res) => {
-    try {
-      const stores = await storage.getStores();
-      res.json(stores);
-    } catch (error) {
-      console.error("Error fetching stores:", error);
-      res.status(500).json({ message: "Failed to fetch stores" });
-    }
+  // 2) 제휴 리디렉트: /go/:id
+  //    (Impact/LinkPrice/Rakuten 등 네트워크별 sub 파라미터 다르게 지원)
+  const affiliateMap: Record<string, { base: string; sub: string }> = {
+    cvs:        { base: "https://impact.com/click?offer=cvs",         sub: "subId" },
+    faherty:    { base: "https://impact.com/click?offer=faherty",     sub: "subId" },
+    groupon:    { base: "https://linkprice.com/click?offer=groupon",  sub: "sid"   },
+    adidas:     { base: "https://linkprice.com/click?offer=adidas",   sub: "sid"   },
+    priceline:  { base: "https://rakuten.com/click?offer=priceline",  sub: "u1"    },
+    rentalcars: { base: "https://cj.com/click?offer=rentalcars",      sub: "sid"   },
+    officedepot:{ base: "https://impact.com/click?offer=officedepot", sub: "subId" },
+    // 필요 브랜드 계속 추가
+  };
+
+  app.get("/go/:id", (req: Request, res: Response) => {
+    const id = String(req.params.id || "").toLowerCase();
+    const aff = affiliateMap[id];
+    if (!aff) return res.status(404).send("Unknown brand");
+
+    // 유저 식별자(로그인 붙이면 userId로 교체)
+    const user = (req.query.user as string) || "anon";
+    const subId = encodeURIComponent(`${user}:${Date.now()}`);
+
+    const joiner = aff.base.includes("?") ? "&" : "?";
+    const url = `${aff.base}${joiner}${aff.sub}=${subId}` +
+                `&utm_source=bitback&utm_medium=aff&utm_campaign=${id}`;
+
+    console.log("[AFF-CLICK]", { id, user, ua: req.headers["user-agent"] });
+    return res.redirect(302, url);
   });
 
-  app.get('/api/stores/featured', async (req, res) => {
-    try {
-      const stores = await storage.getFeaturedStores();
-      res.json(stores);
-    } catch (error) {
-      console.error("Error fetching featured stores:", error);
-      res.status(500).json({ message: "Failed to fetch featured stores" });
-    }
+  // (옵션) 샘플 API — 프론트에서 /api/brands로 불러오고 싶을 때 사용
+  app.get("/api/brands", (_req: Request, res: Response) => {
+    res.json({
+      data: [
+        { id:"cvs", name:"CVS", countryCode:"US", minPrice:6.9,  rewardBps:200, logo:"https://logo.clearbit.com/cvs.com",  tags:["헬스","약국"], type:"AFFILIATE" },
+        { id:"faherty", name:"파허티", countryCode:"US", minPrice:29, rewardBps:300, logo:"https://logo.clearbit.com/fahertybrand.com", tags:["패션"], type:"AFFILIATE" },
+        { id:"groupon", name:"그루폰", countryCode:"US", minPrice:5.5, rewardBps:650, logo:"https://logo.clearbit.com/groupon.com", tags:["딜"], type:"AFFILIATE" },
+        { id:"adidas", name:"아디다스", countryCode:"KR", minPrice:19000, rewardBps:500, logo:"https://logo.clearbit.com/adidas.com", tags:["스포츠"], type:"AFFILIATE" },
+      ],
+    });
   });
 
-  app.get('/api/stores/:id', async (req, res) => {
-    try {
-      const store = await storage.getStore(req.params.id);
-      if (!store) {
-        return res.status(404).json({ message: "Store not found" });
-      }
-      res.json(store);
-    } catch (error) {
-      console.error("Error fetching store:", error);
-      res.status(500).json({ message: "Failed to fetch store" });
-    }
-  });
-
-  app.get('/api/categories', async (req, res) => {
-    try {
-      const categories = await storage.getStoreCategories();
-      res.json(categories);
-    } catch (error) {
-      console.error("Error fetching categories:", error);
-      res.status(500).json({ message: "Failed to fetch categories" });
-    }
-  });
-
-  // Transaction routes
-  app.get('/api/transactions', isAuthenticated, async (req: any, res) => {
-    try {
-      const userId = req.user.claims.sub;
-      const transactions = await storage.getUserTransactions(userId);
-      res.json(transactions);
-    } catch (error) {
-      console.error("Error fetching transactions:", error);
-      res.status(500).json({ message: "Failed to fetch transactions" });
-    }
-  });
-
-  app.post('/api/transactions', isAuthenticated, async (req: any, res) => {
-    try {
-      const userId = req.user.claims.sub;
-      const transactionData = {
-        ...req.body,
-        userId,
-      };
-      const transaction = await storage.createTransaction(transactionData);
-      
-      // Update user balance if it's a cashback transaction
-      if (transaction.cashbackAmount && parseFloat(transaction.cashbackAmount) > 0) {
-        await storage.updateUserBalance(userId, transaction.cashbackAmount);
-      }
-      
-      res.json(transaction);
-    } catch (error) {
-      console.error("Error creating transaction:", error);
-      res.status(500).json({ message: "Failed to create transaction" });
-    }
-  });
-
-  // Daily Stack routes
-  app.get('/api/daily-stack', isAuthenticated, async (req: any, res) => {
-    try {
-      const userId = req.user.claims.sub;
-      const today = new Date();
-      const entry = await storage.getUserDailyStackEntry(userId, today);
-      res.json(entry);
-    } catch (error) {
-      console.error("Error fetching daily stack:", error);
-      res.status(500).json({ message: "Failed to fetch daily stack" });
-    }
-  });
-
-  app.post('/api/daily-stack/play', isAuthenticated, async (req: any, res) => {
-    try {
-      const userId = req.user.claims.sub;
-      const today = new Date();
-      
-      // Check if user already played today
-      const existingEntry = await storage.getUserDailyStackEntry(userId, today);
-      if (existingEntry) {
-        return res.status(400).json({ message: "Already played today" });
-      }
-
-      // Generate random reward between $0.01 and $100
-      const reward = (Math.random() * 99.99 + 0.01).toFixed(2);
-      
-      const entry = await storage.createDailyStackEntry({
-        userId,
-        date: today,
-        reward,
-        completed: true,
-      });
-
-      // Update user balance
-      await storage.updateUserBalance(userId, reward);
-
-      res.json(entry);
-    } catch (error) {
-      console.error("Error playing daily stack:", error);
-      res.status(500).json({ message: "Failed to play daily stack" });
-    }
-  });
-
-  // User stats routes
-  app.get('/api/user/stats', isAuthenticated, async (req: any, res) => {
-    try {
-      const userId = req.user.claims.sub;
-      const stats = await storage.getUserEarningsStats(userId);
-      res.json(stats);
-    } catch (error) {
-      console.error("Error fetching user stats:", error);
-      res.status(500).json({ message: "Failed to fetch user stats" });
-    }
-  });
-
-  // Update user preferences
-  app.patch('/api/user/preferences', isAuthenticated, async (req: any, res) => {
-    try {
-      const userId = req.user.claims.sub;
-      const { language, currency } = req.body;
-      
-      await storage.upsertUser({
-        id: userId,
-        language,
-        currency,
-      });
-      
-      const user = await storage.getUser(userId);
-      res.json(user);
-    } catch (error) {
-      console.error("Error updating user preferences:", error);
-      res.status(500).json({ message: "Failed to update preferences" });
-    }
-  });
-
-  const httpServer = createServer(app);
-  return httpServer;
+  // 마지막: HTTP 서버 만들어서 리턴( index.ts 에서 listen 함 )
+  const server = createServer(app);
+  return server;
 }
