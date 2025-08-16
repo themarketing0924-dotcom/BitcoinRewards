@@ -2,18 +2,18 @@ import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
 // Import translations
-import en from '../../public/locales/en/translation.json';
-import ko from '../../public/locales/ko/translation.json';
-import es from '../../public/locales/es/translation.json';
-import fr from '../../public/locales/fr/translation.json';
-import de from '../../public/locales/de/translation.json';
-import ja from '../../public/locales/ja/translation.json';
-import zh from '../../public/locales/zh/translation.json';
-import pt from '../../public/locales/pt/translation.json';
-import ru from '../../public/locales/ru/translation.json';
-import ar from '../../public/locales/ar/translation.json';
-import it from '../../public/locales/it/translation.json';
-import nl from '../../public/locales/nl/translation.json';
+import en from '../locales/en/translation.json';
+import ko from '../locales/ko/translation.json';
+import es from '../locales/es/translation.json';
+import fr from '../locales/fr/translation.json';
+import de from '../locales/de/translation.json';
+import ja from '../locales/ja/translation.json';
+import zh from '../locales/zh/translation.json';
+import pt from '../locales/pt/translation.json';
+import ru from '../locales/ru/translation.json';
+import ar from '../locales/ar/translation.json';
+import it from '../locales/it/translation.json';
+import nl from '../locales/nl/translation.json';
 
 const resources = {
   en: { translation: en },
