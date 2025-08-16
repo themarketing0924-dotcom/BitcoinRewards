@@ -108,4 +108,126 @@ export default function LoginPage() {
     }
   };
 
-  const handleSocial = (p: "kakao" | "naver" | "google"
+  const handleSocial = (provider: "kakao" | "naver" | "google") => {
+    // TODO: Implement social login
+    console.log(`Social login with ${provider}`);
+    // Example: window.location.href = `/api/auth/${provider}`;
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center p-4">
+      <Card className="w-full max-w-md">
+        <CardContent className="p-6">
+          <div className="text-center mb-6">
+            <h1 className="text-2xl font-bold">{t("login.title", "Welcome")}</h1>
+            <p className="text-gray-600">{t("login.subtitle", "Sign in to your account")}</p>
+          </div>
+
+          <Tabs value={activeTab} onValueChange={(value) => setActiveTab(value as "signup" | "signin")}>
+            <TabsList className="grid w-full grid-cols-2">
+              <TabsTrigger value="signup">{t("login.signup", "Sign Up")}</TabsTrigger>
+              <TabsTrigger value="signin">{t("login.signin", "Sign In")}</TabsTrigger>
+            </TabsList>
+
+            <TabsContent value="signup" className="space-y-4">
+              <div className="space-y-2">
+                <Input
+                  type="email"
+                  placeholder={t("login.email", "Email")}
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  data-testid="input-email"
+                />
+                <Input
+                  type={showPw ? "text" : "password"}
+                  placeholder={t("login.password", "Password")}
+                  value={pw}
+                  onChange={(e) => setPw(e.target.value)}
+                  data-testid="input-password"
+                />
+              </div>
+              
+              {err && <p className="text-red-500 text-sm">{err}</p>}
+              
+              <Button 
+                className="w-full" 
+                onClick={handlePasswordLogin} 
+                disabled={loading}
+                data-testid="button-signup"
+              >
+                {loading ? t("login.loading", "Loading...") : t("login.signup", "Sign Up")}
+              </Button>
+            </TabsContent>
+
+            <TabsContent value="signin" className="space-y-4">
+              <div className="space-y-2">
+                <Input
+                  type="email"
+                  placeholder={t("login.email", "Email")}
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  data-testid="input-email"
+                />
+                <Input
+                  type={showPw ? "text" : "password"}
+                  placeholder={t("login.password", "Password")}
+                  value={pw}
+                  onChange={(e) => setPw(e.target.value)}
+                  data-testid="input-password"
+                />
+              </div>
+              
+              {err && <p className="text-red-500 text-sm">{err}</p>}
+              
+              <Button 
+                className="w-full" 
+                onClick={handlePasswordLogin} 
+                disabled={loading}
+                data-testid="button-signin"
+              >
+                {loading ? t("login.loading", "Loading...") : t("login.signin", "Sign In")}
+              </Button>
+            </TabsContent>
+          </Tabs>
+
+          <div className="mt-6">
+            <div className="relative">
+              <div className="absolute inset-0 flex items-center">
+                <span className="w-full border-t" />
+              </div>
+              <div className="relative flex justify-center text-xs uppercase">
+                <span className="bg-white px-2 text-gray-500">
+                  {t("login.orContinueWith", "Or continue with")}
+                </span>
+              </div>
+            </div>
+
+            <div className="mt-4 grid grid-cols-3 gap-3">
+              <Button 
+                variant="outline" 
+                onClick={() => handleSocial("google")}
+                data-testid="button-google"
+              >
+                {L.google}
+              </Button>
+              <Button 
+                variant="outline" 
+                onClick={() => handleSocial("kakao")}
+                data-testid="button-kakao"
+              >
+                {L.kakao}
+              </Button>
+              <Button 
+                variant="outline" 
+                onClick={() => handleSocial("naver")}
+                data-testid="button-naver"
+              >
+                {L.naver}
+              </Button>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
