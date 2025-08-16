@@ -3,6 +3,7 @@ import type { Express, Request, Response } from "express";
 import { createServer, type Server } from "http";
 import path from "path";
 import { fileURLToPath } from "url";
+import { isAuthenticated } from "./replitAuth";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -45,6 +46,64 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
     console.log("[AFF-CLICK]", { id, user, ua: req.headers["user-agent"] });
     return res.redirect(302, url);
+  });
+
+  // User authentication API
+  app.get("/api/auth/user", (req: Request, res: Response) => {
+    if (!req.isAuthenticated()) {
+      return res.status(401).json({ message: "Not authenticated" });
+    }
+    
+    const user = req.user as any;
+    res.json({
+      id: user.claims?.sub,
+      email: user.claims?.email,
+      firstName: user.claims?.first_name,
+      lastName: user.claims?.last_name,
+      profileImageUrl: user.claims?.profile_image_url,
+      isAuthenticated: true
+    });
+  });
+
+  // Sample API for testing - user stats
+  app.get("/api/user/stats", isAuthenticated, (_req: Request, res: Response) => {
+    res.json({
+      totalEarnings: "12.50",
+      monthlyEarnings: "4.25",
+      transactionCount: 8
+    });
+  });
+
+  // Sample API for featured stores
+  app.get("/api/stores/featured", (_req: Request, res: Response) => {
+    res.json([
+      { id: "amazon", name: "Amazon", cashback: "2%", logo: "https://logo.clearbit.com/amazon.com" },
+      { id: "target", name: "Target", cashback: "5%", logo: "https://logo.clearbit.com/target.com" },
+      { id: "bestbuy", name: "Best Buy", cashback: "3%", logo: "https://logo.clearbit.com/bestbuy.com" }
+    ]);
+  });
+
+  // Daily stack API
+  app.get("/api/daily-stack", isAuthenticated, (_req: Request, res: Response) => {
+    res.json({
+      canPlay: true,
+      amount: 0,
+      hasPlayed: false
+    });
+  });
+
+  // Transactions API
+  app.get("/api/transactions", isAuthenticated, (_req: Request, res: Response) => {
+    res.json([
+      {
+        id: "1",
+        type: "cashback",
+        amount: "2.50",
+        status: "completed",
+        date: new Date().toISOString(),
+        description: "Amazon purchase"
+      }
+    ]);
   });
 
   // (옵션) 샘플 API — 프론트에서 /api/brands로 불러오고 싶을 때 사용
