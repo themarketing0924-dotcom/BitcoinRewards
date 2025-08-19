@@ -13,6 +13,7 @@ import Dashboard from "@/pages/Dashboard";
 import Stores from "@/pages/Stores";
 import DailyStack from "@/pages/DailyStack";
 import Earn from "@/pages/Earn";
+import EarnNew from "@/pages/EarnNew";
 import Blog from "@/pages/Blog";
 import Help from "@/pages/Help";
 import WalletBalance from "@/pages/WalletBalance";
@@ -28,7 +29,8 @@ function Router() {
   return (
     <Switch>
       {/* Public routes accessible to everyone */}
-      <Route path="/earn" component={Earn} />
+      <Route path="/earn" component={EarnNew} />
+      <Route path="/earn-old" component={Earn} />
       <Route path="/stores" component={Stores} />
       <Route path="/blog" component={Blog} />
       <Route path="/help" component={Help} />
