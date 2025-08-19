@@ -37,7 +37,7 @@ export default function Dashboard() {
     retry: false,
   });
 
-  const { data: transactions, isLoading: transactionsLoading } = useQuery({
+  const { data: transactions = [], isLoading: transactionsLoading } = useQuery({
     queryKey: ['/api/transactions'],
     retry: false,
   });
@@ -102,7 +102,7 @@ export default function Dashboard() {
               ))}
             </div>
           ) : (
-            <EarningsChart data={userStats || { totalEarnings: '0', monthlyEarnings: '0', transactionCount: 0 }} />
+            <EarningsChart data={userStats as any || { totalEarnings: '0', monthlyEarnings: '0', transactionCount: 0 }} />
           )}
         </div>
 
@@ -116,7 +116,7 @@ export default function Dashboard() {
           </CardHeader>
           <CardContent>
             <div className="text-3xl font-bold text-foreground mb-2">
-              ${user?.availableBalance || '0.00'}
+              ${(userStats as any)?.availableBalance || '0.00'}
             </div>
             <p className="text-sm text-muted-foreground">
               {t('dashboard.readyToWithdraw')}
@@ -146,9 +146,9 @@ export default function Dashboard() {
                   </div>
                 ))}
               </div>
-            ) : transactions && transactions.length > 0 ? (
+            ) : Array.isArray(transactions) && transactions.length > 0 ? (
               <div className="space-y-4">
-                {transactions.map((transaction: Transaction) => (
+                {(transactions as Transaction[]).map((transaction: Transaction) => (
                   <div key={transaction.id} className="flex items-center justify-between p-4 border border-border rounded-lg">
                     <div className="flex items-center space-x-4">
                       <div className="w-10 h-10 bg-muted rounded-full flex items-center justify-center">

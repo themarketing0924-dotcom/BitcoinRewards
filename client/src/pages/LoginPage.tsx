@@ -279,9 +279,21 @@ export default function LoginPage() {
 
   const content = getBrandingContent();
 
-  const handleLogin = () => {/* TODO: submit login */};
-  const handleSignUp = () => {/* TODO: submit signup */};
-  const social = (p:"kakao"|"naver"|"google"|"apple"|"facebook") => { window.location.href = `/auth/${p}`; };
+  const handleLogin = () => {
+    // Direct login via Replit Auth
+    window.location.href = '/api/login';
+  };
+  
+  const handleSignUp = () => {
+    // Redirect to signup which uses the same Replit Auth
+    window.location.href = '/api/login';
+  };
+  
+  const social = (p:"kakao"|"naver"|"google"|"apple"|"facebook") => { 
+    // For now, all social logins redirect to Replit Auth
+    // TODO: Implement actual social auth providers
+    window.location.href = '/api/login';
+  };
 
   const languages = [
     { code: 'en', name: 'English', flag: '🇺🇸' },
