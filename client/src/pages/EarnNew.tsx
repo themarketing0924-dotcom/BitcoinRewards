@@ -264,7 +264,7 @@ export default function EarnNew() {
             <div className="text-2xl font-bold mb-2">bitback</div>
             <div className="text-sm mb-1 text-white/80">$Satoshi</div>
             <div className="text-xl font-bold mb-1">$772,057</div>
-            <div className="text-sm mb-6 text-white/80">${userStats?.totalEarnings || '339.89'}</div>
+            <div className="text-sm mb-6 text-white/80">${(userStats as any)?.totalEarnings || '339.89'}</div>
             
             <div className="space-y-4">
               <div className="flex items-center gap-3 bg-white/10 rounded-lg p-3">

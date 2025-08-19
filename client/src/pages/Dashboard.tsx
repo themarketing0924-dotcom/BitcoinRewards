@@ -106,6 +106,162 @@ export default function Dashboard() {
           )}
         </div>
 
+        {/* Earn Section - Lolli Style */}
+        <div className="mb-8">
+          <div className="flex gap-8">
+            {/* Sidebar */}
+            <div className="w-64 bg-primary dark:bg-primary/90 rounded-lg p-6 text-white h-fit">
+              <div className="text-2xl font-bold mb-2">bitback</div>
+              <div className="text-sm mb-1 text-white/80">$Satoshi</div>
+              <div className="text-xl font-bold mb-1">$772,057</div>
+              <div className="text-sm mb-6 text-white/80">${(userStats as any)?.totalEarnings || '339.89'}</div>
+              
+              <div className="space-y-4">
+                <div className="flex items-center gap-3 bg-white/10 rounded-lg p-3">
+                  <DollarSign className="h-5 w-5" />
+                  <span className="font-medium">Earn</span>
+                </div>
+                <div className="flex items-center gap-3 text-white/70 hover:text-white transition-colors cursor-pointer">
+                  <DollarSign className="h-5 w-5" />
+                  <span>Wallet</span>
+                </div>
+                <div className="flex items-center gap-3 text-white/70 hover:text-white transition-colors cursor-pointer">
+                  <Calendar className="h-5 w-5" />
+                  <span>Profile</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Main Earn Content */}
+            <div className="flex-1">
+              <h2 className="text-2xl font-bold mb-6">Earn from 25,000+ stores.</h2>
+              
+              {/* Search Bar */}
+              <div className="mb-6">
+                <div className="relative max-w-md mb-4">
+                  <div className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground">
+                    🔍
+                  </div>
+                  <input
+                    placeholder=""
+                    className="w-full pl-10 h-10 bg-muted/50 border-0 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
+                  />
+                </div>
+                <div className="mb-6">
+                  <button className="border border-border rounded-md px-4 py-2 text-sm bg-background hover:bg-muted/50 transition-colors">
+                    All Stores <span className="ml-1">⌄</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Store List */}
+              <div className="space-y-0 border border-border rounded-lg overflow-hidden">
+                <div className="flex items-center justify-between p-4 border-b border-border bg-background hover:bg-muted/30 transition-colors">
+                  <div className="flex items-center gap-4">
+                    <div className="w-10 h-10 bg-black rounded-full flex items-center justify-center">
+                      <span className="text-white font-bold">A</span>
+                    </div>
+                    <div className="flex-1">
+                      <div className="font-medium">Adidas</div>
+                    </div>
+                    <div className="text-sm text-muted-foreground">
+                      Up to 15% Back
+                    </div>
+                  </div>
+                  <button className="border border-primary text-primary hover:bg-primary hover:text-white rounded-md px-6 py-2 text-sm transition-colors">
+                    Shop
+                  </button>
+                </div>
+                
+                <div className="flex items-center justify-between p-4 border-b border-border bg-background hover:bg-muted/30 transition-colors">
+                  <div className="flex items-center gap-4">
+                    <div className="w-10 h-10 bg-purple-600 rounded-full flex items-center justify-center">
+                      <span className="text-white font-bold">U</span>
+                    </div>
+                    <div className="flex-1">
+                      <div className="font-medium">Udemy</div>
+                    </div>
+                    <div className="text-sm text-muted-foreground">
+                      Up to 12% Back
+                    </div>
+                  </div>
+                  <button className="border border-primary text-primary hover:bg-primary hover:text-white rounded-md px-6 py-2 text-sm transition-colors">
+                    Shop
+                  </button>
+                </div>
+                
+                <div className="flex items-center justify-between p-4 border-b border-border bg-background hover:bg-muted/30 transition-colors">
+                  <div className="flex items-center gap-4">
+                    <div className="w-10 h-10 bg-black rounded-full flex items-center justify-center">
+                      <span className="text-white font-bold">E</span>
+                    </div>
+                    <div className="flex-1">
+                      <div className="font-medium">Everlane</div>
+                    </div>
+                    <div className="text-sm text-muted-foreground">
+                      Up to 8% Back
+                    </div>
+                  </div>
+                  <button className="border border-primary text-primary hover:bg-primary hover:text-white rounded-md px-6 py-2 text-sm transition-colors">
+                    Shop
+                  </button>
+                </div>
+                
+                <div className="flex items-center justify-between p-4 border-b border-border bg-background hover:bg-muted/30 transition-colors">
+                  <div className="flex items-center gap-4">
+                    <div className="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center">
+                      <span className="text-white font-bold">G</span>
+                    </div>
+                    <div className="flex-1">
+                      <div className="font-medium">Groupon</div>
+                    </div>
+                    <div className="text-sm text-muted-foreground">
+                      Up to 8% Back
+                    </div>
+                  </div>
+                  <button className="border border-primary text-primary hover:bg-primary hover:text-white rounded-md px-6 py-2 text-sm transition-colors">
+                    Shop
+                  </button>
+                </div>
+                
+                <div className="flex items-center justify-between p-4 border-b border-border bg-background hover:bg-muted/30 transition-colors">
+                  <div className="flex items-center gap-4">
+                    <div className="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center">
+                      <span className="text-white font-bold">B</span>
+                    </div>
+                    <div className="flex-1">
+                      <div className="font-medium">Booking.com</div>
+                    </div>
+                    <div className="text-sm text-muted-foreground">
+                      Up to 6% Back
+                    </div>
+                  </div>
+                  <button className="border border-primary text-primary hover:bg-primary hover:text-white rounded-md px-6 py-2 text-sm transition-colors">
+                    Shop
+                  </button>
+                </div>
+                
+                <div className="flex items-center justify-between p-4 bg-background hover:bg-muted/30 transition-colors">
+                  <div className="flex items-center gap-4">
+                    <div className="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center">
+                      <span className="text-white font-bold">C</span>
+                    </div>
+                    <div className="flex-1">
+                      <div className="font-medium">Chewy</div>
+                    </div>
+                    <div className="text-sm text-muted-foreground">
+                      Up to 4% Back
+                    </div>
+                  </div>
+                  <button className="border border-primary text-primary hover:bg-primary hover:text-white rounded-md px-6 py-2 text-sm transition-colors">
+                    Shop
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
         {/* Balance Card */}
         <Card className="mb-8 bg-gradient-to-r from-primary/20 to-purple-500/20 border-primary/30">
           <CardHeader>
