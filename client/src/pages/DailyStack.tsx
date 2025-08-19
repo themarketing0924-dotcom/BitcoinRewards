@@ -45,7 +45,7 @@ export default function DailyStack() {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="text-center">
-          <div className="loading-pulse w-12 h-12 rounded-full mx-auto mb-4"></div>
+          <div className="loading-pulse w-12 h-12 rounded-full mx-auto mb-4 dark:bg-muted/50"></div>
           <p className="text-muted-foreground">{t('common.loading')}</p>
         </div>
       </div>

@@ -45,9 +45,9 @@ export default function Earn() {
             {[...Array(6)].map((_, i) => (
               <Card key={i} className="animate-pulse">
                 <CardContent className="p-6">
-                  <div className="h-12 w-12 bg-muted rounded-full mb-4"></div>
-                  <div className="h-4 bg-muted rounded mb-2"></div>
-                  <div className="h-3 bg-muted rounded w-2/3"></div>
+                  <div className="h-12 w-12 bg-muted dark:bg-muted/50 rounded-full mb-4"></div>
+                  <div className="h-4 bg-muted dark:bg-muted/50 rounded mb-2"></div>
+                  <div className="h-3 bg-muted dark:bg-muted/50 rounded w-2/3"></div>
                 </CardContent>
               </Card>
             ))}
@@ -60,7 +60,7 @@ export default function Earn() {
   return (
     <div className="min-h-screen bg-background">
       {/* Hero Section */}
-      <section className="bg-gradient-to-r from-primary/10 to-blue-600/10 py-16">
+      <section className="bg-gradient-to-r from-primary/10 to-blue-600/10 dark:from-primary/20 dark:to-blue-600/20 py-16">
         <div className="container mx-auto px-4 text-center">
           <h1 className="text-4xl md:text-6xl font-bold mb-6 gradient-text">
             {t('earn.title', '캐시백으로 수익 창출')}
@@ -223,7 +223,7 @@ export default function Earn() {
       </section>
 
       {/* How it Works */}
-      <section className="py-16 bg-muted/30">
+      <section className="py-16 bg-muted/30 dark:bg-muted/20">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-12">
             {t('earn.howItWorks', '어떻게 작동하나요?')}

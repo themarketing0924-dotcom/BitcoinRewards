@@ -70,9 +70,9 @@ export default function WalletBalance() {
             {[...Array(6)].map((_, i) => (
               <Card key={i} className="animate-pulse">
                 <CardContent className="p-6">
-                  <div className="h-4 bg-muted rounded mb-4"></div>
-                  <div className="h-8 bg-muted rounded mb-2"></div>
-                  <div className="h-3 bg-muted rounded w-2/3"></div>
+                  <div className="h-4 bg-muted dark:bg-muted/50 rounded mb-4"></div>
+                  <div className="h-8 bg-muted dark:bg-muted/50 rounded mb-2"></div>
+                  <div className="h-3 bg-muted dark:bg-muted/50 rounded w-2/3"></div>
                 </CardContent>
               </Card>
             ))}

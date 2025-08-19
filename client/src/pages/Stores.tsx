@@ -23,12 +23,12 @@ export default function Stores() {
   const [selectedCategory, setSelectedCategory] = useState<string>('');
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
 
-  const { data: stores, isLoading: storesLoading } = useQuery({
+  const { data: stores = [], isLoading: storesLoading } = useQuery({
     queryKey: ['/api/stores'],
     retry: false,
   });
 
-  const { data: categories, isLoading: categoriesLoading } = useQuery({
+  const { data: categories = [], isLoading: categoriesLoading } = useQuery({
     queryKey: ['/api/categories'],
     retry: false,
   });
@@ -63,7 +63,7 @@ export default function Stores() {
     },
   });
 
-  const filteredStores = stores?.filter((store: Store) => {
+  const filteredStores = (stores as Store[]).filter((store: Store) => {
     const matchesSearch = store.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
                          store.description?.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesCategory = !selectedCategory || store.categoryId === selectedCategory;
@@ -123,10 +123,10 @@ export default function Stores() {
                 <select
                   value={selectedCategory}
                   onChange={(e) => setSelectedCategory(e.target.value)}
-                  className="bg-background border border-border rounded-md px-3 py-2 text-sm"
+                  className="bg-background border border-border rounded-md px-3 py-2 text-sm text-foreground dark:bg-card dark:border-border"
                 >
                   <option value="">{t('stores.allCategories')}</option>
-                  {categories?.map((category: StoreCategory) => (
+                  {(categories as StoreCategory[]).map((category: StoreCategory) => (
                     <option key={category.id} value={category.id}>
                       {category.name}
                     </option>
@@ -171,8 +171,8 @@ export default function Stores() {
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-              {stores?.filter((store: Store) => store.featured).slice(0, 3).map((store: Store) => (
-                <Card key={store.id} className="bg-gradient-to-r from-primary/20 to-purple-500/20 border-primary/30">
+              {(stores as Store[]).filter((store: Store) => store.featured).slice(0, 3).map((store: Store) => (
+                <Card key={store.id} className="bg-gradient-to-r from-primary/20 to-purple-500/20 border-primary/30 dark:from-primary/30 dark:to-purple-500/30 dark:border-primary/40">
                   <CardContent className="p-4 text-center">
                     <div className="text-2xl mb-2">⭐</div>
                     <h3 className="font-semibold text-foreground">{store.name}</h3>
@@ -203,7 +203,7 @@ export default function Stores() {
           {selectedCategory && (
             <Badge variant="secondary" className="flex items-center space-x-1">
               <Filter className="h-3 w-3" />
-              <span>{categories?.find((c: StoreCategory) => c.id === selectedCategory)?.name}</span>
+              <span>{(categories as StoreCategory[]).find((c: StoreCategory) => c.id === selectedCategory)?.name}</span>
               <button
                 onClick={() => setSelectedCategory('')}
                 className="ml-1 hover:text-foreground"
