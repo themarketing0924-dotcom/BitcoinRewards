@@ -10,6 +10,7 @@ import { Badge } from '@/components/ui/badge';
 import { useQuery } from '@tanstack/react-query';
 import { History, DollarSign, Calendar, Check } from 'lucide-react';
 import { isUnauthorizedError } from '@/lib/authUtils';
+import { Link } from 'wouter';
 import type { Transaction } from '@shared/schema';
 
 export default function Dashboard() {
@@ -111,7 +112,7 @@ export default function Dashboard() {
           <div className="flex gap-8">
             {/* Sidebar */}
             <div className="w-64 bg-primary dark:bg-primary/90 rounded-lg p-6 text-white h-fit">
-              <div className="text-2xl font-bold mb-2">bitback</div>
+              <Link href="/" className="text-2xl font-bold mb-2 hover:text-white/80 transition-colors cursor-pointer block">bitback</Link>
               <div className="text-sm mb-1 text-white/80">$Satoshi</div>
               <div className="text-xl font-bold mb-1">$772,057</div>
               <div className="text-sm mb-6 text-white/80">${(userStats as any)?.totalEarnings || '339.89'}</div>
