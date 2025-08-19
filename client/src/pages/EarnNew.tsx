@@ -292,11 +292,11 @@ export default function EarnNew() {
                   placeholder=""
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="pl-10 h-10 bg-muted/50 border-0"
+                  className="pl-10 h-10 bg-gradient-to-r from-muted/80 to-muted/60 dark:from-muted/40 dark:to-muted/60 border border-border/30 focus:border-primary/50 shadow-sm transition-all"
                 />
               </div>
               <div className="mb-6">
-                <Button variant="outline" size="sm" className="rounded-md border">
+                <Button variant="outline" size="sm" className="rounded-md border bg-gradient-to-r from-background to-muted/20 hover:from-muted/30 hover:to-muted/50 transition-all duration-200 shadow-sm">
                   All Stores <span className="ml-1">⌄</span>
                 </Button>
               </div>
@@ -453,9 +453,9 @@ export default function EarnNew() {
                   placeholder="Search Categories & Stores"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="pl-10 pr-12"
+                  className="pl-10 pr-12 bg-gradient-to-r from-muted/80 to-muted/60 dark:from-muted/40 dark:to-muted/60 border border-border/30 focus:border-primary/50 shadow-sm transition-all"
                 />
-                <Button size="sm" className="absolute right-1 top-1 h-8 w-8 p-0">
+                <Button size="sm" className="absolute right-1 top-1 h-8 w-8 p-0 bg-gradient-to-r from-primary to-primary/80 hover:from-primary/90 hover:to-primary shadow-sm">
                   <Filter className="h-4 w-4" />
                 </Button>
               </div>

@@ -144,11 +144,11 @@ export default function Dashboard() {
                   </div>
                   <input
                     placeholder=""
-                    className="w-full pl-10 h-10 bg-muted/50 border-0 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
+                    className="w-full pl-10 h-10 bg-gradient-to-r from-muted/80 to-muted/60 dark:from-muted/40 dark:to-muted/60 border border-border/30 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary/50 shadow-sm transition-all"
                   />
                 </div>
                 <div className="mb-6">
-                  <button className="border border-border rounded-md px-4 py-2 text-sm bg-background hover:bg-muted/50 transition-colors">
+                  <button className="border border-border rounded-md px-4 py-2 text-sm bg-gradient-to-r from-background to-muted/20 hover:from-muted/30 hover:to-muted/50 transition-all duration-200 shadow-sm">
                     All Stores <span className="ml-1">⌄</span>
                   </button>
                 </div>
