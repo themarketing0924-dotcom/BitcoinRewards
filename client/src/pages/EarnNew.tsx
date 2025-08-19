@@ -257,8 +257,8 @@ export default function EarnNew() {
 
       {/* Main Content */}
       <div className="container mx-auto px-4 py-8">
-        {/* Desktop Layout */}
-        <div className="hidden lg:flex gap-8">
+        {/* Desktop Layout - Only version shown */}
+        <div className="flex gap-8">
           {/* Sidebar */}
           <div className="w-64 bg-primary dark:bg-primary/90 rounded-lg p-6 text-white h-fit">
             <div className="text-2xl font-bold mb-2">bitback</div>
@@ -439,8 +439,8 @@ export default function EarnNew() {
           </div>
         </div>
 
-        {/* Mobile Store List (appears when scrolling) */}
-        <div className="lg:hidden">
+        {/* Mobile layout removed - Desktop only */}
+        <div className="hidden">
           {/* Search - Fixed on mobile */}
           <div className="sticky top-0 bg-background z-10 py-4 border-b">
             <div className="flex items-center gap-2">
