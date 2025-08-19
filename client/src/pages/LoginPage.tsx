@@ -279,9 +279,26 @@ export default function LoginPage() {
 
   const content = getBrandingContent();
 
-  const handleLogin = () => {
-    // Direct login via Replit Auth
-    window.location.href = '/api/login';
+  const handleLogin = async () => {
+    try {
+      // Try demo login first for easier testing
+      const response = await fetch('/api/demo-login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include'
+      });
+      
+      if (response.ok) {
+        const data = await response.json();
+        window.location.href = data.redirectTo || '/dashboard';
+      } else {
+        // Fallback to Replit Auth if demo login fails
+        window.location.href = '/api/login';
+      }
+    } catch (error) {
+      // Fallback to Replit Auth on any error
+      window.location.href = '/api/login';
+    }
   };
   
   const handleSignUp = () => {

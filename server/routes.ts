@@ -65,6 +65,29 @@ export async function registerRoutes(app: Express): Promise<Server> {
     });
   });
 
+  // Demo login endpoint for testing (creates a session without full OAuth)
+  app.post("/api/demo-login", (req: Request, res: Response) => {
+    // Create a mock user session for testing
+    const mockUser = {
+      claims: {
+        sub: "demo-user-123",
+        email: "demo@bitback.com", 
+        first_name: "Demo",
+        last_name: "User",
+        profile_image_url: null
+      },
+      access_token: "demo-token",
+      expires_at: Math.floor(Date.now() / 1000) + 3600 // 1 hour from now
+    };
+    
+    req.login(mockUser, (err) => {
+      if (err) {
+        return res.status(500).json({ error: "Login failed" });
+      }
+      res.json({ success: true, redirectTo: "/dashboard" });
+    });
+  });
+
   // Sample API for testing - user stats
   app.get("/api/user/stats", isAuthenticated, (_req: Request, res: Response) => {
     res.json({
