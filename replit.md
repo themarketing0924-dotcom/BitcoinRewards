@@ -22,6 +22,9 @@ Preferred communication style: Simple, everyday language.
 ✓ Language-specific content and RTL support for Arabic
 ✓ Website color scheme integration (blue-based primary colors)
 ✓ Interactive language selector with 12 language support
+✓ Dark/Light mode responsive design for landing page signup elements
+✓ Enhanced visual contrast and accessibility across all theme modes
+✓ Improved gradient backgrounds and button styling for both themes
 
 ## System Architecture
 

@@ -69,7 +69,7 @@ export default function Landing() {
       
       {/* Hero Section */}
       <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-background to-secondary"></div>
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-background to-secondary dark:from-primary/30 dark:via-background dark:to-secondary/50"></div>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
           <div className="text-center">
             <h1 className="text-4xl md:text-6xl font-bold mb-6 text-balance">
@@ -92,7 +92,7 @@ export default function Landing() {
               <Button 
                 size="lg"
                 onClick={() => window.location.href = '/api/login'}
-                className="bg-primary hover:bg-primary/90 px-8 py-4 text-lg font-semibold"
+                className="bg-primary hover:bg-primary/90 text-primary-foreground dark:bg-primary dark:hover:bg-primary/90 dark:text-primary-foreground px-8 py-4 text-lg font-semibold transition-colors shadow-lg hover:shadow-xl"
               >
                 <CreditCard className="mr-2 h-5 w-5" />
                 {t('hero.cta.linkCard')}
@@ -100,7 +100,7 @@ export default function Landing() {
               <Button 
                 variant="outline" 
                 size="lg"
-                className="border-primary text-primary hover:bg-primary hover:text-primary-foreground px-8 py-4 text-lg font-semibold"
+                className="border-primary text-primary hover:bg-primary hover:text-primary-foreground dark:border-primary dark:text-primary dark:hover:bg-primary dark:hover:text-primary-foreground px-8 py-4 text-lg font-semibold transition-colors"
               >
                 <Chrome className="mr-2 h-5 w-5" />
                 {t('hero.cta.addChrome')}
@@ -118,7 +118,7 @@ export default function Landing() {
       </section>
 
       {/* Stats Section */}
-      <section className="py-16 bg-secondary/50">
+      <section className="py-16 bg-secondary/50 dark:bg-secondary/30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
             <div className="p-6">
@@ -173,7 +173,7 @@ export default function Landing() {
       </section>
 
       {/* How It Works */}
-      <section className="py-16 bg-secondary/30">
+      <section className="py-16 bg-secondary/30 dark:bg-secondary/20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-3xl font-bold mb-4">{t('howItWorks.title')}</h2>
@@ -211,26 +211,26 @@ export default function Landing() {
       {/* Daily Stack */}
       <section className="py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Card className="bg-gradient-to-r from-primary to-purple-600 text-white">
+          <Card className="bg-gradient-to-r from-primary via-primary to-purple-600 dark:from-primary/90 dark:via-primary/90 dark:to-purple-600/90 text-white dark:text-white border-0 shadow-lg">
             <CardContent className="p-8 md:p-12 text-center">
               <div className="mb-8">
                 <div className="text-6xl mb-4">🎁</div>
               </div>
               
-              <h2 className="text-3xl md:text-4xl font-bold mb-4">
+              <h2 className="text-3xl md:text-4xl font-bold mb-4 text-white">
                 {t('dailyStack.landing.title')}
               </h2>
-              <p className="text-xl text-blue-100 mb-2">
+              <p className="text-xl text-blue-100 dark:text-blue-200 mb-2">
                 {t('dailyStack.landing.question')}
               </p>
-              <p className="text-blue-100 mb-8">
+              <p className="text-blue-100 dark:text-blue-200 mb-8">
                 {t('dailyStack.landing.description')}
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button 
                   size="lg"
-                  className="bg-white text-primary hover:bg-gray-100 px-8 py-4 font-semibold"
+                  className="bg-white text-primary hover:bg-white/90 dark:bg-white dark:text-primary dark:hover:bg-white/90 px-8 py-4 font-semibold transition-colors"
                   onClick={() => window.location.href = '/api/login'}
                 >
                   <Gift className="mr-2 h-5 w-5" />
@@ -243,20 +243,20 @@ export default function Landing() {
       </section>
 
       {/* Press Mentions */}
-      <section className="py-16 bg-secondary/30">
+      <section className="py-16 bg-secondary/30 dark:bg-secondary/20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold mb-4">{t('press.title')}</h2>
             <p className="text-xl text-muted-foreground">{t('press.subtitle')}</p>
           </div>
           
-          <Card className="bg-primary/10 border-primary/20">
+          <Card className="bg-primary/10 dark:bg-primary/20 border-primary/20 dark:border-primary/30">
             <CardContent className="p-8">
-              <p className="text-center text-muted-foreground mb-6">{t('press.asSeenOn')}</p>
-              <div className="flex flex-wrap justify-center items-center gap-8 opacity-60">
-                <div className="text-2xl font-bold">CNN</div>
-                <div className="text-xl font-semibold">THE WALL STREET JOURNAL</div>
-                <div className="text-2xl font-bold">Forbes</div>
+              <p className="text-center text-muted-foreground dark:text-muted-foreground mb-6">{t('press.asSeenOn')}</p>
+              <div className="flex flex-wrap justify-center items-center gap-8 opacity-60 dark:opacity-70">
+                <div className="text-2xl font-bold text-foreground">CNN</div>
+                <div className="text-xl font-semibold text-foreground">THE WALL STREET JOURNAL</div>
+                <div className="text-2xl font-bold text-foreground">Forbes</div>
               </div>
             </CardContent>
           </Card>
@@ -266,9 +266,9 @@ export default function Landing() {
       <Footer />
 
       {/* Mobile CTA */}
-      <div className="fixed bottom-0 left-0 right-0 bg-primary p-4 md:hidden z-40">
+      <div className="fixed bottom-0 left-0 right-0 bg-primary dark:bg-primary/95 p-4 md:hidden z-40 backdrop-blur-sm border-t border-primary/20">
         <Button 
-          className="w-full bg-white text-primary font-semibold py-3"
+          className="w-full bg-white text-primary hover:bg-white/90 dark:bg-white dark:text-primary dark:hover:bg-white/90 font-semibold py-3 shadow-lg transition-colors"
           onClick={() => window.location.href = '/api/login'}
         >
           {t('hero.cta.getStarted')}
