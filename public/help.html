@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>돕다 (도움말) - bitback</title>
+  <link rel="stylesheet" href="/styles.css"/>
+  <meta name="theme-color" content="#2563eb"/>
+</head>
+<body>
+
+<header class="header">
+  <div class="container nav">
+    <a class="brand" href="/index.html">
+      <span class="brand-badge"><img src="/assets/logo.svg" alt="" width="20" height="20" /></span>
+      <span>bitback</span>
+    </a>
+    <nav class="navlinks">
+      <a href="/index.html">홈</a>
+      <a href="/help.html">돕다</a>
+      <a href="/terms.html">이용약관</a>
+      <a href="/privacy.html">개인정보 보호정책</a>
+      <a href="/cookies.html">쿠키 정책</a>
+    </nav>
+    <a class="cta" href="#">Chrome에 추가</a>
+  </div>
+</header>
+
+
+<section class="section">
+  <div class="container">
+    <h1 class="title">어떻게 도와드릴까요?</h1>
+    <p class="lead">자주 묻는 질문을 클릭하면 답변이 펼쳐집니다. (브랜드명은 'bitback')</p>
+
+    <div class="chips" style="margin:16px 0 24px">
+      <button class="badge tab-btn" data-tab="desktop">데스크톱</button>
+      <button class="badge tab-btn" data-tab="mobile">이동하는</button>
+      <button class="badge tab-btn" data-tab="bitcoin">비트코인</button>
+      <button class="badge tab-btn" data-tab="card">카드 부스트</button>
+    </div>
+
+    <div id="accordion" class="accordion"></div>
+
+    <div class="card" style="margin-top:24px">
+      <h3>추가 지원</h3>
+      <p>원하시는 답변이 없으신가요? <a href="mailto:support@bitback.com">support@bitback.com</a> 으로 문의해 주세요.</p>
+    </div>
+  </div>
+</section>
+<script>
+window.BITBACK_FAQ = {
+  desktop: [
+    {q:"고객 지원팀에 어떻게 연락할 수 있나요?", a:"이메일 <a href='mailto:support@bitback.com'>support@bitback.com</a> 로 문의하시면 됩니다."},
+    {q:"모바일에서 보상을 받을 수 있나요?", a:"네. iOS/Android 앱에서 제휴처를 통해 쇼핑하면 동일하게 적립됩니다."},
+    {q:"국제 사용자를 지원하나요?", a:"현재는 대한민국 우선 지원. 추후 지역 확대 예정입니다. VPN 이용은 적립 대상에서 제외될 수 있습니다."},
+    {q:"수입을 이체할 때 수수료가 있나요?", a:"은행/네트워크 조건에 따라 소액 수수료가 발생할 수 있습니다."},
+    {q:"Brave 브라우저를 사용할 수 있나요?", a:"크롬, 엣지, 사파리와 호환됩니다. Brave는 일부 보상 추적이 제한될 수 있습니다."}
+  ],
+  mobile: [
+    {q:"앱은 어디서 다운로드하나요?", a:"App Store와 Google Play에서 ‘bitback’을 검색 후 설치하세요."},
+    {q:"실수로 확장을 삭제했어요. 복원하려면?", a:"확장을 재설치하고 로그인하면 적립 내역은 계정에 안전하게 저장되어 복원됩니다."},
+    {q:"내 지갑이 왜 변동하나요?", a:"환율/네트워크 수수료/상점 정산에 따라 예상 보상 금액이 변동될 수 있습니다."}
+  ],
+  bitcoin: [
+    {q:"시작하려면 비트코인 지갑이 필요한가요?", a:"아니요. bitback 계정만으로 시작할 수 있고, 원하실 때 본인 지갑으로 출금하실 수 있습니다."},
+    {q:"모든 제품이 보상을 받을 수 있나요?", a:"일부 품목은 제휴처 정책에 따라 제외될 수 있습니다. 상점별 이용약관을 확인해 주세요."},
+    {q:"어떤 데이터가 저장되나요?", a:"구매 추적에 필요한 최소한의 데이터만 저장하며, 개인정보는 암호화되어 보호됩니다."}
+  ],
+  card: [
+    {q:"내 카드는 어디에서 관리할 수 있나요?", a:"프로필 → ‘연결된 카드’에서 카드 연결과 상태를 관리할 수 있습니다."},
+    {q:"카드 부스트를 활성화하면 보상은 언제 보이나요?", a:"일반적으로 12~72시간 내 활동 내역에 표시되며, 상점 정산 후 확정됩니다."},
+    {q:"Apple Pay를 사용할 수 있나요?", a:"네. Apple Wallet에 연결된 카드로 결제 시 Card Boost가 적용될 수 있습니다."}
+  ]
+};
+</script>
+
+
+<footer class="footer">
+  <div class="container cols">
+    <div>
+      <h4>bitback</h4>
+      <p class="lead">소비가 돈이 되는 개념으로,<br/>쇼핑할 때마다 비트코인 찾기.</p>
+      <div class="chips" style="margin-top:10px">
+        <span class="badge">iOS 앱</span>
+        <span class="badge">Android 앱</span>
+        <span class="badge">Chrome 확장</span>
+      </div>
+    </div>
+    <div>
+      <h4>회사</h4>
+      <ul>
+        <li><a href="/index.html">쇼핑</a></li>
+        <li><a href="/blog.html">블로그</a></li>
+        <li><a href="/help.html">도움말</a></li>
+        <li><a href="mailto:support@bitback.com">문의하기</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>법적 고지</h4>
+      <ul>
+        <li><a href="/terms.html">이용약관</a></li>
+        <li><a href="/privacy.html">개인정보 보호정책</a></li>
+        <li><a href="/cookies.html">쿠키 정책</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>연결</h4>
+      <ul>
+        <li><a href="#">X / Twitter</a></li>
+        <li><a href="#">YouTube</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Discord</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <div>© 2025 bitback. 모든 권리 보유.</div>
+    <div>사업자정보 · 연락처: support@bitback.com</div>
+  </div>
+</footer>
+
+<script src="/script.js"></script>
+</body></html>

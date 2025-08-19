@@ -1,0 +1,155 @@
+import { useTranslation } from 'react-i18next';
+import { Button } from '@/components/ui/button';
+import { LanguageSelector } from './LanguageSelector';
+import { ThemeToggle } from './ThemeToggle';
+import { useAuth } from '@/hooks/useAuth';
+import { Menu, X } from 'lucide-react';
+import { useState } from 'react';
+
+// 언어코드 정규화
+const norm = (raw?: string) => {
+  const v = (raw || '').toLowerCase();
+  if (v.startsWith('ko')) return 'ko';
+  if (v.startsWith('ja')) return 'ja';
+  if (v.startsWith('zh')) return 'zh';
+  if (v.startsWith('es')) return 'es';
+  if (v.startsWith('fr')) return 'fr';
+  if (v.startsWith('de')) return 'de';
+  if (v.startsWith('pt')) return 'pt';
+  if (v.startsWith('ru')) return 'ru';
+  if (v.startsWith('ar')) return 'ar';
+  if (v.startsWith('it')) return 'it';
+  if (v.startsWith('nl')) return 'nl';
+  return 'en';
+};
+
+// 현재 언어를 보존한 로그인/가입 URL 생성 (SSR 안전)
+const buildLoginUrl = (tab: 'signin' | 'signup') => {
+  if (typeof window === 'undefined') return `/login?tab=${tab}`; // SSR 가드
+  const url = new URL(window.location.href);
+  const fromQS = url.searchParams.get('lang') || '';
+  const fromLS = (typeof localStorage !== 'undefined' && localStorage.getItem('lang')) || '';
+  const guess = (typeof navigator !== 'undefined' && navigator.language) || '';
+  const lang = norm(fromQS || fromLS || guess || 'en');
+  return `/login?tab=${tab}&lang=${lang}`;
+};
+
+export function Header() {
+  const { t } = useTranslation();
+  const { user, isAuthenticated } = useAuth();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const loginUrl = buildLoginUrl('signin');
+  const signupUrl = buildLoginUrl('signup');
+
+  return (
+    <header className="bg-background/95 backdrop-blur-sm border-b border-border sticky top-0 z-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center h-16">
+          <a href="/" className="text-xl font-bold text-primary">BitBack</a>
+
+          {/* ===== 데스크톱 내비게이션 ===== */}
+          <nav className="hidden md:flex space-x-8">
+            <a href="/earn" className="text-muted-foreground hover:text-foreground">
+              {t('nav.earn','적립')}
+            </a>
+            {/* 정적 파일로 연결 */}
+            <a href="/blog.html" className="text-muted-foreground hover:text-foreground">
+              {t('nav.blog','블로그')}
+            </a>
+            <a href="/help.html" className="text-muted-foreground hover:text-foreground">
+              {t('nav.help','도움말')}
+            </a>
+
+            {isAuthenticated && (
+              <>
+                <a href="/wallet/balance" className="text-muted-foreground hover:text-foreground">
+                  {t('nav.wallet','지갑')}
+                </a>
+                <a href="/profile/settings" className="text-muted-foreground hover:text-foreground">
+                  {t('nav.profile','프로필')}
+                </a>
+              </>
+            )}
+          </nav>
+
+          <div className="flex items-center space-x-4">
+            <ThemeToggle />
+            <LanguageSelector />
+
+            {isAuthenticated ? (
+              <div className="flex items-center space-x-3">
+                <img
+                  src={(user as any)?.profileImageUrl || '/api/placeholder/32/32'}
+                  alt="user"
+                  className="w-8 h-8 rounded-full object-cover hidden sm:block"
+                />
+                <Button
+                  variant="ghost"
+                  onClick={() => (window.location.href = '/api/logout')}
+                  className="text-sm"
+                >
+                  {t('auth.logout','로그아웃')}
+                </Button>
+              </div>
+            ) : (
+              <div className="flex items-center space-x-2">
+                <a href={loginUrl} className="px-3 py-2 text-sm text-muted-foreground hover:text-foreground">
+                  {t('auth.login','로그인')}
+                </a>
+                <a
+                  href={signupUrl}
+                  className="text-sm px-3 py-2 rounded-md bg-primary text-primary-foreground hover:opacity-90"
+                >
+                  {t('auth.signup','가입하기')}
+                </a>
+              </div>
+            )}
+
+            <Button
+              variant="ghost"
+              size="sm"
+              className="md:hidden"
+              onClick={() => setMobileMenuOpen(v => !v)}
+              aria-label="Toggle menu"
+            >
+              {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </Button>
+          </div>
+        </div>
+
+        {/* ===== 모바일 내비게이션 ===== */}
+        {mobileMenuOpen && (
+          <div className="md:hidden border-t border-border py-4">
+            <nav className="flex flex-col space-y-2">
+              <a href="/earn" className="px-2 py-2 text-muted-foreground hover:text-foreground block">
+                {t('nav.earn','적립')}
+              </a>
+              {/* 정적 파일로 연결 */}
+              <a href="/blog.html" className="px-2 py-2 text-muted-foreground hover:text-foreground block">
+                {t('nav.blog','블로그')}
+              </a>
+              <a href="/help.html" className="px-2 py-2 text-muted-foreground hover:text-foreground block">
+                {t('nav.help','도움말')}
+              </a>
+
+              {!isAuthenticated && (
+                <div className="flex gap-2 pt-2">
+                  <a href={loginUrl} className="flex-1 text-center px-3 py-2 rounded-md border">
+                    {t('auth.login','로그인')}
+                  </a>
+                  <a
+                    href={signupUrl}
+                    className="flex-1 text-center px-3 py-2 rounded-md bg-primary text-primary-foreground"
+                  >
+                    {t('auth.signup','가입하기')}
+                  </a>
+                </div>
+              )}
+            </nav>
+          </div>
+        )}
+      </div>
+    </header>
+  );
+}

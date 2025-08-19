@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flag-icons@6.6.6/css/flag-icons.min.css">
+
+  <title>홈 - bitback</title>
+  <link rel="stylesheet" href="/styles.css"/>
+  <meta name="theme-color" content="#2563eb"/>
+</head>
+<body>
+
+<header class="header">
+  <div class="container nav">
+    <a class="brand" href="/index.html">
+      <span class="brand-badge"><img src="/assets/logo.svg" alt="" width="20" height="20" /></span>
+      <span>bitback</span>
+    </a>
+    <nav class="navlinks">
+      <a href="/index.html">홈</a>
+      <a href="/help.html">돕다</a>
+      <a href="/terms.html">이용약관</a>
+      <a href="/privacy.html">개인정보 보호정책</a>
+      <a href="/cookies.html">쿠키 정책</a>
+    </nav>
+    <a class="cta" href="#">Chrome에 추가</a>
+  </div>
+</header>
+
+
+<section class="hero">
+  <div class="container grid grid-2">
+    <div>
+      <span class="kicker">bitback</span>
+      <h1>소비가 돈이 되는 개념으로<br/><span style="color:var(--brand)">쇼핑할 때마다 비트코인 찾기</span></h1>
+      <p>무료 브라우저 확장과 앱으로 25,000+ 제휴 매장에서 최대 30% 캐시백을 비트코인으로 적립하세요.</p>
+      <div style="display:flex;gap:10px;margin-top:8px">
+        <a class="cta" href="#">내 카드 연결</a>
+        <a class="cta" style="background:var(--brand-700)" href="#">Chrome에 추가</a>
+      </div>
+    </div>
+    <div class="card">
+      <h3>작동 원리</h3>
+      <ol>
+        <li>bitback® 확장을 설치하거나 앱을 다운로드</li>
+        <li>앱에서 제휴처를 통해 쇼핑</li>
+        <li>적립된 보상을 비트코인으로 수령</li>
+      </ol>
+      <div class="notice" style="margin-top:16px">
+        <strong>데일리 그리트</strong><br/>
+        매일 접속만 해도 보너스 추첨 기회!
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container grid grid-2">
+    <div class="card">
+      <h3>인기 카테고리</h3>
+      <p class="lead">패션, 식료품, 배달앱, 여행, 구독 서비스까지 폭넓게 지원.</p>
+    </div>
+    <div class="card">
+      <h3>신뢰와 보안</h3>
+      <p class="lead">은행 수준 암호화, 카드 토큰화, 프라이버시 우선 설계.</p>
+    </div>
+  </div>
+</section>
+
+
+<footer class="footer">
+  <div class="container cols">
+    <div>
+      <h4>bitback</h4>
+      <p class="lead">소비가 돈이 되는 개념으로,<br/>쇼핑할 때마다 비트코인 찾기.</p>
+      <div class="chips" style="margin-top:10px">
+        <span class="badge">iOS 앱</span>
+        <span class="badge">Android 앱</span>
+        <span class="badge">Chrome 확장</span>
+      </div>
+    </div>
+    <div>
+      <h4>회사</h4>
+      <ul>
+        <li><a href="/index.html">쇼핑</a></li>
+        <li><a href="/blog.html">블로그</a></li>
+        <li><a href="/help.html">도움말</a></li>
+        <li><a href="mailto:support@bitback.com">문의하기</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>법적 고지</h4>
+      <ul>
+        <li><a href="/terms.html">이용약관</a></li>
+        <li><a href="/privacy.html">개인정보 보호정책</a></li>
+        <li><a href="/cookies.html">쿠키 정책</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>연결</h4>
+      <ul>
+        <li><a href="#">X / Twitter</a></li>
+        <li><a href="#">YouTube</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Discord</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <div>© 2025 bitback. 모든 권리 보유.</div>
+    <div>사업자정보 · 연락처: support@bitback.com</div>
+  </div>
+</footer>
+
+<script src="/script.js"></script>
+  <script>
+    (function () {
+      const wrap = document.getElementById('langWrap');
+      const btn = document.getElementById('langBtn');
+      const menu = document.getElementById('langMenu');
+      const flagSpan = document.getElementById('langFlag');
+      const labelSpan = document.getElementById('langLabel');
+
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        menu.classList.toggle('hidden');
+      });
+
+      document.querySelectorAll('.lang-option').forEach((el) => {
+        el.addEventListener('click', () => {
+          const flag = el.dataset.flag;
+          const name = el.querySelector('span + span').textContent.trim();
+          flagSpan.className = 'fi fi-' + flag + ' rounded-full';
+          labelSpan.textContent = name;
+          menu.classList.add('hidden');
+          // 필요 시 여기서 실제 언어 변경 로직 연결
+          // ex) window.location.search='?lang=' + el.dataset.lang;
+        });
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!wrap.contains(e.target)) menu.classList.add('hidden');
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') menu.classList.add('hidden');
+      });
+    })();
+  </script>
+
+</body></html>
