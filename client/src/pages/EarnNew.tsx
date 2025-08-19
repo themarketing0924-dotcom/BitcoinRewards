@@ -286,135 +286,150 @@ export default function EarnNew() {
           <div className="flex-1">
             {/* Search Bar */}
             <div className="mb-6">
-              <div className="relative max-w-md">
+              <div className="relative max-w-md mb-4">
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                 <Input
-                  placeholder="Search Categories & Stores"
+                  placeholder=""
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="pl-10 pr-12 h-12"
+                  className="pl-10 h-10 bg-muted/50 border-0"
                 />
-                <Button size="sm" className="absolute right-1 top-1 h-10 w-10 p-0">
-                  <Filter className="h-4 w-4" />
-                </Button>
               </div>
-              <div className="mt-4">
-                <Button variant="outline" size="sm" className="rounded-full">
-                  All Stores ⌄
+              <div className="mb-6">
+                <Button variant="outline" size="sm" className="rounded-md border">
+                  All Stores <span className="ml-1">⌄</span>
                 </Button>
               </div>
             </div>
 
-            {/* Store List */}
-            <div className="space-y-3">
-              <div className="flex items-center justify-between p-4 bg-card rounded-lg border hover:shadow-md transition-shadow">
+            {/* Store List - Lolli Desktop Style */}
+            <div className="space-y-0 border border-border rounded-lg overflow-hidden">
+              <div className="flex items-center justify-between p-4 border-b border-border bg-background hover:bg-muted/30 transition-colors">
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-black rounded-full flex items-center justify-center">
-                    <span className="text-white font-bold text-lg">A</span>
+                  <div className="w-10 h-10 bg-black rounded-full flex items-center justify-center">
+                    <span className="text-white font-bold">A</span>
                   </div>
-                  <div>
-                    <div className="font-semibold text-lg">Adidas</div>
-                    <div className="text-primary font-medium">Up to 15% Back</div>
+                  <div className="flex-1">
+                    <div className="font-medium">Adidas</div>
+                  </div>
+                  <div className="text-sm text-muted-foreground">
+                    Up to 15% Back
                   </div>
                 </div>
                 <Button 
                   variant="outline" 
-                  className="rounded-full border-primary text-primary px-8 hover:bg-primary hover:text-white"
+                  size="sm"
+                  className="text-primary border-primary hover:bg-primary hover:text-white rounded-md px-6"
                   onClick={() => handleEarnClick(featuredStores[2])}
                 >
                   Shop
                 </Button>
               </div>
               
-              <div className="flex items-center justify-between p-4 bg-card rounded-lg border hover:shadow-md transition-shadow">
+              <div className="flex items-center justify-between p-4 border-b border-border bg-background hover:bg-muted/30 transition-colors">
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center">
-                    <span className="text-white font-bold text-lg">U</span>
+                  <div className="w-10 h-10 bg-purple-600 rounded-full flex items-center justify-center">
+                    <span className="text-white font-bold">U</span>
                   </div>
-                  <div>
-                    <div className="font-semibold text-lg">Udemy</div>
-                    <div className="text-primary font-medium">Up to 12% Back</div>
+                  <div className="flex-1">
+                    <div className="font-medium">Udemy</div>
+                  </div>
+                  <div className="text-sm text-muted-foreground">
+                    Up to 12% Back
                   </div>
                 </div>
                 <Button 
                   variant="outline" 
-                  className="rounded-full border-primary text-primary px-8 hover:bg-primary hover:text-white"
+                  size="sm"
+                  className="text-primary border-primary hover:bg-primary hover:text-white rounded-md px-6"
                   onClick={() => handleEarnClick(featuredStores[9])}
                 >
                   Shop
                 </Button>
               </div>
               
-              <div className="flex items-center justify-between p-4 bg-card rounded-lg border hover:shadow-md transition-shadow">
+              <div className="flex items-center justify-between p-4 border-b border-border bg-background hover:bg-muted/30 transition-colors">
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-black rounded-full flex items-center justify-center">
-                    <span className="text-white font-bold text-lg">E</span>
+                  <div className="w-10 h-10 bg-black rounded-full flex items-center justify-center">
+                    <span className="text-white font-bold">E</span>
                   </div>
-                  <div>
-                    <div className="font-semibold text-lg">Everlane</div>
-                    <div className="text-primary font-medium">Up to 8% Back</div>
+                  <div className="flex-1">
+                    <div className="font-medium">Everlane</div>
+                  </div>
+                  <div className="text-sm text-muted-foreground">
+                    Up to 8% Back
                   </div>
                 </div>
                 <Button 
                   variant="outline" 
-                  className="rounded-full border-primary text-primary px-8 hover:bg-primary hover:text-white"
+                  size="sm"
+                  className="text-primary border-primary hover:bg-primary hover:text-white rounded-md px-6"
                   onClick={() => handleEarnClick(featuredStores[14])}
                 >
                   Shop
                 </Button>
               </div>
               
-              <div className="flex items-center justify-between p-4 bg-card rounded-lg border hover:shadow-md transition-shadow">
+              <div className="flex items-center justify-between p-4 border-b border-border bg-background hover:bg-muted/30 transition-colors">
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-green-600 rounded-full flex items-center justify-center">
-                    <span className="text-white font-bold text-lg">G</span>
+                  <div className="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center">
+                    <span className="text-white font-bold">G</span>
                   </div>
-                  <div>
-                    <div className="font-semibold text-lg">Groupon</div>
-                    <div className="text-primary font-medium">Up to 8% Back</div>
+                  <div className="flex-1">
+                    <div className="font-medium">Groupon</div>
+                  </div>
+                  <div className="text-sm text-muted-foreground">
+                    Up to 8% Back
                   </div>
                 </div>
                 <Button 
                   variant="outline" 
-                  className="rounded-full border-primary text-primary px-8 hover:bg-primary hover:text-white"
+                  size="sm"
+                  className="text-primary border-primary hover:bg-primary hover:text-white rounded-md px-6"
                   onClick={() => handleEarnClick(featuredStores[11])}
                 >
                   Shop
                 </Button>
               </div>
               
-              <div className="flex items-center justify-between p-4 bg-card rounded-lg border hover:shadow-md transition-shadow">
+              <div className="flex items-center justify-between p-4 border-b border-border bg-background hover:bg-muted/30 transition-colors">
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center">
-                    <span className="text-white font-bold text-lg">B</span>
+                  <div className="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center">
+                    <span className="text-white font-bold">B</span>
                   </div>
-                  <div>
-                    <div className="font-semibold text-lg">Booking.com</div>
-                    <div className="text-primary font-medium">Up to 6% Back</div>
+                  <div className="flex-1">
+                    <div className="font-medium">Booking.com</div>
+                  </div>
+                  <div className="text-sm text-muted-foreground">
+                    Up to 6% Back
                   </div>
                 </div>
                 <Button 
                   variant="outline" 
-                  className="rounded-full border-primary text-primary px-8 hover:bg-primary hover:text-white"
+                  size="sm"
+                  className="text-primary border-primary hover:bg-primary hover:text-white rounded-md px-6"
                   onClick={() => handleEarnClick(featuredStores[12])}
                 >
                   Shop
                 </Button>
               </div>
               
-              <div className="flex items-center justify-between p-4 bg-card rounded-lg border hover:shadow-md transition-shadow">
+              <div className="flex items-center justify-between p-4 bg-background hover:bg-muted/30 transition-colors">
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center">
-                    <span className="text-white font-bold text-lg">C</span>
+                  <div className="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center">
+                    <span className="text-white font-bold">C</span>
                   </div>
-                  <div>
-                    <div className="font-semibold text-lg">Chewy</div>
-                    <div className="text-primary font-medium">Up to 4% Back</div>
+                  <div className="flex-1">
+                    <div className="font-medium">Chewy</div>
+                  </div>
+                  <div className="text-sm text-muted-foreground">
+                    Up to 4% Back
                   </div>
                 </div>
                 <Button 
                   variant="outline" 
-                  className="rounded-full border-primary text-primary px-8 hover:bg-primary hover:text-white"
+                  size="sm"
+                  className="text-primary border-primary hover:bg-primary hover:text-white rounded-md px-6"
                   onClick={() => handleEarnClick(featuredStores[13])}
                 >
                   Shop
