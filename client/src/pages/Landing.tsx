@@ -118,7 +118,7 @@ export default function Landing() {
       </section>
 
       {/* Stats Section */}
-      <section className="py-16 bg-secondary/50 dark:bg-secondary/30">
+      <section className="py-16 bg-gradient-to-r from-blue-50 via-indigo-50 to-purple-50 dark:from-blue-950/50 dark:via-indigo-950/50 dark:to-purple-950/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
             <div className="p-6">
@@ -173,7 +173,7 @@ export default function Landing() {
       </section>
 
       {/* How It Works */}
-      <section className="py-16 bg-secondary/30 dark:bg-secondary/20">
+      <section className="py-16 bg-gradient-to-br from-slate-50 via-gray-50 to-zinc-50 dark:from-slate-900/50 dark:via-gray-900/50 dark:to-zinc-900/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-3xl font-bold mb-4">{t('howItWorks.title')}</h2>
@@ -243,7 +243,7 @@ export default function Landing() {
       </section>
 
       {/* Press Mentions */}
-      <section className="py-16 bg-secondary/30 dark:bg-secondary/20">
+      <section className="py-16 bg-gradient-to-l from-emerald-50 via-teal-50 to-cyan-50 dark:from-emerald-950/50 dark:via-teal-950/50 dark:to-cyan-950/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold mb-4">{t('press.title')}</h2>
