@@ -10,8 +10,8 @@ export function Footer() {
           <h4 className="font-bold mb-3">회사</h4>
           <ul className="space-y-2 text-sm">
             <li><a href="/" className="hover:underline">쇼핑</a></li>
-            <li><a href="/blog.html" className="hover:underline">블로그</a></li>
-            <li><a href="/help.html" className="hover:underline">도움말</a></li>
+            <li><a href="/blog" className="hover:underline" data-testid="link-blog">블로그</a></li>
+            <li><a href="/help" className="hover:underline" data-testid="link-help">도움말</a></li>
             <li><a href="mailto:support@bitback.com" className="hover:underline">문의하기</a></li>
           </ul>
         </div>
