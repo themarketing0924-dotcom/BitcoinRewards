@@ -53,13 +53,13 @@ export default function DailyStack() {
   }
 
   // Calculate stats from entries
-  const totalWinnings = allEntries?.reduce((sum: number, entry: DailyStackEntry) => 
-    sum + parseFloat(entry.reward), 0) || 0;
-  const playedDays = allEntries?.length || 0;
+  const totalWinnings = Array.isArray(allEntries) ? allEntries.reduce((sum: number, entry: DailyStackEntry) => 
+    sum + parseFloat(entry.reward), 0) : 0;
+  const playedDays = Array.isArray(allEntries) ? allEntries.length : 0;
   const avgWinning = playedDays > 0 ? totalWinnings / playedDays : 0;
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background dark:bg-background">
       <Header />
       
       <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -128,7 +128,7 @@ export default function DailyStack() {
 
         {/* Daily Stack Game */}
         <div className="mb-8">
-          <DailyStackGame todayEntry={todayEntry} />
+          <DailyStackGame todayEntry={todayEntry as DailyStackEntry} />
         </div>
 
         {/* Recent Winnings */}
@@ -149,7 +149,7 @@ export default function DailyStack() {
                   </div>
                 ))}
               </div>
-            ) : allEntries && allEntries.length > 0 ? (
+            ) : Array.isArray(allEntries) && allEntries.length > 0 ? (
               <div className="space-y-4">
                 {allEntries.slice(0, 10).map((entry: DailyStackEntry) => (
                   <div key={entry.id} className="flex items-center justify-between p-4 border border-border rounded-lg">

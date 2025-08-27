@@ -82,7 +82,7 @@ export default function EarnNew() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background dark:bg-background">
       <Header />
       
       {/* Mobile Hero Section - Removed */}

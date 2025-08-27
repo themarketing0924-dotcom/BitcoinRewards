@@ -62,6 +62,42 @@ export default function Help() {
       question: t('help.faq.6.question', '계정 보안은 어떻게 강화할 수 있나요?'),
       answer: t('help.faq.6.answer', '2단계 인증을 활성화하고, 강력한 비밀번호를 사용하며, 정기적으로 비밀번호를 변경하는 것을 권장합니다.'),
       category: 'security'
+    },
+    {
+      id: '7',
+      question: t('help.faq.7.question', 'BitBack 계정을 삭제하려면 어떻게 해야 하나요?'),
+      answer: t('help.faq.7.answer', '계정 설정에서 "계정 삭제" 옵션을 선택하거나 고객지원팀에 문의해 주세요. 계정 삭제 시 모든 데이터가 영구적으로 삭제되며 복구할 수 없습니다.'),
+      category: 'account'
+    },
+    {
+      id: '8',
+      question: t('help.faq.8.question', '최소 출금 금액이 있나요?'),
+      answer: t('help.faq.8.answer', '네, 최소 출금 금액은 $10입니다. 이 금액 이상이 되면 언제든지 출금할 수 있습니다.'),
+      category: 'payments'
+    },
+    {
+      id: '9',
+      question: t('help.faq.9.question', '어떤 스토어에서 캐시백을 받을 수 있나요?'),
+      answer: t('help.faq.9.answer', 'Amazon, Target, Walmart, Best Buy 등 25,000개 이상의 파트너 스토어에서 캐시백을 받을 수 있습니다. 전체 스토어 목록은 "Earn" 페이지에서 확인하세요.'),
+      category: 'earning'
+    },
+    {
+      id: '10',
+      question: t('help.faq.10.question', '비트코인 가격 변동이 내 수익에 어떤 영향을 주나요?'),
+      answer: t('help.faq.10.answer', '비트코인으로 캐시백을 받을 경우, 수령 시점의 비트코인 가격으로 계산됩니다. 가격 변동에 따라 실제 가치가 달라질 수 있으므로 현금 옵션도 제공합니다.'),
+      category: 'payments'
+    },
+    {
+      id: '11',
+      question: t('help.faq.11.question', '친구 추천 프로그램이 있나요?'),
+      answer: t('help.faq.11.answer', '네, 친구를 추천하면 추천인과 피추천인 모두에게 보너스 캐시백을 제공합니다. 자세한 내용은 "Refer Friends" 페이지를 확인하세요.'),
+      category: 'rewards'
+    },
+    {
+      id: '12',
+      question: t('help.faq.12.question', 'BitBack 모바일 앱이 있나요?'),
+      answer: t('help.faq.12.answer', '네, iOS와 Android용 모바일 앱을 제공합니다. App Store나 Google Play에서 "BitBack"을 검색해서 다운로드하세요.'),
+      category: 'account'
     }
   ];
 
@@ -71,7 +107,7 @@ export default function Help() {
   );
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background dark:bg-background">
       {/* Header */}
       <div className="bg-gradient-to-r from-primary/10 to-blue-600/10 dark:from-primary/20 dark:to-blue-600/20 py-16">
         <div className="container mx-auto px-4 text-center">
