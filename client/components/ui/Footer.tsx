@@ -20,9 +20,9 @@ export function Footer() {
         <div>
           <h4 className="font-bold mb-3">법적 고지</h4>
           <ul className="space-y-2 text-sm">
-            <li><a href="/terms.html" className="hover:underline">이용약관</a></li>
-            <li><a href="/privacy.html" className="hover:underline">개인정보 보호정책</a></li>
-            <li><a href="/cookies.html" className="hover:underline">쿠키 정책</a></li>
+            <li><a href="/terms" className="hover:underline" data-testid="link-terms">이용약관</a></li>
+            <li><a href="/privacy" className="hover:underline" data-testid="link-privacy">개인정보 보호정책</a></li>
+            <li><a href="/cookies" className="hover:underline" data-testid="link-cookies">쿠키 정책</a></li>
           </ul>
         </div>
 

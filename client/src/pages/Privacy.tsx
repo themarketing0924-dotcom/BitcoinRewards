@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Shield, Calendar, Lock, Eye, Database, UserCheck } from "lucide-react";
+import { ArrowLeft, Shield, Calendar, Lock, Eye, Database, UserCheck, CreditCard, Globe, Settings } from "lucide-react";
 
 export default function Privacy() {
   const { t } = useTranslation();
@@ -17,6 +17,7 @@ export default function Privacy() {
               size="sm" 
               onClick={() => window.history.back()}
               className="mr-4"
+              data-testid="button-back"
             >
               <ArrowLeft className="h-4 w-4 mr-2" />
               {t('common.back', '뒤로가기')}
@@ -25,19 +26,19 @@ export default function Privacy() {
           <div className="text-center">
             <Shield className="h-16 w-16 text-primary mx-auto mb-6" />
             <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
-              {t('privacy.title', '개인정보 보호정책')}
+              {t('privacy.title', 'Privacy Policy')}
             </h1>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              {t('privacy.subtitle', 'BitBack이 개인정보를 수집, 이용, 보호하는 방법에 대한 정책')}
+              {t('privacy.subtitle', 'How BitBack collects, uses, shares, and protects your information')}
             </p>
             <div className="flex items-center justify-center gap-6 mt-6 text-sm text-muted-foreground">
               <div className="flex items-center gap-2">
                 <Calendar className="h-4 w-4" />
-                <span>{t('privacy.lastUpdated', '최종 업데이트')}: 2025년 8월 27일</span>
+                <span>{t('privacy.lastUpdated', 'Last Updated')}: August 27, 2025</span>
               </div>
               <div className="flex items-center gap-2">
                 <Lock className="h-4 w-4" />
-                <span>{t('privacy.gdprCompliant', 'GDPR 준수')}</span>
+                <span>{t('privacy.gdprCompliant', 'Privacy Compliant')}</span>
               </div>
             </div>
           </div>
@@ -45,205 +46,350 @@ export default function Privacy() {
       </div>
 
       <div className="container mx-auto px-4 py-12 max-w-4xl">
+        {/* Introduction */}
+        <Card className="mb-8 border-primary/20">
+          <CardContent className="pt-6">
+            <p className="text-muted-foreground leading-relaxed">
+              This privacy policy ("Privacy Policy") describes how BitBack Inc. ("BitBack," "we," "us," or "our") collects, uses, shares, and protects information in connection with our websites, mobile websites, mobile applications, browser applications, and any related services that refer or link to this Privacy Policy ("Services").
+            </p>
+            <div className="mt-4 p-4 bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800 rounded-lg">
+              <p className="text-amber-800 dark:text-amber-200 text-sm">
+                <strong>Important:</strong> By accessing or using our Services, you agree to this Privacy Policy and the Terms and Conditions. If you do not agree with our policies and practices, you can choose not to use our Services.
+              </p>
+            </div>
+          </CardContent>
+        </Card>
+
         <div className="space-y-8">
-          {/* Section 1: 개인정보 수집 */}
+          {/* Section 1: Collection of Information */}
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Database className="h-5 w-5 text-primary" />
-                {t('privacy.section1.title', '개인정보 수집')}
+                <span className="bg-primary/20 text-primary px-2 py-1 rounded text-sm">1</span>
+                <Database className="h-5 w-5" />
+                {t('privacy.section1.title', 'Collection of Information')}
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <p className="text-muted-foreground leading-relaxed">
-                {t('privacy.section1.content', 'BitBack은 서비스 제공을 위해 다음과 같은 개인정보를 수집합니다.')}
+                We collect, process and use information about you in various ways depending on your actions and how you use our Services.
               </p>
               
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
-                  <h4 className="font-semibold mb-2 text-foreground">{t('privacy.section1.required', '필수 정보')}</h4>
-                  <ul className="list-disc list-inside text-muted-foreground space-y-1 text-sm">
-                    <li>{t('privacy.section1.req1', '이름, 이메일 주소')}</li>
-                    <li>{t('privacy.section1.req2', '생년월일 (연령 확인)')}</li>
-                    <li>{t('privacy.section1.req3', '지갑 주소 (비트코인)')}</li>
-                    <li>{t('privacy.section1.req4', '구매 내역 및 캐시백 정보')}</li>
+                  <h4 className="font-semibold mb-2">Personal Information We Collect:</h4>
+                  <ul className="list-disc list-inside text-muted-foreground space-y-1 text-sm ml-4">
+                    <li>First and last name, email address</li>
+                    <li>Phone number, birthdate (for personalization)</li>
+                    <li>Cryptocurrency account identifier or address</li>
+                    <li>Payment and bank account information</li>
+                    <li>Transaction data and purchase history</li>
+                    <li>Device identifiers and IP addresses</li>
                   </ul>
                 </div>
                 <div>
-                  <h4 className="font-semibold mb-2 text-foreground">{t('privacy.section1.optional', '선택 정보')}</h4>
-                  <ul className="list-disc list-inside text-muted-foreground space-y-1 text-sm">
-                    <li>{t('privacy.section1.opt1', '전화번호 (SMS 알림)')}</li>
-                    <li>{t('privacy.section1.opt2', '프로필 사진')}</li>
-                    <li>{t('privacy.section1.opt3', '선호 카테고리')}</li>
-                    <li>{t('privacy.section1.opt4', '마케팅 수신 동의')}</li>
+                  <h4 className="font-semibold mb-2">How We Collect Information:</h4>
+                  <ul className="list-disc list-inside text-muted-foreground space-y-1 text-sm ml-4">
+                    <li>When you register or sign in</li>
+                    <li>Through our website and mobile apps</li>
+                    <li>Via browser extension usage</li>
+                    <li>From third-party accounts and partners</li>
+                    <li>Through cookies and tracking technologies</li>
+                    <li>From Program Partners you interact with</li>
                   </ul>
                 </div>
               </div>
-            </CardContent>
-          </Card>
 
-          {/* Section 2: 개인정보 이용목적 */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Eye className="h-5 w-5 text-primary" />
-                {t('privacy.section2.title', '개인정보 이용목적')}
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <p className="text-muted-foreground leading-relaxed">
-                {t('privacy.section2.content', '수집된 개인정보는 다음 목적으로만 이용됩니다.')}
-              </p>
-              <ul className="list-disc list-inside text-muted-foreground space-y-2 ml-4">
-                <li>{t('privacy.section2.item1', '회원가입 및 계정 관리')}</li>
-                <li>{t('privacy.section2.item2', '캐시백 서비스 제공 및 리워드 지급')}</li>
-                <li>{t('privacy.section2.item3', '고객 지원 및 문의 응답')}</li>
-                <li>{t('privacy.section2.item4', '서비스 개선 및 신규 서비스 개발')}</li>
-                <li>{t('privacy.section2.item5', '법적 의무 이행 (세법, KYC 등)')}</li>
-                <li>{t('privacy.section2.item6', '마케팅 및 프로모션 (동의 시에만)')}</li>
-              </ul>
-            </CardContent>
-          </Card>
-
-          {/* Section 3: 개인정보 보관 및 삭제 */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Lock className="h-5 w-5 text-primary" />
-                {t('privacy.section3.title', '개인정보 보관 및 삭제')}
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <p className="text-muted-foreground leading-relaxed">
-                {t('privacy.section3.content', '개인정보는 수집 목적 달성 후 지체없이 삭제됩니다.')}
-              </p>
-              <div className="grid md:grid-cols-2 gap-6">
-                <div>
-                  <h4 className="font-semibold mb-2 text-foreground">{t('privacy.section3.retention', '보관기간')}</h4>
-                  <ul className="list-disc list-inside text-muted-foreground space-y-1 text-sm">
-                    <li>{t('privacy.section3.ret1', '회원정보: 탈퇴 후 즉시 삭제')}</li>
-                    <li>{t('privacy.section3.ret2', '거래기록: 5년 (세법)')}</li>
-                    <li>{t('privacy.section3.ret3', '로그 데이터: 3개월')}</li>
-                    <li>{t('privacy.section3.ret4', '마케팅 동의: 철회 시 즉시 삭제')}</li>
-                  </ul>
-                </div>
-                <div>
-                  <h4 className="font-semibold mb-2 text-foreground">{t('privacy.section3.deletion', '삭제방법')}</h4>
-                  <ul className="list-disc list-inside text-muted-foreground space-y-1 text-sm">
-                    <li>{t('privacy.section3.del1', '물리적 완전 삭제')}</li>
-                    <li>{t('privacy.section3.del2', '암호화 키 삭제')}</li>
-                    <li>{t('privacy.section3.del3', '백업 데이터 포함 삭제')}</li>
-                    <li>{t('privacy.section3.del4', '삭제 완료 통지')}</li>
-                  </ul>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Section 4: 개인정보 제3자 제공 */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <UserCheck className="h-5 w-5 text-primary" />
-                {t('privacy.section4.title', '개인정보 제3자 제공')}
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <p className="text-muted-foreground leading-relaxed">
-                {t('privacy.section4.content', 'BitBack은 원칙적으로 개인정보를 제3자에게 제공하지 않습니다. 단, 다음의 경우에만 예외적으로 제공할 수 있습니다.')}
-              </p>
-              <ul className="list-disc list-inside text-muted-foreground space-y-2 ml-4">
-                <li>{t('privacy.section4.item1', '법령에 의한 요구가 있는 경우')}</li>
-                <li>{t('privacy.section4.item2', '수사기관의 수사목적으로 법령에 정해진 절차에 따른 요구가 있는 경우')}</li>
-                <li>{t('privacy.section4.item3', '파트너 스토어와의 캐시백 정산 (최소한의 정보)')}</li>
-                <li>{t('privacy.section4.item4', '서비스 제공을 위한 필수 업체 (결제, 배송 등)')}</li>
-              </ul>
-            </CardContent>
-          </Card>
-
-          {/* Section 5: 개인정보 보호 조치 */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Shield className="h-5 w-5 text-primary" />
-                {t('privacy.section5.title', '개인정보 보호 조치')}
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <p className="text-muted-foreground leading-relaxed">
-                {t('privacy.section5.content', 'BitBack은 개인정보 보호를 위해 다음과 같은 기술적, 관리적 조치를 취하고 있습니다.')}
-              </p>
-              <div className="grid md:grid-cols-2 gap-6">
-                <div>
-                  <h4 className="font-semibold mb-2 text-foreground">{t('privacy.section5.technical', '기술적 조치')}</h4>
-                  <ul className="list-disc list-inside text-muted-foreground space-y-1 text-sm">
-                    <li>{t('privacy.section5.tech1', 'AES-256 암호화')}</li>
-                    <li>{t('privacy.section5.tech2', 'HTTPS 보안 통신')}</li>
-                    <li>{t('privacy.section5.tech3', '침입 탐지 시스템')}</li>
-                    <li>{t('privacy.section5.tech4', '정기적 보안 점검')}</li>
-                  </ul>
-                </div>
-                <div>
-                  <h4 className="font-semibold mb-2 text-foreground">{t('privacy.section5.administrative', '관리적 조치')}</h4>
-                  <ul className="list-disc list-inside text-muted-foreground space-y-1 text-sm">
-                    <li>{t('privacy.section5.admin1', '접근 권한 최소화')}</li>
-                    <li>{t('privacy.section5.admin2', '직원 보안 교육')}</li>
-                    <li>{t('privacy.section5.admin3', '개인정보 처리 방침 수립')}</li>
-                    <li>{t('privacy.section5.admin4', '개인정보보호책임자 지정')}</li>
-                  </ul>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Section 6: 이용자 권리 */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <UserCheck className="h-5 w-5 text-primary" />
-                {t('privacy.section6.title', '이용자의 권리')}
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <p className="text-muted-foreground leading-relaxed">
-                {t('privacy.section6.content', '이용자는 언제든지 다음과 같은 권리를 행사할 수 있습니다.')}
-              </p>
-              <ul className="list-disc list-inside text-muted-foreground space-y-2 ml-4">
-                <li>{t('privacy.section6.item1', '개인정보 처리현황 통지 요구')}</li>
-                <li>{t('privacy.section6.item2', '개인정보 열람 요구')}</li>
-                <li>{t('privacy.section6.item3', '개인정보 정정·삭제 요구')}</li>
-                <li>{t('privacy.section6.item4', '개인정보 처리정지 요구')}</li>
-                <li>{t('privacy.section6.item5', '손해배상 청구')}</li>
-              </ul>
-              <div className="mt-4 p-4 bg-primary/10 rounded-lg">
-                <p className="text-sm text-foreground">
-                  <strong>{t('privacy.section6.exercise', '권리 행사 방법')}:</strong> privacy@bitback.com으로 이메일 또는 계정 설정에서 직접 요청
+              <div className="mt-4 p-4 bg-blue-50 dark:bg-blue-950/20 border border-blue-200 dark:border-blue-800 rounded-lg">
+                <p className="text-blue-800 dark:text-blue-200 text-sm">
+                  <strong>Card-Linked Offers:</strong> When you connect payment cards, we collect transaction data including account types, transaction categories, and merchant information to calculate your rewards.
                 </p>
               </div>
             </CardContent>
           </Card>
 
-          {/* Section 7: 쿠키 정책 */}
+          {/* Section 2: Use of Information */}
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Database className="h-5 w-5 text-primary" />
-                {t('privacy.section7.title', '쿠키 정책')}
+                <span className="bg-primary/20 text-primary px-2 py-1 rounded text-sm">2</span>
+                <Eye className="h-5 w-5" />
+                {t('privacy.section2.title', 'Use of Information We Collect')}
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <p className="text-muted-foreground leading-relaxed">
-                {t('privacy.section7.content', 'BitBack은 서비스 개선을 위해 쿠키를 사용합니다.')}
+                We use your personal information and technical information for the following purposes:
               </p>
-              <ul className="list-disc list-inside text-muted-foreground space-y-2 ml-4">
-                <li>{t('privacy.section7.item1', '필수 쿠키: 로그인 상태 유지, 보안')}</li>
-                <li>{t('privacy.section7.item2', '기능 쿠키: 언어 설정, 테마 선택')}</li>
-                <li>{t('privacy.section7.item3', '분석 쿠키: 서비스 이용 패턴 분석 (선택)')}</li>
-                <li>{t('privacy.section7.item4', '마케팅 쿠키: 맞춤형 광고 (선택)')}</li>
-              </ul>
-              <p className="text-sm text-muted-foreground mt-4">
-                {t('privacy.section7.note', '브라우저 설정에서 쿠키 사용을 거부할 수 있으나, 일부 서비스 이용에 제한이 있을 수 있습니다.')}
+              
+              <div className="grid md:grid-cols-2 gap-6">
+                <div>
+                  <h4 className="font-semibold mb-2">Service Provision:</h4>
+                  <ul className="list-disc list-inside text-muted-foreground space-y-1 text-sm ml-4">
+                    <li>Process account registration and enrollment</li>
+                    <li>Manage your account and preferences</li>
+                    <li>Facilitate interactions with Program Partners</li>
+                    <li>Deliver rewards and identify opportunities</li>
+                    <li>Send technical notices and security alerts</li>
+                    <li>Assess risk and prevent fraud</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 className="font-semibold mb-2">Personalization & Marketing:</h4>
+                  <ul className="list-disc list-inside text-muted-foreground space-y-1 text-sm ml-4">
+                    <li>Create preference profiles for personalization</li>
+                    <li>Display relevant offers and recommendations</li>
+                    <li>Send newsletters and promotional content</li>
+                    <li>Provide targeted advertising</li>
+                    <li>Administer contests and promotions</li>
+                    <li>Manage referral programs</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div className="mt-4 p-4 bg-green-50 dark:bg-green-950/20 border border-green-200 dark:border-green-800 rounded-lg">
+                <p className="text-green-800 dark:text-green-200 text-sm">
+                  <strong>Service Improvement:</strong> We analyze usage patterns, track performance indicators, and conduct research to enhance our services and develop new features.
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Section 3: Disclosure of Information */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <span className="bg-primary/20 text-primary px-2 py-1 rounded text-sm">3</span>
+                <UserCheck className="h-5 w-5" />
+                {t('privacy.section3.title', 'Disclosure of Information')}
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <p className="text-muted-foreground leading-relaxed">
+                We may share the information we collect, including your personal information, under the following circumstances:
               </p>
+              
+              <div className="space-y-4">
+                <div>
+                  <h4 className="font-semibold mb-2">Service Providers</h4>
+                  <p className="text-muted-foreground text-sm">
+                    We share information with service providers who perform business operations on our behalf, including support services, authentication, fraud prevention, transaction processing, and analytics.
+                  </p>
+                </div>
+                
+                <div>
+                  <h4 className="font-semibold mb-2">Program Partners</h4>
+                  <p className="text-muted-foreground text-sm">
+                    When you participate in our Program, we share necessary information with Program Partners to connect your activities with rewards and enable offer completion tracking.
+                  </p>
+                </div>
+                
+                <div>
+                  <h4 className="font-semibold mb-2">Legal Requirements</h4>
+                  <p className="text-muted-foreground text-sm">
+                    We may disclose information in response to legal process, governmental investigations, to protect rights and safety, or to enforce our terms and policies.
+                  </p>
+                </div>
+                
+                <div>
+                  <h4 className="font-semibold mb-2">Business Transfers</h4>
+                  <p className="text-muted-foreground text-sm">
+                    Information may be shared in connection with mergers, acquisitions, or other business transfers involving our assets or operations.
+                  </p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Section 4: Cookies and Tracking */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <span className="bg-primary/20 text-primary px-2 py-1 rounded text-sm">4</span>
+                <Globe className="h-5 w-5" />
+                {t('privacy.section4.title', 'Advertising, Analytics & Tracking Technologies')}
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <p className="text-muted-foreground leading-relaxed">
+                We use various technologies to collect information about your use of our Services and to provide personalized experiences.
+              </p>
+              
+              <div className="grid md:grid-cols-2 gap-6">
+                <div>
+                  <h4 className="font-semibold mb-2">Google Analytics:</h4>
+                  <ul className="list-disc list-inside text-muted-foreground space-y-1 text-sm ml-4">
+                    <li>Track traffic and usage statistics</li>
+                    <li>Analyze visitor behavior and demographics</li>
+                    <li>Improve advertising effectiveness</li>
+                    <li>Enable remarketing and targeted ads</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 className="font-semibold mb-2">Cookies & Tracking:</h4>
+                  <ul className="list-disc list-inside text-muted-foreground space-y-1 text-sm ml-4">
+                    <li>Essential cookies for functionality</li>
+                    <li>Analytics cookies for usage patterns</li>
+                    <li>Advertising cookies for personalization</li>
+                    <li>Cross-device linking capabilities</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div className="mt-4 p-4 bg-purple-50 dark:bg-purple-950/20 border border-purple-200 dark:border-purple-800 rounded-lg">
+                <p className="text-purple-800 dark:text-purple-200 text-sm">
+                  <strong>Opt-Out Options:</strong> You can control cookie preferences through your browser settings or opt-out of Google Analytics using their available tools. Note that disabling cookies may limit certain features.
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Section 5: Information Protection */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <span className="bg-primary/20 text-primary px-2 py-1 rounded text-sm">5</span>
+                <Shield className="h-5 w-5" />
+                {t('privacy.section5.title', 'How We Protect Your Personal Information')}
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <p className="text-muted-foreground leading-relaxed">
+                We take reasonable measures to protect information about you from loss, theft, misuse and unauthorized access, disclosure, alteration, and destruction.
+              </p>
+              
+              <div className="grid md:grid-cols-2 gap-6">
+                <div>
+                  <h4 className="font-semibold mb-2">Security Measures:</h4>
+                  <ul className="list-disc list-inside text-muted-foreground space-y-1 text-sm ml-4">
+                    <li>Secure encrypted connections (TLS protocol)</li>
+                    <li>Strong encryption for sensitive data</li>
+                    <li>Regular security audits and monitoring</li>
+                    <li>Access controls and authentication</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 className="font-semibold mb-2">Data Retention:</h4>
+                  <ul className="list-disc list-inside text-muted-foreground space-y-1 text-sm ml-4">
+                    <li>Retain data until account closure</li>
+                    <li>Anonymize and aggregate after deletion</li>
+                    <li>Backup retention for legal compliance</li>
+                    <li>Not used for credit reporting purposes</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div className="mt-4 p-4 bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-800 rounded-lg">
+                <p className="text-red-800 dark:text-red-200 text-sm">
+                  <strong>Important Notice:</strong> While we use reasonable security measures, transmission via the Internet is not completely secure. We cannot guarantee absolute security of your information.
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Section 6: Your Choices */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <span className="bg-primary/20 text-primary px-2 py-1 rounded text-sm">6</span>
+                <Settings className="h-5 w-5" />
+                {t('privacy.section6.title', 'Your Choices')}
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <p className="text-muted-foreground leading-relaxed">
+                You have various choices regarding your personal information and how we communicate with you.
+              </p>
+              
+              <div className="space-y-4">
+                <div>
+                  <h4 className="font-semibold mb-2">Accessing & Correcting Information</h4>
+                  <p className="text-muted-foreground text-sm mb-2">
+                    You can update your account information through Settings. You may permanently delete your account by contacting privacy@bitback.com.
+                  </p>
+                  <ul className="list-disc list-inside text-muted-foreground space-y-1 text-sm ml-4">
+                    <li>Account deletion within 90 days of request</li>
+                    <li>Transaction data retained for financial auditing</li>
+                    <li>Request deletion from third parties we've shared with</li>
+                  </ul>
+                </div>
+                
+                <div>
+                  <h4 className="font-semibold mb-2">Communication Preferences</h4>
+                  <ul className="list-disc list-inside text-muted-foreground space-y-1 text-sm ml-4">
+                    <li><strong>Email:</strong> Opt out of promotional emails anytime</li>
+                    <li><strong>Mobile:</strong> Configure push notifications in device settings</li>
+                    <li><strong>SMS:</strong> Reply STOP to opt out or remove number from account</li>
+                    <li><strong>Apps:</strong> Uninstall mobile app or browser extension to stop data collection</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div className="mt-4 p-4 bg-indigo-50 dark:bg-indigo-950/20 border border-indigo-200 dark:border-indigo-800 rounded-lg">
+                <p className="text-indigo-800 dark:text-indigo-200 text-sm">
+                  <strong>California Residents:</strong> You may request information about our disclosure of personal information to third parties for direct marketing purposes by emailing privacy@bitback.com.
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Section 7: Third Parties & Social Features */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <span className="bg-primary/20 text-primary px-2 py-1 rounded text-sm">7</span>
+                <Globe className="h-5 w-5" />
+                {t('privacy.section7.title', 'Third-Party Services & Social Features')}
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <p className="text-muted-foreground leading-relaxed">
+                Our Services may contain links to third-party websites and integrate with social media platforms.
+              </p>
+              
+              <div className="grid md:grid-cols-2 gap-6">
+                <div>
+                  <h4 className="font-semibold mb-2">Third-Party Websites:</h4>
+                  <ul className="list-disc list-inside text-muted-foreground space-y-1 text-sm ml-4">
+                    <li>Links to partner and retailer websites</li>
+                    <li>Separate terms and privacy policies apply</li>
+                    <li>We don't control third-party practices</li>
+                    <li>Review their policies before visiting</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 className="font-semibold mb-2">Social Features:</h4>
+                  <ul className="list-disc list-inside text-muted-foreground space-y-1 text-sm ml-4">
+                    <li>Interactions with social networks</li>
+                    <li>Posts referencing our services may be published</li>
+                    <li>Subject to third-party privacy policies</li>
+                    <li>Information remains with those platforms</li>
+                  </ul>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Section 8: Changes & Contact */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <span className="bg-primary/20 text-primary px-2 py-1 rounded text-sm">8</span>
+                <Calendar className="h-5 w-5" />
+                {t('privacy.section8.title', 'Changes to This Privacy Policy')}
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <p className="text-muted-foreground leading-relaxed">
+                We reserve the right to change this privacy policy from time to time consistent with applicable privacy laws and principles. We will notify you of changes by revising the date at the top of this Privacy Policy, and in some cases, we may provide additional notice.
+              </p>
+              
+              <div className="mt-4 p-4 bg-gray-50 dark:bg-gray-950/20 border border-gray-200 dark:border-gray-800 rounded-lg">
+                <h4 className="font-semibold mb-2">Children's Privacy</h4>
+                <p className="text-gray-800 dark:text-gray-200 text-sm">
+                  Our Services are not intended for users under 18. We do not knowingly collect personal information from children under 18. If you believe we have information from a child under 18, please contact us at privacy@bitback.com.
+                </p>
+              </div>
             </CardContent>
           </Card>
 
@@ -252,22 +398,22 @@ export default function Privacy() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Shield className="h-5 w-5" />
-                {t('privacy.contact.title', '개인정보보호책임자')}
+                {t('privacy.contact.title', 'Contact Us')}
               </CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-muted-foreground mb-4">
-                {t('privacy.contact.content', '개인정보 처리에 관한 문의사항이나 불만처리를 위해 아래로 연락주세요.')}
+                If you have questions regarding this Privacy Policy, please contact us:
               </p>
               <div className="space-y-2 text-sm">
-                <p><strong>{t('privacy.contact.name', '개인정보보호책임자')}:</strong> 김철수</p>
                 <p><strong>Email:</strong> privacy@bitback.com</p>
-                <p><strong>{t('privacy.contact.department', '부서')}:</strong> {t('privacy.contact.departmentName', '개인정보보호팀')}</p>
-                <p><strong>Phone:</strong> +82-2-1234-5679</p>
+                <p><strong>Address:</strong> BitBack Inc., 123 Tech Street, San Francisco, CA 94105</p>
+                <p><strong>Phone:</strong> +1-555-PRIVACY</p>
+                <p><strong>Support:</strong> support@bitback.com</p>
               </div>
-              <div className="mt-4 pt-4 border-t">
+              <div className="mt-4 pt-4 border-t border-border">
                 <p className="text-xs text-muted-foreground">
-                  {t('privacy.contact.complaint', '개인정보 침해신고센터')}: privacy.go.kr (국번없이 182)
+                  This Privacy Policy is effective as of August 27, 2025. Your continued use of our Services after any changes indicates your acceptance of the new terms.
                 </p>
               </div>
             </CardContent>
