@@ -32,7 +32,7 @@
     "subtitle": {
       "part1": "Krijg tot",
       "highlight": "30% terug in contant geld of bitcoin",
-      "part2": "met de gratis Lolli browserextensie en mobiele app"
+      "part2": "met de gratis BitBack browserextensie en mobiele app"
     },
     "cta": {
       "linkCard": "Mijn Kaart Koppelen",
@@ -50,15 +50,15 @@
   },
   "partners": {
     "title": "Tot 30% terug van 25.000+ topwinkels!",
-    "description": "Hoe? Winkels betalen ons wanneer je winkelt. Zodra je afrekent, betalen winkels ons en wij betalen jou, door gratis geld naar je Lolli portemonnee te sturen.",
+    "description": "Hoe? Winkels betalen ons wanneer je winkelt. Zodra je afrekent, betalen winkels ons en wij betalen jou, door gratis geld naar je BitBack portemonnee te sturen.",
     "upTo": "Tot"
   },
   "howItWorks": {
     "title": "Hoe Het Werkt",
     "subtitle": "Geld verdienen is makkelijk!",
     "step1": {
-      "title": "Krijg Lolli gratis.",
-      "description": "Download Lolli van de App Store en Google Play Store."
+      "title": "Krijg BitBack gratis.",
+      "description": "Download BitBack van de App Store en Google Play Store."
     },
     "step2": {
       "title": "Winkel in de app.",
@@ -66,7 +66,7 @@
     },
     "step3": {
       "title": "Verdien geld.",
-      "description": "Verdien gratis bitcoin of contant geld wanneer je afrekent met Lolli."
+      "description": "Verdien gratis bitcoin of contant geld wanneer je afrekent met BitBack."
     }
   },
   "dailyStack": {
@@ -99,7 +99,7 @@
     }
   },
   "press": {
-    "title": "Lolli gebruikers verdienen veel! Doe vandaag mee!",
+    "title": "BitBack gebruikers verdienen veel! Doe vandaag mee!",
     "subtitle": "Sluit je aan bij duizenden gebruikers die al verdienen.",
     "asSeenOn": "Zoals gezien op"
   },

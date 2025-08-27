@@ -32,7 +32,7 @@
     "subtitle": {
       "part1": "Obtén hasta",
       "highlight": "30% de vuelta en efectivo o bitcoin",
-      "part2": "con la extensión gratuita de navegador Lolli y aplicación móvil"
+      "part2": "con la extensión gratuita de navegador BitBack y aplicación móvil"
     },
     "cta": {
       "linkCard": "Vincular Mi Tarjeta",
@@ -50,15 +50,15 @@
   },
   "partners": {
     "title": "¡Hasta 30% de vuelta de más de 25,000 tiendas principales!",
-    "description": "¿Cómo? Las tiendas nos pagan cuando compras. Una vez que finalizas la compra, las tiendas nos pagan y nosotros te pagamos a ti, enviando dinero gratis a tu billetera Lolli.",
+    "description": "¿Cómo? Las tiendas nos pagan cuando compras. Una vez que finalizas la compra, las tiendas nos pagan y nosotros te pagamos a ti, enviando dinero gratis a tu billetera BitBack.",
     "upTo": "Hasta"
   },
   "howItWorks": {
     "title": "Cómo Funciona",
     "subtitle": "¡Ganar dinero es fácil!",
     "step1": {
-      "title": "Obtén Lolli gratis.",
-      "description": "Descarga Lolli de App Store y Google Play Store."
+      "title": "Obtén BitBack gratis.",
+      "description": "Descarga BitBack de App Store y Google Play Store."
     },
     "step2": {
       "title": "Compra en la aplicación.",
@@ -66,7 +66,7 @@
     },
     "step3": {
       "title": "Gana dinero.",
-      "description": "Gana bitcoin gratis o efectivo cuando pagues con Lolli."
+      "description": "Gana bitcoin gratis o efectivo cuando pagues con BitBack."
     }
   },
   "dailyStack": {
@@ -99,7 +99,7 @@
     }
   },
   "press": {
-    "title": "¡Los usuarios de Lolli están ganando en grande! ¡Únete hoy!",
+    "title": "¡Los usuarios de BitBack están ganando en grande! ¡Únete hoy!",
     "subtitle": "Únete a miles de usuarios que ya están ganando.",
     "asSeenOn": "Como se ve en"
   },

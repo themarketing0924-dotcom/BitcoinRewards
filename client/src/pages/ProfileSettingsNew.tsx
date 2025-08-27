@@ -81,7 +81,7 @@ export default function ProfileSettings() {
       <div className="bg-gradient-to-r from-purple-600 to-purple-700 text-white py-8">
         <div className="max-w-4xl mx-auto px-4">
           <div className="flex items-center justify-between">
-            <h1 className="text-3xl font-bold">lolli</h1>
+            <h1 className="text-3xl font-bold">BitBack</h1>
             <div className="text-right">
               <Button 
                 variant="outline" 

@@ -22,9 +22,9 @@ export default function Blog() {
   const blogPosts: BlogPost[] = [
     {
       id: 1,
-      title: "Thesis*, 보상을 통해 비트코인 도입 확대 위해 Lolli 인수",
-      excerpt: "Mezo, tBTC, Fold를 개발한 벤처 스튜디오인 Thesis*가 Lolli를 인수해 비트코인 기반 라이프스타일 경제를 구축했습니다.",
-      author: "롤리팀",
+      title: "Thesis*, 보상을 통해 비트코인 도입 확대 위해 BitBack 인수",
+      excerpt: "Mezo, tBTC, Fold를 개발한 벤처 스튜디오인 Thesis*가 BitBack을 인수해 비트코인 기반 라이프스타일 경제를 구축했습니다.",
+      author: "BitBack팀",
       date: "2025년 7월 2일",
       category: "공지사항",
       readTime: "5분 읽기",

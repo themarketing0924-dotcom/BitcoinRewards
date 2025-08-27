@@ -32,7 +32,7 @@
     "subtitle": {
       "part1": "Ottieni fino al",
       "highlight": "30% indietro in contanti o bitcoin",
-      "part2": "con l'estensione gratuita del browser Lolli e l'app mobile"
+      "part2": "con l'estensione gratuita del browser BitBack e l'app mobile"
     },
     "cta": {
       "linkCard": "Collega la Mia Carta",
@@ -50,15 +50,15 @@
   },
   "partners": {
     "title": "Fino al 30% indietro da oltre 25.000 negozi principali!",
-    "description": "Come? I negozi ci pagano quando acquisti. Una volta completato l'acquisto, i negozi ci pagano e noi paghiamo te, inviando denaro gratuito al tuo portafoglio Lolli.",
+    "description": "Come? I negozi ci pagano quando acquisti. Una volta completato l'acquisto, i negozi ci pagano e noi paghiamo te, inviando denaro gratuito al tuo portafoglio BitBack.",
     "upTo": "Fino al"
   },
   "howItWorks": {
     "title": "Come Funziona",
     "subtitle": "Guadagnare denaro è facile!",
     "step1": {
-      "title": "Ottieni Lolli gratuitamente.",
-      "description": "Scarica Lolli dall'App Store e Google Play Store."
+      "title": "Ottieni BitBack gratuitamente.",
+      "description": "Scarica BitBack dall'App Store e Google Play Store."
     },
     "step2": {
       "title": "Acquista nell'app.",
@@ -66,7 +66,7 @@
     },
     "step3": {
       "title": "Guadagna denaro.",
-      "description": "Guadagna bitcoin gratuiti o contanti quando paghi con Lolli."
+      "description": "Guadagna bitcoin gratuiti o contanti quando paghi con BitBack."
     }
   },
   "dailyStack": {
@@ -99,7 +99,7 @@
     }
   },
   "press": {
-    "title": "Gli utenti di Lolli stanno guadagnando molto! Unisciti oggi!",
+    "title": "Gli utenti di BitBack stanno guadagnando molto! Unisciti oggi!",
     "subtitle": "Unisciti a migliaia di utenti che stanno già guadagnando.",
     "asSeenOn": "Come visto su"
   },

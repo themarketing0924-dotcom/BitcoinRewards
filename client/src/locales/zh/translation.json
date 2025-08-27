@@ -30,7 +30,7 @@
       "part2": "每次购物都赚取比特币"
     },
     "subtitle": {
-      "part1": "通过免费的Lolli浏览器扩展和手机应用获得",
+      "part1": "通过免费的BitBack浏览器扩展和手机应用获得",
       "highlight": "高达30%的现金或比特币",
       "part2": "返现"
     },
@@ -50,15 +50,15 @@
   },
   "partners": {
     "title": "从25,000+顶级商店获得高达30%返现！",
-    "description": "如何运作？当您购物时，商店会付钱给我们。一旦您结账完成，商店付钱给我们，我们付钱给您，将免费资金发送到您的Lolli钱包。",
+    "description": "如何运作？当您购物时，商店会付钱给我们。一旦您结账完成，商店付钱给我们，我们付钱给您，将免费资金发送到您的BitBack钱包。",
     "upTo": "高达"
   },
   "howItWorks": {
     "title": "运作原理",
     "subtitle": "赚钱很简单！",
     "step1": {
-      "title": "免费获取Lolli。",
-      "description": "从App Store和Google Play商店下载Lolli。"
+      "title": "免费获取BitBack。",
+      "description": "从App Store和Google Play商店下载BitBack。"
     },
     "step2": {
       "title": "在应用中购物。",
@@ -66,7 +66,7 @@
     },
     "step3": {
       "title": "赚钱。",
-      "description": "使用Lolli结账时获得免费比特币或现金。"
+      "description": "使用BitBack结账时获得免费比特币或现金。"
     }
   },
   "dailyStack": {
@@ -99,7 +99,7 @@
     }
   },
   "press": {
-    "title": "Lolli用户正在大赚特赚！今天就加入！",
+    "title": "BitBack用户正在大赚特赚！今天就加入！",
     "subtitle": "加入已经在赚钱的数千名用户。",
     "asSeenOn": "媒体报道"
   },

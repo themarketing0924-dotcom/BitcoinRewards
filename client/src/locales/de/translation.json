@@ -32,7 +32,7 @@
     "subtitle": {
       "part1": "Erhalten Sie bis zu",
       "highlight": "30% zurück in bar oder Bitcoin",
-      "part2": "mit der kostenlosen Lolli Browser-Erweiterung und mobilen App"
+      "part2": "mit der kostenlosen BitBack Browser-Erweiterung und mobilen App"
     },
     "cta": {
       "linkCard": "Meine Karte Verknüpfen",
@@ -50,15 +50,15 @@
   },
   "partners": {
     "title": "Bis zu 30% zurück von über 25.000 Top-Shops!",
-    "description": "Wie? Geschäfte bezahlen uns, wenn Sie einkaufen. Sobald Sie zur Kasse gehen, bezahlen die Geschäfte uns und wir bezahlen Sie, indem wir kostenloses Geld an Ihr Lolli-Wallet senden.",
+    "description": "Wie? Geschäfte bezahlen uns, wenn Sie einkaufen. Sobald Sie zur Kasse gehen, bezahlen die Geschäfte uns und wir bezahlen Sie, indem wir kostenloses Geld an Ihr BitBack-Wallet senden.",
     "upTo": "Bis zu"
   },
   "howItWorks": {
     "title": "So Funktioniert Es",
     "subtitle": "Geld verdienen ist einfach!",
     "step1": {
-      "title": "Holen Sie sich Lolli kostenlos.",
-      "description": "Laden Sie Lolli aus dem App Store und Google Play Store herunter."
+      "title": "Holen Sie sich BitBack kostenlos.",
+      "description": "Laden Sie BitBack aus dem App Store und Google Play Store herunter."
     },
     "step2": {
       "title": "Kaufen Sie in der App ein.",
@@ -66,7 +66,7 @@
     },
     "step3": {
       "title": "Verdienen Sie Geld.",
-      "description": "Verdienen Sie kostenloses Bitcoin oder Bargeld, wenn Sie mit Lolli bezahlen."
+      "description": "Verdienen Sie kostenloses Bitcoin oder Bargeld, wenn Sie mit BitBack bezahlen."
     }
   },
   "dailyStack": {
@@ -99,7 +99,7 @@
     }
   },
   "press": {
-    "title": "Lolli-Benutzer verdienen groß! Treten Sie heute bei!",
+    "title": "BitBack-Benutzer verdienen groß! Treten Sie heute bei!",
     "subtitle": "Schließen Sie sich Tausenden von Benutzern an, die bereits verdienen.",
     "asSeenOn": "Wie gesehen auf"
   },

@@ -10,7 +10,7 @@ export function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div>
-            <div className="text-2xl font-bold text-primary mb-4">lolli</div>
+            <div className="text-2xl font-bold text-primary mb-4">BitBack</div>
             <p className="text-muted-foreground text-sm mb-4">
               {t('footer.description')}
             </p>

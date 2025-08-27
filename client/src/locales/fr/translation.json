@@ -32,7 +32,7 @@
     "subtitle": {
       "part1": "Récupérez jusqu'à",
       "highlight": "30% en espèces ou en bitcoin",
-      "part2": "avec l'extension de navigateur gratuite Lolli et l'application mobile"
+      "part2": "avec l'extension de navigateur gratuite BitBack et l'application mobile"
     },
     "cta": {
       "linkCard": "Lier Ma Carte",
@@ -50,15 +50,15 @@
   },
   "partners": {
     "title": "Jusqu'à 30% de remise dans plus de 25 000 magasins de premier plan !",
-    "description": "Comment ? Les magasins nous paient quand vous achetez. Une fois que vous finalisez votre achat, les magasins nous paient et nous vous payons, envoyant de l'argent gratuit dans votre portefeuille Lolli.",
+    "description": "Comment ? Les magasins nous paient quand vous achetez. Une fois que vous finalisez votre achat, les magasins nous paient et nous vous payons, envoyant de l'argent gratuit dans votre portefeuille BitBack.",
     "upTo": "Jusqu'à"
   },
   "howItWorks": {
     "title": "Comment Ça Marche",
     "subtitle": "Gagner de l'argent est facile !",
     "step1": {
-      "title": "Obtenez Lolli gratuitement.",
-      "description": "Téléchargez Lolli depuis l'App Store et Google Play Store."
+      "title": "Obtenez BitBack gratuitement.",
+      "description": "Téléchargez BitBack depuis l'App Store et Google Play Store."
     },
     "step2": {
       "title": "Achetez dans l'application.",
@@ -66,7 +66,7 @@
     },
     "step3": {
       "title": "Gagnez de l'argent.",
-      "description": "Gagnez du bitcoin gratuit ou de l'argent quand vous payez avec Lolli."
+      "description": "Gagnez du bitcoin gratuit ou de l'argent quand vous payez avec BitBack."
     }
   },
   "dailyStack": {
@@ -99,7 +99,7 @@
     }
   },
   "press": {
-    "title": "Les utilisateurs de Lolli gagnent gros ! Rejoignez-nous aujourd'hui !",
+    "title": "Les utilisateurs de BitBack gagnent gros ! Rejoignez-nous aujourd'hui !",
     "subtitle": "Rejoignez des milliers d'utilisateurs qui gagnent déjà.",
     "asSeenOn": "Comme vu sur"
   },
