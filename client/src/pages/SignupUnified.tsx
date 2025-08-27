@@ -151,18 +151,18 @@ export default function SignupUnified(){
   const social = (p:Provider)=>{ window.location.href = `/auth/${p}?lang=${lang}`; };
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-background dark:bg-background">
       {/* 상단 바: 로고 & 언어 스위치 */}
       <div className="container mx-auto px-4 pt-6 flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-accent">BitBack</h1>
+        <h1 className="text-2xl font-bold text-foreground">BitBack</h1>
         <LangSwitcher value={lang} onChange={(l)=>{ setLang(l); applyLang(l); }} />
       </div>
 
       <div className="container mx-auto px-4 py-8">
         <div className="max-w-md mx-auto">
           <div className="text-center mb-6">
-            <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900">{tr.title}</h2>
-            <p className="text-slate-600 mt-1">{tr.subtitle}</p>
+            <h2 className="text-2xl md:text-3xl font-extrabold text-foreground">{tr.title}</h2>
+            <p className="text-muted-foreground mt-1">{tr.subtitle}</p>
           </div>
 
           <Card className="surface rounded-2xl shadow-xl">
@@ -170,26 +170,26 @@ export default function SignupUnified(){
               {err && <div className="p-3 rounded-lg bg-red-50 text-red-700 text-sm">{err}</div>}
 
               <div className="space-y-1">
-                <label className="text-sm text-slate-600">{tr.name} {tr.required}</label>
+                <label className="text-sm text-muted-foreground">{tr.name} {tr.required}</label>
                 <Input value={name} onChange={e=>setName(e.target.value)} placeholder={lang==="ko"?"홍길동":"Jane Doe"} />
               </div>
 
               <div className="space-y-1">
-                <label className="text-sm text-slate-600">{tr.email} {tr.required}</label>
+                <label className="text-sm text-muted-foreground">{tr.email} {tr.required}</label>
                 <Input type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="name@example.com" />
               </div>
 
               <div className="space-y-1">
-                <label className="text-sm text-slate-600">{tr.password} {tr.required}</label>
+                <label className="text-sm text-muted-foreground">{tr.password} {tr.required}</label>
                 <Input type="password" value={pw} onChange={e=>setPw(e.target.value)} placeholder={lang==="ko"?"8자 이상, 영문/숫자 포함":"8+ characters with letters & numbers"} />
               </div>
 
               <div className="space-y-1">
-                <label className="text-sm text-slate-600">{tr.password2} {tr.required}</label>
+                <label className="text-sm text-muted-foreground">{tr.password2} {tr.required}</label>
                 <Input type="password" value={pw2} onChange={e=>setPw2(e.target.value)} placeholder={lang==="ko"?"비밀번호 확인":"Confirm password"} />
               </div>
 
-              <div className="h-px bg-slate-200 my-2" />
+              <div className="h-px bg-border my-2" />
 
               <label className="flex items-start gap-2 text-sm">
                 <input type="checkbox" checked={agreeT} onChange={e=>setAgreeT(e.target.checked)} className="mt-1"/>
