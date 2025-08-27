@@ -112,7 +112,7 @@ export default function Help() {
       <div className="bg-gradient-to-r from-primary/10 to-blue-600/10 dark:from-primary/20 dark:to-blue-600/20 py-16">
         <div className="container mx-auto px-4 text-center">
           <HelpCircle className="h-16 w-16 text-primary mx-auto mb-6" />
-          <h1 className="text-4xl md:text-5xl font-bold gradient-text mb-4">
+          <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
             {t('help.title', '도움말 센터')}
           </h1>
           <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
@@ -135,7 +135,7 @@ export default function Help() {
       <div className="container mx-auto px-4 py-12">
         {/* Quick Contact */}
         <section className="mb-12">
-          <h2 className="text-2xl font-bold mb-6 text-center">
+          <h2 className="text-2xl font-bold mb-6 text-center text-foreground">
             {t('help.quickContact', '빠른 문의')}
           </h2>
           
@@ -183,7 +183,7 @@ export default function Help() {
 
         {/* Categories */}
         <section className="mb-12">
-          <h2 className="text-2xl font-bold mb-6 text-center">
+          <h2 className="text-2xl font-bold mb-6 text-center text-foreground">
             {t('help.browseCategories', '카테고리별 찾아보기')}
           </h2>
           
@@ -204,7 +204,7 @@ export default function Help() {
 
         {/* FAQ */}
         <section className="mb-12">
-          <h2 className="text-2xl font-bold mb-6 text-center">
+          <h2 className="text-2xl font-bold mb-6 text-center text-foreground">
             {t('help.faq', '자주 묻는 질문')}
           </h2>
           

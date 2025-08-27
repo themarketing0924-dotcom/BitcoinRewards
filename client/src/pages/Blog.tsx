@@ -73,7 +73,7 @@ export default function Blog() {
         <div className="container mx-auto px-4">
           <div className="flex items-center justify-between mb-8">
             <div>
-              <h1 className="text-4xl md:text-5xl font-bold gradient-text mb-4">
+              <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
                 BitBack {t('blog.title', '블로그')}
               </h1>
               <p className="text-xl text-muted-foreground max-w-2xl">
@@ -154,7 +154,7 @@ export default function Blog() {
 
         {/* Other Posts */}
         <section>
-          <h2 className="text-3xl font-bold mb-8">{t('blog.latestPosts', '최신 포스트')}</h2>
+          <h2 className="text-3xl font-bold mb-8 text-foreground">{t('blog.latestPosts', '최신 포스트')}</h2>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {otherPosts.map((post) => (

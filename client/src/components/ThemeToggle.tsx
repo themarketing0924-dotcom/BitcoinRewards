@@ -5,12 +5,12 @@ import { useTranslation } from "react-i18next";
 
 export function ThemeToggle() {
   const { t } = useTranslation();
-  const [theme, setTheme] = useState<"light" | "dark">("dark");
+  const [theme, setTheme] = useState<"light" | "dark">("light");
 
   useEffect(() => {
-    // Check for saved theme preference or default to dark
+    // Check for saved theme preference or default to light
     const savedTheme = localStorage.getItem("theme") as "light" | "dark" | null;
-    const preferredTheme = savedTheme || "dark";
+    const preferredTheme = savedTheme || "light";
     
     setTheme(preferredTheme);
     updateTheme(preferredTheme);
