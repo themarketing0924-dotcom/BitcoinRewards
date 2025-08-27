@@ -118,28 +118,28 @@ export default function Landing() {
       </section>
 
       {/* Stats Section */}
-      <section className="py-16 bg-gradient-to-r from-blue-50 via-indigo-50 to-purple-50 dark:from-blue-950/50 dark:via-indigo-950/50 dark:to-purple-950/50">
+      <section className="py-16 bg-gradient-to-br from-blue-900 via-purple-900 to-indigo-900 dark:from-blue-900 dark:via-purple-900 dark:to-indigo-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
             <div className="p-6">
               <div className="text-4xl font-bold text-green-500 mb-2 counter-animate">
                 {stats.avgReward}
               </div>
-              <div className="text-xl font-semibold text-foreground mb-1">%</div>
-              <div className="text-muted-foreground">{t('stats.avgReward')}</div>
+              <div className="text-xl font-semibold text-white mb-1">%</div>
+              <div className="text-gray-300">{t('stats.avgReward')}</div>
             </div>
             <div className="p-6">
               <div className="text-4xl font-bold text-primary mb-2 counter-animate">
                 {t('stats.upTo')} {stats.maxReward}
               </div>
-              <div className="text-xl font-semibold text-foreground mb-1">%</div>
-              <div className="text-muted-foreground">{t('stats.maxReward')}</div>
+              <div className="text-xl font-semibold text-white mb-1">%</div>
+              <div className="text-gray-300">{t('stats.maxReward')}</div>
             </div>
             <div className="p-6">
               <div className="text-4xl font-bold text-orange-500 mb-2 counter-animate">
                 {stats.storeCount.toLocaleString()}+
               </div>
-              <div className="text-muted-foreground">{t('stats.topStores')}</div>
+              <div className="text-gray-300">{t('stats.topStores')}</div>
             </div>
           </div>
         </div>
@@ -173,11 +173,11 @@ export default function Landing() {
       </section>
 
       {/* How It Works */}
-      <section className="py-16 bg-gradient-to-br from-slate-50 via-gray-50 to-zinc-50 dark:from-slate-900/50 dark:via-gray-900/50 dark:to-zinc-900/50">
+      <section className="py-16 bg-gradient-to-br from-slate-800 via-gray-800 to-blue-900 dark:from-slate-800 dark:via-gray-800 dark:to-blue-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold mb-4">{t('howItWorks.title')}</h2>
-            <p className="text-xl text-muted-foreground">{t('howItWorks.subtitle')}</p>
+            <h2 className="text-3xl font-bold mb-4 text-white">{t('howItWorks.title')}</h2>
+            <p className="text-xl text-gray-300">{t('howItWorks.subtitle')}</p>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -185,24 +185,24 @@ export default function Landing() {
               <div className="bg-primary/20 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
                 <Download className="h-8 w-8 text-primary" />
               </div>
-              <h3 className="text-xl font-semibold mb-4">{t('howItWorks.step1.title')}</h3>
-              <p className="text-muted-foreground">{t('howItWorks.step1.description')}</p>
+              <h3 className="text-xl font-semibold mb-4 text-white">{t('howItWorks.step1.title')}</h3>
+              <p className="text-gray-300">{t('howItWorks.step1.description')}</p>
             </div>
             
             <div className="text-center p-6">
               <div className="bg-green-500/20 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
                 <ShoppingCart className="h-8 w-8 text-green-500" />
               </div>
-              <h3 className="text-xl font-semibold mb-4">{t('howItWorks.step2.title')}</h3>
-              <p className="text-muted-foreground">{t('howItWorks.step2.description')}</p>
+              <h3 className="text-xl font-semibold mb-4 text-white">{t('howItWorks.step2.title')}</h3>
+              <p className="text-gray-300">{t('howItWorks.step2.description')}</p>
             </div>
             
             <div className="text-center p-6">
               <div className="bg-orange-500/20 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
                 <Bitcoin className="h-8 w-8 text-orange-500" />
               </div>
-              <h3 className="text-xl font-semibold mb-4">{t('howItWorks.step3.title')}</h3>
-              <p className="text-muted-foreground">{t('howItWorks.step3.description')}</p>
+              <h3 className="text-xl font-semibold mb-4 text-white">{t('howItWorks.step3.title')}</h3>
+              <p className="text-gray-300">{t('howItWorks.step3.description')}</p>
             </div>
           </div>
         </div>
