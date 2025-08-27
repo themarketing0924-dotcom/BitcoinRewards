@@ -117,33 +117,7 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* Stats Section */}
-      <section className="py-16 bg-gradient-to-br from-blue-900 via-purple-900 to-indigo-900 dark:from-blue-900 dark:via-purple-900 dark:to-indigo-900">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-            <div className="p-6">
-              <div className="text-4xl font-bold text-green-500 mb-2 counter-animate">
-                {stats.avgReward}
-              </div>
-              <div className="text-xl font-semibold text-white mb-1">%</div>
-              <div className="text-gray-300">{t('stats.avgReward')}</div>
-            </div>
-            <div className="p-6">
-              <div className="text-4xl font-bold text-primary mb-2 counter-animate">
-                {t('stats.upTo')} {stats.maxReward}
-              </div>
-              <div className="text-xl font-semibold text-white mb-1">%</div>
-              <div className="text-gray-300">{t('stats.maxReward')}</div>
-            </div>
-            <div className="p-6">
-              <div className="text-4xl font-bold text-orange-500 mb-2 counter-animate">
-                {stats.storeCount.toLocaleString()}+
-              </div>
-              <div className="text-gray-300">{t('stats.topStores')}</div>
-            </div>
-          </div>
-        </div>
-      </section>
+      
 
       {/* Partner Logos */}
       <section className="py-16">
