@@ -101,7 +101,7 @@ export function Header() {
                   href={signupUrl}
                   className="text-sm px-3 py-2 rounded-md bg-primary text-primary-foreground hover:opacity-90"
                 >
-                  {t('auth.signup','가입하기')}
+                  {t('auth.signup','가입')}
                 </a>
               </div>
             )}
@@ -142,7 +142,7 @@ export function Header() {
                     href={signupUrl}
                     className="flex-1 text-center px-3 py-2 rounded-md bg-primary text-primary-foreground"
                   >
-                    {t('auth.signup','가입하기')}
+                    {t('auth.signup','가입')}
                   </a>
                 </div>
               )}
