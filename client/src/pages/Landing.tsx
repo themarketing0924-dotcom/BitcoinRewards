@@ -75,18 +75,18 @@ export default function Landing() {
           <div className="text-center">
             <h1 className="text-4xl md:text-6xl font-bold mb-6 text-balance">
               <span className="text-foreground">
-                Earn Bitcoin & Cash Back
+                {t('hero.title.part1')}
               </span>
               <br />
               <span className="gradient-text">
-                Effortlessly
+                {t('hero.title.part2')}
               </span>
             </h1>
             
             <p className="text-xl text-muted-foreground mb-8 max-w-3xl mx-auto">
-              Shop at 25,000+ stores and earn up to 
-              <span className="text-green-500 font-semibold"> 30% back in Bitcoin</span>
-              . Plus, play games and earn rewards daily.
+              {t('hero.subtitle.part1')}
+              <span className="text-green-500 font-semibold"> {t('hero.subtitle.highlight')}</span>
+              {t('hero.subtitle.part2')}
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
@@ -96,7 +96,7 @@ export default function Landing() {
                 className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-4 text-lg font-semibold transition-colors shadow-lg hover:shadow-xl"
               >
                 <CreditCard className="mr-2 h-5 w-5" />
-                Start Earning Now
+                {t('hero.cta.linkCard')}
               </Button>
               <Button 
                 variant="outline" 
@@ -105,12 +105,12 @@ export default function Landing() {
                 className="border-primary text-primary hover:bg-primary hover:text-primary-foreground px-8 py-4 text-lg font-semibold transition-colors"
               >
                 <ShoppingCart className="mr-2 h-5 w-5" />
-                Browse Stores
+                {t('hero.cta.addChrome')}
               </Button>
             </div>
             
             <div className="text-sm text-muted-foreground">
-              Available worldwide. Start earning Bitcoin today - no investment required.
+              {t('hero.notInUS')}
             </div>
           </div>
         </div>

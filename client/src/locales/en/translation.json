@@ -1,6 +1,7 @@
 {
   "nav": {
-    "stores": "Stores",
+    "stores": "Stores", 
+    "arcade": "Arcade",
     "dashboard": "Dashboard",
     "dailyStack": "Daily Stack",
     "earn": "Earn",
@@ -26,20 +27,20 @@
   },
   "hero": {
     "title": {
-      "part1": "Turn spending into earning",
-      "part2": "Earn Bitcoin with every purchase"
+      "part1": "Earn Bitcoin & Cash Back",
+      "part2": "Effortlessly"
     },
     "subtitle": {
-      "part1": "Join millions earning up to",
-      "highlight": "30% cashback at 25,000+ stores worldwide",
-      "part2": "with the free BitBack browser extension & mobile app"
+      "part1": "Shop at 25,000+ stores and earn up to",
+      "highlight": "30% back in Bitcoin",
+      "part2": ". Plus, play games and earn rewards daily."
     },
     "cta": {
-      "linkCard": "Link My Card",
-      "addChrome": "Add to Chrome",
+      "linkCard": "Start Earning Now",
+      "addChrome": "Browse Stores",
       "getStarted": "Get Started"
     },
-    "notInUS": "Not in the US?",
+    "notInUS": "Available worldwide. Start earning Bitcoin today - no investment required.",
     "joinWaitlist": "Join Waitlist"
   },
   "stats": {

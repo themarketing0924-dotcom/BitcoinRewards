@@ -1,6 +1,7 @@
 {
   "nav": {
     "stores": "Tiendas",
+    "arcade": "Juegos",
     "dashboard": "Panel",
     "dailyStack": "Pila Diaria",
     "earn": "Ganar",
@@ -26,20 +27,20 @@
   },
   "hero": {
     "title": {
-      "part1": "Convierte gastos en ganancias",
-      "part2": "Gana Bitcoin con cada compra"
+      "part1": "Gana Bitcoin y Cashback",
+      "part2": "Sin Esfuerzo"
     },
     "subtitle": {
-      "part1": "Obtén hasta",
-      "highlight": "30% de vuelta en efectivo o bitcoin",
-      "part2": "con la extensión gratuita de navegador BitBack y aplicación móvil"
+      "part1": "Compra en más de 25,000 tiendas y gana hasta",
+      "highlight": "30% de vuelta en Bitcoin",
+      "part2": ". Además, juega y gana recompensas diariamente."
     },
     "cta": {
-      "linkCard": "Vincular Mi Tarjeta",
-      "addChrome": "Agregar a Chrome",
+      "linkCard": "Comenzar a Ganar Ahora",
+      "addChrome": "Explorar Tiendas",
       "getStarted": "Comenzar"
     },
-    "notInUS": "¿No estás en EE.UU.?",
+    "notInUS": "Disponible en todo el mundo. Comience a ganar Bitcoin hoy - no se requiere inversión.",
     "joinWaitlist": "Unirse a Lista de Espera"
   },
   "stats": {
