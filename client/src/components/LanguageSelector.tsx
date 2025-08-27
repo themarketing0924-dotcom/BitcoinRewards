@@ -15,6 +15,9 @@ export function LanguageSelector() {
   const [currentLang, setCurrentLang] = useState(
     languages.find(lang => lang.code === i18n.language) || languages[0]
   );
+  
+  // Debug: 현재 언어 정보 출력
+  console.log('Current language:', currentLang);
 
   const handleLanguageChange = (langCode: string) => {
     i18n.changeLanguage(langCode);
@@ -34,7 +37,7 @@ export function LanguageSelector() {
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" className="flex items-center space-x-2 px-3 py-2">
-          <span className="text-sm">{currentLang.flag}</span>
+          <span className="text-lg mr-1">{currentLang.flag}</span>
           <span className="text-sm hidden sm:inline">{currentLang.name}</span>
           <ChevronDown className="h-4 w-4" />
         </Button>
@@ -46,7 +49,7 @@ export function LanguageSelector() {
             onClick={() => handleLanguageChange(language.code)}
             className="flex items-center space-x-2 cursor-pointer"
           >
-            <span>{language.flag}</span>
+            <span className="text-lg">{language.flag}</span>
             <span>{language.name}</span>
             {currentLang.code === language.code && (
               <span className="ml-auto text-primary">✓</span>
