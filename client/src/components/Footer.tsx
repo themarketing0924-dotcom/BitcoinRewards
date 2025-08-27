@@ -102,7 +102,7 @@ export function Footer() {
         </div>
 
         <div className="border-t border-border mt-8 pt-8 text-center text-sm text-muted-foreground">
-          <p>&copy; 2025 Lolli. {t('footer.allRightsReserved')}</p>
+          <p>&copy; 2025 BitBack. {t('footer.allRightsReserved')}</p>
         </div>
       </div>
     </footer>

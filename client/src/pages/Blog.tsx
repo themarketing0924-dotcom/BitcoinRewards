@@ -74,7 +74,7 @@ export default function Blog() {
           <div className="flex items-center justify-between mb-8">
             <div>
               <h1 className="text-4xl md:text-5xl font-bold gradient-text mb-4">
-                Lolli {t('blog.title', '블로그')}
+                BitBack {t('blog.title', '블로그')}
               </h1>
               <p className="text-xl text-muted-foreground max-w-2xl">
                 {t('blog.subtitle', '비트코인, 캐시백, 그리고 스마트한 쇼핑에 대한 최신 소식과 인사이트를 확인하세요')}

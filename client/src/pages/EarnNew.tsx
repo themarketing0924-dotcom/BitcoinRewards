@@ -145,7 +145,7 @@ export default function EarnNew() {
               </div>
             </div>
 
-            {/* Store List - Lolli Desktop Style */}
+            {/* Store List - BitBack Desktop Style */}
             <div className="space-y-0 border border-border rounded-lg overflow-hidden">
               <div className="flex items-center justify-between p-4 border-b border-border bg-background hover:bg-muted/30 transition-colors">
                 <div className="flex items-center gap-4">

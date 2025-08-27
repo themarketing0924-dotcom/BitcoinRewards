@@ -155,7 +155,7 @@ export default function Taxes() {
                   {t('taxes.importantInfo', '중요한 세금 정보')}
                 </h3>
                 <p className="text-sm text-blue-800 mb-3">
-                  {t('taxes.importantInfoDesc', 'Lolli에서 받은 모든 캐시백과 비트코인 보상은 소득으로 간주될 수 있으며, 세금 신고가 필요할 수 있습니다.')}
+                  {t('taxes.importantInfoDesc', 'BitBack에서 받은 모든 캐시백과 비트코인 보상은 소득으로 간주될 수 있으며, 세금 신고가 필요할 수 있습니다.')}
                 </p>
                 <ul className="text-xs text-blue-700 space-y-1">
                   <li>• {t('taxes.info1', '연간 $600 이상 수령 시 1099-MISC 양식이 발급됩니다')}</li>

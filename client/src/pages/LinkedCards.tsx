@@ -351,7 +351,7 @@ export default function LinkedCards() {
                   {t('cards.importantNotice', '중요 안내')}
                 </h3>
                 <p className="text-sm text-yellow-800">
-                  {t('cards.noticeDesc', '캐시백을 받으려면 반드시 Lolli를 통해 스토어에 접속한 후 연결된 카드로 결제해야 합니다. 직접 스토어 사이트에서 결제하면 캐시백이 적립되지 않습니다.')}
+                  {t('cards.noticeDesc', '캐시백을 받으려면 반드시 BitBack을 통해 스토어에 접속한 후 연결된 카드로 결제해야 합니다. 직접 스토어 사이트에서 결제하면 캐시백이 적립되지 않습니다.')}
                 </p>
               </div>
             </div>

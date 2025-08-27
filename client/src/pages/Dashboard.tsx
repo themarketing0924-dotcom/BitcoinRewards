@@ -107,7 +107,7 @@ export default function Dashboard() {
           )}
         </div>
 
-        {/* Earn Section - Lolli Style */}
+        {/* Earn Section - BitBack Style */}
         <div className="mb-8">
           <div className="flex gap-8">
             {/* Sidebar */}

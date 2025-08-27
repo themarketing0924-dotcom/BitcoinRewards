@@ -29,8 +29,8 @@ export default function Help() {
   const faqs: FAQItem[] = [
     {
       id: '1',
-      question: t('help.faq.1.question', 'Lolli는 어떻게 작동하나요?'),
-      answer: t('help.faq.1.answer', 'Lolli를 통해 파트너 스토어에서 쇼핑하면 구매금액의 일정 비율을 비트코인 또는 현금으로 캐시백 받을 수 있습니다. 먼저 Lolli 계정을 만들고, 원하는 스토어를 선택한 후, 평소처럼 쇼핑하시면 됩니다.'),
+      question: t('help.faq.1.question', 'BitBack은 어떻게 작동하나요?'),
+      answer: t('help.faq.1.answer', 'BitBack을 통해 파트너 스토어에서 쇼핑하면 구매금액의 일정 비율을 비트코인 또는 현금으로 캐시백 받을 수 있습니다. 먼저 BitBack 계정을 만들고, 원하는 스토어를 선택한 후, 평소처럼 쇼핑하시면 됩니다.'),
       category: 'earning'
     },
     {
@@ -48,7 +48,7 @@ export default function Help() {
     {
       id: '4',
       question: t('help.faq.4.question', '비트코인 지갑이 필요한가요?'),
-      answer: t('help.faq.4.answer', '아니요, Lolli에서 제공하는 지갑을 사용할 수 있습니다. 원한다면 외부 지갑으로 비트코인을 전송할 수도 있습니다.'),
+      answer: t('help.faq.4.answer', '아니요, BitBack에서 제공하는 지갑을 사용할 수 있습니다. 원한다면 외부 지갑으로 비트코인을 전송할 수도 있습니다.'),
       category: 'payments'
     },
     {
