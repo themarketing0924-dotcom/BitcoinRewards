@@ -22,6 +22,9 @@ import ProfileSettings from "@/pages/ProfileSettingsNew";
 import LinkedCards from "@/pages/LinkedCards";
 import Taxes from "@/pages/Taxes";
 import LoginPage from "@/pages/LoginPage";
+import Terms from "@/pages/Terms";
+import Privacy from "@/pages/Privacy";
+import Cookies from "@/pages/Cookies";
 
 function Router() {
   const { isAuthenticated, isLoading } = useAuth();
@@ -35,6 +38,9 @@ function Router() {
       <Route path="/blog" component={Blog} />
       <Route path="/help" component={Help} />
       <Route path="/login" component={LoginPage} />
+      <Route path="/terms" component={Terms} />
+      <Route path="/privacy" component={Privacy} />
+      <Route path="/cookies" component={Cookies} />
       
       {/* Main route - authenticated vs non-authenticated */}
       {isLoading || !isAuthenticated ? (
