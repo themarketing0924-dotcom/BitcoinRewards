@@ -28,7 +28,7 @@ export default function Blog() {
       date: "2025년 7월 2일",
       category: "공지사항",
       readTime: "5분 읽기",
-      imageUrl: "/blog/thesis-lolli-acquisition.jpg",
+      imageUrl: "/blog/thesis-bitback-acquisition.jpg",
       featured: true
     },
     {
@@ -105,7 +105,7 @@ export default function Blog() {
                   <div className="h-64 md:h-full bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center">
                     <div className="text-center text-white p-8">
                       <div className="text-6xl font-bold mb-4">thesis*</div>
-                      <div className="text-2xl">lolli</div>
+                      <div className="text-2xl">BitBack</div>
                     </div>
                   </div>
                 </div>
@@ -132,7 +132,7 @@ export default function Blog() {
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-3">
                         <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
-                          <span className="text-white font-semibold text-sm">L</span>
+                          <span className="text-white font-semibold text-sm">B</span>
                         </div>
                         <div>
                           <div className="font-medium">{featuredPost.author}</div>
