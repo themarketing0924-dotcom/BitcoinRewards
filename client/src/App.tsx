@@ -25,6 +25,7 @@ import LoginPage from "@/pages/LoginPage";
 import Terms from "@/pages/Terms";
 import Privacy from "@/pages/Privacy";
 import Cookies from "@/pages/Cookies";
+import Arcade from "@/pages/Arcade";
 
 function Router() {
   const { isAuthenticated, isLoading } = useAuth();
@@ -35,6 +36,7 @@ function Router() {
       <Route path="/earn" component={EarnNew} />
       <Route path="/earn-old" component={Earn} />
       <Route path="/stores" component={Stores} />
+      <Route path="/arcade" component={Arcade} />
       <Route path="/blog" component={Blog} />
       <Route path="/help" component={Help} />
       <Route path="/login" component={LoginPage} />

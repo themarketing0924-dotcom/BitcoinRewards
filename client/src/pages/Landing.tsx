@@ -54,13 +54,15 @@ export default function Landing() {
     { name: 'Nike', logo: '👟', rate: '3%' },
     { name: 'Microsoft', logo: '💻', rate: '5%' },
     { name: 'Sephora', logo: '💄', rate: '4%' },
-    { name: 'Staples', logo: '📎', rate: '6%' },
-    { name: "Lowe's", logo: '🔨', rate: '2%' },
+    { name: 'Walmart', logo: '🛒', rate: '1%' },
+    { name: 'Adidas', logo: '👟', rate: '4%' },
     { name: 'eBay', logo: '🛒', rate: '8%' },
-    { name: 'Groupon', logo: '🎫', rate: '12%' },
-    { name: 'Priceline', logo: '✈️', rate: '7%' },
-    { name: 'Chewy', logo: '🐕', rate: '3%' },
-    { name: 'StubHub', logo: '🎭', rate: '5%' },
+    { name: 'Booking.com', logo: '✈️', rate: '5%' },
+    { name: 'Best Buy', logo: '📱', rate: '2%' },
+    { name: "Lowe's", logo: '🔨', rate: '2%' },
+    { name: "Macy's", logo: '👗', rate: '6%' },
+    { name: 'Starbucks', logo: '☕', rate: '4%' },
+    { name: 'CVS', logo: '💊', rate: '3%' },
   ];
 
   return (
@@ -73,44 +75,42 @@ export default function Landing() {
           <div className="text-center">
             <h1 className="text-4xl md:text-6xl font-bold mb-6 text-balance">
               <span className="text-foreground">
-                {t('hero.title.part1')}
+                Earn Bitcoin & Cash Back
               </span>
               <br />
               <span className="gradient-text">
-                {t('hero.title.part2')}
+                Effortlessly
               </span>
             </h1>
             
             <p className="text-xl text-muted-foreground mb-8 max-w-3xl mx-auto">
-              {t('hero.subtitle.part1')}
-              <span className="text-green-500 font-semibold"> {t('hero.subtitle.highlight')}</span>
-              {t('hero.subtitle.part2')}
+              Shop at 25,000+ stores and earn up to 
+              <span className="text-green-500 font-semibold"> 30% back in Bitcoin</span>
+              . Plus, play games and earn rewards daily.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
               <Button 
                 size="lg"
                 onClick={() => window.location.href = '/api/login'}
-                className="bg-primary hover:bg-primary/90 text-primary-foreground dark:bg-primary dark:hover:bg-primary/90 dark:text-primary-foreground px-8 py-4 text-lg font-semibold transition-colors shadow-lg hover:shadow-xl"
+                className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-4 text-lg font-semibold transition-colors shadow-lg hover:shadow-xl"
               >
                 <CreditCard className="mr-2 h-5 w-5" />
-                {t('hero.cta.linkCard')}
+                Start Earning Now
               </Button>
               <Button 
                 variant="outline" 
                 size="lg"
-                className="border-primary text-primary hover:bg-primary hover:text-primary-foreground dark:border-primary dark:text-primary dark:hover:bg-primary dark:hover:text-primary-foreground px-8 py-4 text-lg font-semibold transition-colors"
+                onClick={() => window.location.href = '/stores'}
+                className="border-primary text-primary hover:bg-primary hover:text-primary-foreground px-8 py-4 text-lg font-semibold transition-colors"
               >
-                <Chrome className="mr-2 h-5 w-5" />
-                {t('hero.cta.addChrome')}
+                <ShoppingCart className="mr-2 h-5 w-5" />
+                Browse Stores
               </Button>
             </div>
             
             <div className="text-sm text-muted-foreground">
-              {t('hero.notInUS')}
-              <a href="#" className="text-primary hover:text-primary/80 underline ml-1">
-                {t('hero.joinWaitlist')}
-              </a>
+              Available worldwide. Start earning Bitcoin today - no investment required.
             </div>
           </div>
         </div>

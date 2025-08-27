@@ -49,6 +49,8 @@ export function Header() {
 
           <nav className="hidden md:flex space-x-8">
             <a href="/earn" className="text-muted-foreground hover:text-foreground">{t('nav.earn','적립')}</a>
+            <a href="/stores" className="text-muted-foreground hover:text-foreground">{t('nav.stores','스토어')}</a>
+            <a href="/arcade" className="text-muted-foreground hover:text-foreground">{t('nav.arcade','게임')}</a>
             <a href="/blog" className="text-muted-foreground hover:text-foreground">{t('nav.blog','블로그')}</a>
             <a href="/help" className="text-muted-foreground hover:text-foreground">{t('nav.help','도움말')}</a>
             {isAuthenticated && (
