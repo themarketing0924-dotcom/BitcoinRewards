@@ -66,7 +66,6 @@ export default function Landing() {
   return (
     <div className="min-h-screen bg-background">
       <Header />
-      
       {/* Hero Section */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-background to-secondary dark:from-primary/30 dark:via-background dark:to-secondary/50"></div>
@@ -116,9 +115,8 @@ export default function Landing() {
           </div>
         </div>
       </section>
-
       {/* Stats Section */}
-      <section className="py-16 bg-gradient-to-br from-blue-900 via-purple-900 to-indigo-900 dark:from-blue-900 dark:via-purple-900 dark:to-indigo-900">
+      <section className="py-16 bg-gradient-to-br from-blue-900 via-purple-900 to-indigo-900 dark:from-blue-900 dark:via-purple-900 dark:to-indigo-900 text-[#511f86]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
             <div className="p-6">
@@ -144,7 +142,6 @@ export default function Landing() {
           </div>
         </div>
       </section>
-
       {/* Partner Logos */}
       <section className="py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -171,7 +168,6 @@ export default function Landing() {
           </p>
         </div>
       </section>
-
       {/* How It Works */}
       <section className="py-16 bg-gradient-to-br from-slate-800 via-gray-800 to-blue-900 dark:from-slate-800 dark:via-gray-800 dark:to-blue-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -207,7 +203,6 @@ export default function Landing() {
           </div>
         </div>
       </section>
-
       {/* Daily Stack */}
       <section className="py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -241,7 +236,6 @@ export default function Landing() {
           </Card>
         </div>
       </section>
-
       {/* Press Mentions */}
       <section className="py-16 bg-gradient-to-l from-emerald-50 via-teal-50 to-cyan-50 dark:from-emerald-950/50 dark:via-teal-950/50 dark:to-cyan-950/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -262,9 +256,7 @@ export default function Landing() {
           </Card>
         </div>
       </section>
-
       <Footer />
-
       {/* Mobile CTA */}
       <div className="fixed bottom-0 left-0 right-0 bg-primary dark:bg-primary/95 p-4 md:hidden z-40 backdrop-blur-sm border-t border-primary/20">
         <Button 
