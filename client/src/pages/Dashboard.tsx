@@ -122,8 +122,11 @@ export default function Dashboard() {
             
             {/* Balance Display */}
             <div className="mb-8">
-              <div className="text-6xl font-bold mb-2">${(userStats as any)?.totalEarnings?.split('.')[0] || '0'}</div>
-              <div className="text-xl font-medium text-white/90">${(userStats as any)?.totalEarnings || '0.00'}</div>
+              <div className="flex items-baseline gap-2 mb-2">
+                <div className="text-4xl font-bold">${(userStats as any)?.totalEarnings?.split('.')[0] || '0'}</div>
+                <div className="text-lg font-medium text-white/80">.{(userStats as any)?.totalEarnings?.split('.')[1] || '00'}</div>
+              </div>
+              <div className="text-sm text-white/70">Total Earnings</div>
             </div>
             
             {/* Navigation Menu */}
@@ -166,64 +169,91 @@ export default function Dashboard() {
           {/* Main Content Area */}
           <div className="flex-1 bg-card dark:bg-card/50 rounded-2xl p-8 shadow-lg border border-border/50">
             <div className="mb-8">
-              <h2 className="text-3xl font-bold text-foreground mb-2">Earn Bitcoin & Cash Back</h2>
-              <p className="text-muted-foreground text-lg">Shop at 25,000+ stores and start earning rewards today</p>
+              <div className="flex items-center justify-between">
+                <div>
+                  <h2 className="text-2xl font-bold text-foreground mb-1">Earn Bitcoin & Cash Back</h2>
+                  <p className="text-muted-foreground">Shop at 25,000+ stores and start earning rewards today</p>
+                </div>
+                <div className="text-right">
+                  <div className="text-sm text-muted-foreground">Available Stores</div>
+                  <div className="text-2xl font-bold text-primary">25,000+</div>
+                </div>
+              </div>
             </div>
             
             {/* Quick Stats */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-              <Card className="bg-gradient-to-br from-green-50 to-green-100 dark:from-green-950/30 dark:to-green-900/30 border-green-200 dark:border-green-800">
-                <CardContent className="p-6 text-center">
-                  <div className="text-3xl font-bold text-green-600 mb-2">${(userStats as any)?.monthlyEarnings || '0.00'}</div>
-                  <div className="text-green-700 dark:text-green-400 font-medium">This Month</div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+              <Card className="bg-gradient-to-r from-green-50 to-green-100 dark:from-green-950/30 dark:to-green-900/30 border-green-200 dark:border-green-800">
+                <CardContent className="p-4">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <div className="text-sm text-green-600 dark:text-green-400 font-medium">This Month</div>
+                      <div className="text-2xl font-bold text-green-700 dark:text-green-300">${(userStats as any)?.monthlyEarnings || '0.00'}</div>
+                    </div>
+                    <div className="text-green-500 text-xl">💰</div>
+                  </div>
                 </CardContent>
               </Card>
-              <Card className="bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-950/30 dark:to-blue-900/30 border-blue-200 dark:border-blue-800">
-                <CardContent className="p-6 text-center">
-                  <div className="text-3xl font-bold text-blue-600 mb-2">{(userStats as any)?.transactionCount || 0}</div>
-                  <div className="text-blue-700 dark:text-blue-400 font-medium">Total Orders</div>
+              <Card className="bg-gradient-to-r from-blue-50 to-blue-100 dark:from-blue-950/30 dark:to-blue-900/30 border-blue-200 dark:border-blue-800">
+                <CardContent className="p-4">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <div className="text-sm text-blue-600 dark:text-blue-400 font-medium">Total Orders</div>
+                      <div className="text-2xl font-bold text-blue-700 dark:text-blue-300">{(userStats as any)?.transactionCount || 0}</div>
+                    </div>
+                    <div className="text-blue-500 text-xl">📦</div>
+                  </div>
                 </CardContent>
               </Card>
-              <Card className="bg-gradient-to-br from-purple-50 to-purple-100 dark:from-purple-950/30 dark:to-purple-900/30 border-purple-200 dark:border-purple-800">
-                <CardContent className="p-6 text-center">
-                  <div className="text-3xl font-bold text-purple-600 mb-2">30%</div>
-                  <div className="text-purple-700 dark:text-purple-400 font-medium">Max Reward</div>
+              <Card className="bg-gradient-to-r from-purple-50 to-purple-100 dark:from-purple-950/30 dark:to-purple-900/30 border-purple-200 dark:border-purple-800">
+                <CardContent className="p-4">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <div className="text-sm text-purple-600 dark:text-purple-400 font-medium">Max Reward</div>
+                      <div className="text-2xl font-bold text-purple-700 dark:text-purple-300">30%</div>
+                    </div>
+                    <div className="text-purple-500 text-xl">🎯</div>
+                  </div>
                 </CardContent>
               </Card>
             </div>
             
             {/* Search and Filter */}
-            <div className="mb-8">
-              <div className="relative max-w-xl mb-4">
-                <div className="absolute left-4 top-1/2 transform -translate-y-1/2">
-                  <span className="text-muted-foreground">🔍</span>
+            <div className="mb-6">
+              <div className="flex gap-4 items-center mb-4">
+                <div className="relative flex-1 max-w-md">
+                  <div className="absolute left-3 top-1/2 transform -translate-y-1/2">
+                    <span className="text-muted-foreground text-sm">🔍</span>
+                  </div>
+                  <input
+                    placeholder="Search stores..."
+                    className="w-full pl-10 pr-4 h-10 bg-gradient-to-r from-muted/50 to-muted/30 dark:from-muted/30 dark:to-muted/20 border border-border/50 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary/50 shadow-sm transition-all"
+                    data-testid="input-search-stores"
+                  />
                 </div>
-                <input
-                  placeholder="Search for stores..."
-                  className="w-full pl-12 pr-4 h-14 bg-gradient-to-r from-muted/50 to-muted/30 dark:from-muted/30 dark:to-muted/20 border border-border/50 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary/50 shadow-sm transition-all text-lg"
-                  data-testid="input-search-stores"
-                />
-              </div>
-              <div className="flex gap-3">
-                <Button 
-                  variant="outline" 
-                  className="border-border rounded-xl px-6 py-3 bg-gradient-to-r from-background to-muted/20 hover:from-muted/30 hover:to-muted/50 transition-all shadow-sm"
-                  data-testid="button-all-stores"
-                >
-                  All Stores <span className="ml-2">⌄</span>
-                </Button>
-                <Button 
-                  variant="outline" 
-                  className="border-border rounded-xl px-6 py-3 hover:bg-muted/50 transition-colors"
-                  data-testid="button-featured"
-                >
-                  Featured
-                </Button>
+                <div className="flex gap-2">
+                  <Button 
+                    variant="outline" 
+                    size="sm"
+                    className="border-border rounded-lg px-4 py-2 bg-gradient-to-r from-background to-muted/20 hover:from-muted/30 hover:to-muted/50 transition-all shadow-sm"
+                    data-testid="button-all-stores"
+                  >
+                    All Stores <span className="ml-1 text-xs">⌄</span>
+                  </Button>
+                  <Button 
+                    variant="outline" 
+                    size="sm"
+                    className="border-border rounded-lg px-4 py-2 hover:bg-muted/50 transition-colors"
+                    data-testid="button-featured"
+                  >
+                    Featured
+                  </Button>
+                </div>
               </div>
             </div>
 
             {/* Featured Stores */}
-            <div className="space-y-3">
+            <div className="space-y-2">
               {[
                 { name: 'Adidas', logo: 'A', color: 'black', rate: '15%' },
                 { name: 'Microsoft', logo: 'M', color: 'blue-600', rate: '8%' },
@@ -232,22 +262,23 @@ export default function Dashboard() {
                 { name: 'Best Buy', logo: 'B', color: 'yellow-500', rate: '4%' },
               ].map((store, index) => (
                 <Card key={store.name} className="hover:shadow-md transition-all duration-200 border-border/50 hover:border-primary/30">
-                  <CardContent className="p-6">
+                  <CardContent className="p-4">
                     <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-4">
-                        <div className={`w-14 h-14 bg-${store.color} rounded-xl flex items-center justify-center shadow-lg`}>
-                          <span className="text-white font-bold text-xl">{store.logo}</span>
+                      <div className="flex items-center gap-3">
+                        <div className={`w-10 h-10 bg-${store.color} rounded-lg flex items-center justify-center shadow-sm`}>
+                          <span className="text-white font-bold text-sm">{store.logo}</span>
                         </div>
-                        <div>
-                          <div className="font-semibold text-lg text-foreground">{store.name}</div>
-                          <div className="text-muted-foreground">Up to {store.rate} back</div>
+                        <div className="flex items-center gap-6">
+                          <div className="font-semibold text-foreground min-w-[120px]">{store.name}</div>
+                          <div className="text-sm text-muted-foreground">Up to {store.rate} back</div>
                         </div>
                       </div>
                       <Button 
-                        className="bg-primary hover:bg-primary/90 text-white rounded-xl px-8 py-3 font-semibold shadow-md hover:shadow-lg transition-all"
+                        size="sm"
+                        className="bg-primary hover:bg-primary/90 text-white rounded-lg px-6 py-2 font-medium shadow-sm hover:shadow-md transition-all"
                         data-testid={`button-shop-${store.name.toLowerCase()}`}
                       >
-                        Shop Now
+                        Shop
                       </Button>
                     </div>
                   </CardContent>
