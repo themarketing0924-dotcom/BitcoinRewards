@@ -8,7 +8,8 @@ import { EarningsChart } from '@/components/EarningsChart';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { useQuery } from '@tanstack/react-query';
-import { History, DollarSign, Calendar, Check } from 'lucide-react';
+import { History, DollarSign, Calendar, Check, Chrome } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 import { isUnauthorizedError } from '@/lib/authUtils';
 import { Link } from 'wouter';
 import type { Transaction } from '@shared/schema';
@@ -107,158 +108,151 @@ export default function Dashboard() {
           )}
         </div>
 
-        {/* Earn Section - BitBack Style */}
-        <div className="mb-8">
-          <div className="flex gap-8">
-            {/* Sidebar */}
-            <div className="w-64 bg-primary dark:bg-primary/90 rounded-lg p-6 text-white h-fit">
-              <Link href="/" className="text-2xl font-bold mb-2 hover:text-white/80 transition-colors cursor-pointer block">bitback</Link>
-              <div className="text-sm mb-1 text-white/80">$Satoshi</div>
-              <div className="text-xl font-bold mb-1">$772,057</div>
-              <div className="text-sm mb-6 text-white/80">${(userStats as any)?.totalEarnings || '339.89'}</div>
+        {/* Lolli-Inspired Dashboard Layout */}
+        <div className="flex gap-8 min-h-[600px]">
+          {/* Left Sidebar - Lolli Style */}
+          <div className="w-72 bg-gradient-to-br from-primary to-purple-600 dark:from-primary/90 dark:to-purple-600/90 rounded-2xl p-8 text-white shadow-xl">
+            {/* Header */}
+            <div className="mb-8">
+              <Link href="/" className="text-3xl font-bold mb-2 hover:text-white/80 transition-colors cursor-pointer block" data-testid="link-logo">
+                bitback
+              </Link>
+              <div className="text-sm text-white/80 mb-1">BitBack Earnings</div>
+            </div>
+            
+            {/* Balance Display */}
+            <div className="mb-8">
+              <div className="text-6xl font-bold mb-2">${(userStats as any)?.totalEarnings?.split('.')[0] || '0'}</div>
+              <div className="text-xl font-medium text-white/90">${(userStats as any)?.totalEarnings || '0.00'}</div>
+            </div>
+            
+            {/* Navigation Menu */}
+            <nav className="space-y-2">
+              <Link href="/dashboard" data-testid="link-dashboard">
+                <div className="flex items-center gap-4 bg-white/20 rounded-xl p-4 cursor-pointer hover:bg-white/30 transition-colors">
+                  <DollarSign className="h-6 w-6" />
+                  <span className="font-semibold text-lg">{t('nav.dashboard')}</span>
+                </div>
+              </Link>
               
-              <div className="space-y-4">
-                <div className="flex items-center gap-3 bg-white/10 rounded-lg p-3">
-                  <DollarSign className="h-5 w-5" />
-                  <span className="font-medium">Earn</span>
+              <Link href="/wallet/balance" data-testid="link-wallet">
+                <div className="flex items-center gap-4 text-white/80 hover:text-white rounded-xl p-4 cursor-pointer hover:bg-white/10 transition-colors">
+                  <DollarSign className="h-6 w-6" />
+                  <span className="font-medium text-lg">{t('nav.wallet')}</span>
                 </div>
-                <div className="flex items-center gap-3 text-white/70 hover:text-white transition-colors cursor-pointer">
-                  <DollarSign className="h-5 w-5" />
-                  <span>Wallet</span>
+              </Link>
+              
+              <Link href="/profile/settings" data-testid="link-profile">
+                <div className="flex items-center gap-4 text-white/80 hover:text-white rounded-xl p-4 cursor-pointer hover:bg-white/10 transition-colors">
+                  <Calendar className="h-6 w-6" />
+                  <span className="font-medium text-lg">{t('nav.profile')}</span>
                 </div>
-                <div className="flex items-center gap-3 text-white/70 hover:text-white transition-colors cursor-pointer">
-                  <Calendar className="h-5 w-5" />
-                  <span>Profile</span>
+              </Link>
+            </nav>
+            
+            {/* Bottom Action */}
+            <div className="mt-12">
+              <Button 
+                className="w-full bg-white/20 hover:bg-white/30 text-white border-white/30 rounded-xl py-3 text-lg font-semibold transition-colors"
+                variant="outline"
+                data-testid="button-chrome-extension"
+              >
+                <Chrome className="mr-3 h-5 w-5" />
+                Get Chrome Extension
+              </Button>
+            </div>
+          </div>
+
+          {/* Main Content Area */}
+          <div className="flex-1 bg-card dark:bg-card/50 rounded-2xl p-8 shadow-lg border border-border/50">
+            <div className="mb-8">
+              <h2 className="text-3xl font-bold text-foreground mb-2">Earn Bitcoin & Cash Back</h2>
+              <p className="text-muted-foreground text-lg">Shop at 25,000+ stores and start earning rewards today</p>
+            </div>
+            
+            {/* Quick Stats */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+              <Card className="bg-gradient-to-br from-green-50 to-green-100 dark:from-green-950/30 dark:to-green-900/30 border-green-200 dark:border-green-800">
+                <CardContent className="p-6 text-center">
+                  <div className="text-3xl font-bold text-green-600 mb-2">${(userStats as any)?.monthlyEarnings || '0.00'}</div>
+                  <div className="text-green-700 dark:text-green-400 font-medium">This Month</div>
+                </CardContent>
+              </Card>
+              <Card className="bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-950/30 dark:to-blue-900/30 border-blue-200 dark:border-blue-800">
+                <CardContent className="p-6 text-center">
+                  <div className="text-3xl font-bold text-blue-600 mb-2">{(userStats as any)?.transactionCount || 0}</div>
+                  <div className="text-blue-700 dark:text-blue-400 font-medium">Total Orders</div>
+                </CardContent>
+              </Card>
+              <Card className="bg-gradient-to-br from-purple-50 to-purple-100 dark:from-purple-950/30 dark:to-purple-900/30 border-purple-200 dark:border-purple-800">
+                <CardContent className="p-6 text-center">
+                  <div className="text-3xl font-bold text-purple-600 mb-2">30%</div>
+                  <div className="text-purple-700 dark:text-purple-400 font-medium">Max Reward</div>
+                </CardContent>
+              </Card>
+            </div>
+            
+            {/* Search and Filter */}
+            <div className="mb-8">
+              <div className="relative max-w-xl mb-4">
+                <div className="absolute left-4 top-1/2 transform -translate-y-1/2">
+                  <span className="text-muted-foreground">🔍</span>
                 </div>
+                <input
+                  placeholder="Search for stores..."
+                  className="w-full pl-12 pr-4 h-14 bg-gradient-to-r from-muted/50 to-muted/30 dark:from-muted/30 dark:to-muted/20 border border-border/50 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary/50 shadow-sm transition-all text-lg"
+                  data-testid="input-search-stores"
+                />
+              </div>
+              <div className="flex gap-3">
+                <Button 
+                  variant="outline" 
+                  className="border-border rounded-xl px-6 py-3 bg-gradient-to-r from-background to-muted/20 hover:from-muted/30 hover:to-muted/50 transition-all shadow-sm"
+                  data-testid="button-all-stores"
+                >
+                  All Stores <span className="ml-2">⌄</span>
+                </Button>
+                <Button 
+                  variant="outline" 
+                  className="border-border rounded-xl px-6 py-3 hover:bg-muted/50 transition-colors"
+                  data-testid="button-featured"
+                >
+                  Featured
+                </Button>
               </div>
             </div>
 
-            {/* Main Earn Content */}
-            <div className="flex-1">
-              <h2 className="text-2xl font-bold mb-6">Earn from 25,000+ stores.</h2>
-              
-              {/* Search Bar */}
-              <div className="mb-6">
-                <div className="relative max-w-md mb-4">
-                  <div className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground">
-                    🔍
-                  </div>
-                  <input
-                    placeholder=""
-                    className="w-full pl-10 h-10 bg-gradient-to-r from-muted/80 to-muted/60 dark:from-muted/40 dark:to-muted/60 border border-border/30 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary/50 shadow-sm transition-all"
-                  />
-                </div>
-                <div className="mb-6">
-                  <button className="border border-border rounded-md px-4 py-2 text-sm bg-gradient-to-r from-background to-muted/20 hover:from-muted/30 hover:to-muted/50 transition-all duration-200 shadow-sm">
-                    All Stores <span className="ml-1">⌄</span>
-                  </button>
-                </div>
-              </div>
-
-              {/* Store List */}
-              <div className="space-y-0 border border-border rounded-lg overflow-hidden">
-                <div className="flex items-center justify-between p-4 border-b border-border bg-background hover:bg-muted/30 transition-colors">
-                  <div className="flex items-center gap-4">
-                    <div className="w-10 h-10 bg-black rounded-full flex items-center justify-center">
-                      <span className="text-white font-bold">A</span>
+            {/* Featured Stores */}
+            <div className="space-y-3">
+              {[
+                { name: 'Adidas', logo: 'A', color: 'black', rate: '15%' },
+                { name: 'Microsoft', logo: 'M', color: 'blue-600', rate: '8%' },
+                { name: 'Nike', logo: 'N', color: 'black', rate: '12%' },
+                { name: 'Booking.com', logo: 'B', color: 'blue-500', rate: '6%' },
+                { name: 'Best Buy', logo: 'B', color: 'yellow-500', rate: '4%' },
+              ].map((store, index) => (
+                <Card key={store.name} className="hover:shadow-md transition-all duration-200 border-border/50 hover:border-primary/30">
+                  <CardContent className="p-6">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-4">
+                        <div className={`w-14 h-14 bg-${store.color} rounded-xl flex items-center justify-center shadow-lg`}>
+                          <span className="text-white font-bold text-xl">{store.logo}</span>
+                        </div>
+                        <div>
+                          <div className="font-semibold text-lg text-foreground">{store.name}</div>
+                          <div className="text-muted-foreground">Up to {store.rate} back</div>
+                        </div>
+                      </div>
+                      <Button 
+                        className="bg-primary hover:bg-primary/90 text-white rounded-xl px-8 py-3 font-semibold shadow-md hover:shadow-lg transition-all"
+                        data-testid={`button-shop-${store.name.toLowerCase()}`}
+                      >
+                        Shop Now
+                      </Button>
                     </div>
-                    <div className="flex-1">
-                      <div className="font-medium">Adidas</div>
-                    </div>
-                    <div className="text-sm text-muted-foreground">
-                      Up to 15% Back
-                    </div>
-                  </div>
-                  <button className="border border-primary text-primary hover:bg-primary hover:text-white rounded-md px-6 py-2 text-sm transition-colors">
-                    Shop
-                  </button>
-                </div>
-                
-                <div className="flex items-center justify-between p-4 border-b border-border bg-background hover:bg-muted/30 transition-colors">
-                  <div className="flex items-center gap-4">
-                    <div className="w-10 h-10 bg-purple-600 rounded-full flex items-center justify-center">
-                      <span className="text-white font-bold">U</span>
-                    </div>
-                    <div className="flex-1">
-                      <div className="font-medium">Udemy</div>
-                    </div>
-                    <div className="text-sm text-muted-foreground">
-                      Up to 12% Back
-                    </div>
-                  </div>
-                  <button className="border border-primary text-primary hover:bg-primary hover:text-white rounded-md px-6 py-2 text-sm transition-colors">
-                    Shop
-                  </button>
-                </div>
-                
-                <div className="flex items-center justify-between p-4 border-b border-border bg-background hover:bg-muted/30 transition-colors">
-                  <div className="flex items-center gap-4">
-                    <div className="w-10 h-10 bg-black rounded-full flex items-center justify-center">
-                      <span className="text-white font-bold">E</span>
-                    </div>
-                    <div className="flex-1">
-                      <div className="font-medium">Everlane</div>
-                    </div>
-                    <div className="text-sm text-muted-foreground">
-                      Up to 8% Back
-                    </div>
-                  </div>
-                  <button className="border border-primary text-primary hover:bg-primary hover:text-white rounded-md px-6 py-2 text-sm transition-colors">
-                    Shop
-                  </button>
-                </div>
-                
-                <div className="flex items-center justify-between p-4 border-b border-border bg-background hover:bg-muted/30 transition-colors">
-                  <div className="flex items-center gap-4">
-                    <div className="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center">
-                      <span className="text-white font-bold">G</span>
-                    </div>
-                    <div className="flex-1">
-                      <div className="font-medium">Groupon</div>
-                    </div>
-                    <div className="text-sm text-muted-foreground">
-                      Up to 8% Back
-                    </div>
-                  </div>
-                  <button className="border border-primary text-primary hover:bg-primary hover:text-white rounded-md px-6 py-2 text-sm transition-colors">
-                    Shop
-                  </button>
-                </div>
-                
-                <div className="flex items-center justify-between p-4 border-b border-border bg-background hover:bg-muted/30 transition-colors">
-                  <div className="flex items-center gap-4">
-                    <div className="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center">
-                      <span className="text-white font-bold">B</span>
-                    </div>
-                    <div className="flex-1">
-                      <div className="font-medium">Booking.com</div>
-                    </div>
-                    <div className="text-sm text-muted-foreground">
-                      Up to 6% Back
-                    </div>
-                  </div>
-                  <button className="border border-primary text-primary hover:bg-primary hover:text-white rounded-md px-6 py-2 text-sm transition-colors">
-                    Shop
-                  </button>
-                </div>
-                
-                <div className="flex items-center justify-between p-4 bg-background hover:bg-muted/30 transition-colors">
-                  <div className="flex items-center gap-4">
-                    <div className="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center">
-                      <span className="text-white font-bold">C</span>
-                    </div>
-                    <div className="flex-1">
-                      <div className="font-medium">Chewy</div>
-                    </div>
-                    <div className="text-sm text-muted-foreground">
-                      Up to 4% Back
-                    </div>
-                  </div>
-                  <button className="border border-primary text-primary hover:bg-primary hover:text-white rounded-md px-6 py-2 text-sm transition-colors">
-                    Shop
-                  </button>
-                </div>
-              </div>
+                  </CardContent>
+                </Card>
+              ))}
             </div>
           </div>
         </div>

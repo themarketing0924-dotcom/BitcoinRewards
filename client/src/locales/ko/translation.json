@@ -13,7 +13,7 @@
   "auth": {
     "login": "로그인",
     "logout": "로그아웃",
-    "signup": "가입하기",
+    "signup": "가입",
     "unauthorized": "인증되지 않음",
     "redirectingToLogin": "로그아웃되었습니다. 다시 로그인합니다...",
     "loginRequired": "로그인 필요",
@@ -27,8 +27,8 @@
   },
   "hero": {
     "title": {
-      "part1": "비트코인과 캐시백을",
-      "part2": "쉽게 획득하세요"
+      "part1": "쇼핑이 자신이되는 시대!",
+      "part2": "이제 비트코인으로 돌려받으세요"
     },
     "subtitle": {
       "part1": "25,000개 이상의 매장에서 쇼핑하고 최대",
