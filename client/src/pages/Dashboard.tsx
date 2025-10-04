@@ -108,9 +108,9 @@ export default function Dashboard() {
           )}
         </div>
 
-        {/* Lolli-Inspired Dashboard Layout */}
+        {/* BitBack Dashboard Layout */}
         <div className="flex gap-8 min-h-[600px]">
-          {/* Left Sidebar - Lolli Style */}
+          {/* Left Sidebar - BitBack Style */}
           <div className="w-72 bg-gradient-to-br from-primary to-purple-600 dark:from-primary/90 dark:to-purple-600/90 rounded-2xl p-8 text-white shadow-xl">
             {/* Header */}
             <div className="mb-8">
@@ -366,6 +366,28 @@ export default function Dashboard() {
             )}
           </CardContent>
         </Card>
+        {/* Success Banner */}
+        <div className="mt-8 mb-8">
+          <Card className="bg-gradient-to-r from-green-50 via-emerald-50 to-teal-50 dark:from-green-950/30 dark:via-emerald-950/30 dark:to-teal-950/30 border-green-200 dark:border-green-800">
+            <CardContent className="p-8 text-center">
+              <div className="mb-4 text-4xl">💰</div>
+              <h3 className="text-2xl font-bold text-foreground mb-3">
+                {t('dashboard.successBanner.title')}
+              </h3>
+              <p className="text-lg text-muted-foreground mb-4">
+                {t('dashboard.successBanner.subtitle')}
+              </p>
+              <Button 
+                size="lg"
+                className="bg-primary hover:bg-primary/90 text-white font-semibold px-8 py-3 shadow-lg hover:shadow-xl transition-all"
+                onClick={() => window.location.href = '/api/login'}
+                data-testid="button-join-now"
+              >
+                {t('dashboard.successBanner.cta')}
+              </Button>
+            </CardContent>
+          </Card>
+        </div>
       </main>
 
       <Footer />

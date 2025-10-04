@@ -154,6 +154,11 @@
       "referral": "추천 보너스",
       "daily_stack": "데일리 스택",
       "withdrawal": "출금"
+    },
+    "successBanner": {
+      "title": "BitBack 사용자들이 큰돈을 벌고 있습니다!",
+      "subtitle": "지금 가입하세요!",
+      "cta": "지금 시작하기"
     }
   },
   "login": {

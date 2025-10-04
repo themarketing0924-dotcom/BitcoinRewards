@@ -154,6 +154,11 @@
       "referral": "Referral Bonus",
       "daily_stack": "Daily Stack",
       "withdrawal": "Withdrawal"
+    },
+    "successBanner": {
+      "title": "BitBack users are earning big money!",
+      "subtitle": "Join now!",
+      "cta": "Get Started Now"
     }
   },
   "login": {
