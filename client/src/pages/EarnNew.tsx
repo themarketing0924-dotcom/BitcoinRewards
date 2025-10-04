@@ -6,6 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { 
@@ -17,7 +18,9 @@ import {
   Gift,
   Play,
   Wallet,
-  Calendar
+  Calendar,
+  Globe,
+  MapPin
 } from "lucide-react";
 
 interface Store {
@@ -31,22 +34,45 @@ interface Store {
   cardBoost?: boolean;
 }
 
-const featuredStores: Store[] = [
-  { id: "nike", name: "Nike", logo: "N", cashbackRate: "Up to 5%", category: "Fashion", website: "https://nike.com", featured: true },
-  { id: "ebay", name: "eBay", logo: "e", cashbackRate: "Up to 1%", category: "Shopping", website: "https://ebay.com", featured: true },
-  { id: "adidas", name: "Adidas", logo: "A", cashbackRate: "Up to 5%", category: "Fashion", website: "https://adidas.com" },
-  { id: "cvs", name: "CVS", logo: "C", cashbackRate: "2% back", category: "Health", website: "https://cvs.com", cardBoost: true },
-  { id: "faherty", name: "Faherty", logo: "F", cashbackRate: "3% back", category: "Fashion", website: "https://fahertybrand.com", cardBoost: true },
-  { id: "allbirds", name: "Allbirds", logo: "A", cashbackRate: "4% back", category: "Fashion", website: "https://allbirds.com", cardBoost: true },
-  { id: "ace", name: "Ace Hardware", logo: "A", cashbackRate: "Up to 2.5%", category: "Home", website: "https://acehardware.com" },
-  { id: "alo", name: "Alo Yoga", logo: "A", cashbackRate: "Up to 7.5%", category: "Fitness", website: "https://aloyoga.com" },
-  { id: "coinbase", name: "Coinbase", logo: "C", cashbackRate: "Up to $25", category: "Crypto", website: "https://coinbase.com" },
-  { id: "udemy", name: "Udemy", logo: "U", cashbackRate: "Up to 16%", category: "Education", website: "https://udemy.com" },
-  { id: "instacart", name: "Instacart", logo: "I", cashbackRate: "Up to 5%", category: "Groceries", website: "https://instacart.com" },
+const domesticStores: Store[] = [
+  { id: "coupang", name: "쿠팡", logo: "쿠", cashbackRate: "최대 3%", category: "쇼핑", website: "https://coupang.com", featured: true },
+  { id: "naver", name: "네이버 쇼핑", logo: "N", cashbackRate: "최대 2%", category: "쇼핑", website: "https://shopping.naver.com", featured: true },
+  { id: "gmarket", name: "G마켓", logo: "G", cashbackRate: "최대 2.5%", category: "쇼핑", website: "https://gmarket.co.kr" },
+  { id: "elevenst", name: "11번가", logo: "11", cashbackRate: "최대 2%", category: "쇼핑", website: "https://11st.co.kr" },
+  { id: "ssg", name: "SSG.COM", logo: "S", cashbackRate: "최대 2%", category: "쇼핑", website: "https://ssg.com" },
+];
+
+const internationalStores: Store[] = [
+  { id: "amazon", name: "Amazon", logo: "A", cashbackRate: "Up to 8%", category: "Shopping", website: "https://www.amazon.com", featured: true },
+  { id: "ebay", name: "eBay", logo: "e", cashbackRate: "Up to 4%", category: "Shopping", website: "https://ebay.com", featured: true },
+  { id: "booking", name: "Booking.com", logo: "B", cashbackRate: "Up to 40%", category: "Travel", website: "https://booking.com", featured: true },
+  { id: "expedia", name: "Expedia", logo: "E", cashbackRate: "Up to 6%", category: "Travel", website: "https://expedia.com", featured: true },
+  { id: "hotels", name: "Hotels.com", logo: "H", cashbackRate: "Up to 7%", category: "Travel", website: "https://hotels.com" },
+  { id: "airbnb", name: "Airbnb", logo: "A", cashbackRate: "Up to 5%", category: "Travel", website: "https://airbnb.com" },
+  { id: "nike", name: "Nike", logo: "N", cashbackRate: "Up to 11%", category: "Fashion", website: "https://nike.com" },
+  { id: "adidas", name: "Adidas", logo: "A", cashbackRate: "Up to 10%", category: "Fashion", website: "https://adidas.com" },
+  { id: "microsoft", name: "Microsoft Store", logo: "M", cashbackRate: "Up to 10%", category: "Electronics", website: "https://microsoft.com/store" },
+  { id: "bestbuy", name: "Best Buy", logo: "B", cashbackRate: "Up to 4%", category: "Electronics", website: "https://bestbuy.com" },
+  { id: "walmart", name: "Walmart", logo: "W", cashbackRate: "Up to 4%", category: "Shopping", website: "https://walmart.com" },
+  { id: "target", name: "Target", logo: "T", cashbackRate: "Up to 8%", category: "Shopping", website: "https://target.com" },
+  { id: "sephora", name: "Sephora", logo: "S", cashbackRate: "Up to 10%", category: "Beauty", website: "https://sephora.com" },
+  { id: "macys", name: "Macy's", logo: "M", cashbackRate: "Up to 10%", category: "Fashion", website: "https://macys.com" },
+  { id: "nordstrom", name: "Nordstrom", logo: "N", cashbackRate: "Up to 10%", category: "Fashion", website: "https://nordstrom.com" },
+  { id: "udemy", name: "Udemy", logo: "U", cashbackRate: "Up to 50%", category: "Education", website: "https://udemy.com" },
+  { id: "coursera", name: "Coursera", logo: "C", cashbackRate: "Up to 45%", category: "Education", website: "https://coursera.org" },
+  { id: "skillshare", name: "Skillshare", logo: "S", cashbackRate: "Up to 30%", category: "Education", website: "https://skillshare.com" },
+  { id: "aliexpress", name: "AliExpress", logo: "A", cashbackRate: "Up to 50%", category: "Shopping", website: "https://aliexpress.com" },
+  { id: "etsy", name: "Etsy", logo: "E", cashbackRate: "Up to 4%", category: "Handmade", website: "https://etsy.com" },
+  { id: "wayfair", name: "Wayfair", logo: "W", cashbackRate: "Up to 7%", category: "Home", website: "https://wayfair.com" },
+  { id: "homedepot", name: "Home Depot", logo: "H", cashbackRate: "Up to 3%", category: "Home", website: "https://homedepot.com" },
+  { id: "lowes", name: "Lowe's", logo: "L", cashbackRate: "Up to 3%", category: "Home", website: "https://lowes.com" },
   { id: "groupon", name: "Groupon", logo: "G", cashbackRate: "Up to 8%", category: "Deals", website: "https://groupon.com" },
-  { id: "booking", name: "Booking.com", logo: "B", cashbackRate: "Up to 6%", category: "Travel", website: "https://booking.com" },
-  { id: "chewy", name: "Chewy", logo: "C", cashbackRate: "Up to 4%", category: "Pet Supplies", website: "https://chewy.com" },
-  { id: "everlane", name: "Everlane", logo: "E", cashbackRate: "Up to 8%", category: "Fashion", website: "https://everlane.com" },
+  { id: "stubhub", name: "StubHub", logo: "S", cashbackRate: "Up to 5%", category: "Events", website: "https://stubhub.com" },
+  { id: "viator", name: "Viator", logo: "V", cashbackRate: "Up to 8%", category: "Travel", website: "https://viator.com" },
+  { id: "tripadvisor", name: "TripAdvisor", logo: "T", cashbackRate: "Up to 5%", category: "Travel", website: "https://tripadvisor.com" },
+  { id: "agoda", name: "Agoda", logo: "A", cashbackRate: "Up to 7%", category: "Travel", website: "https://agoda.com" },
+  { id: "rakuten", name: "Rakuten", logo: "R", cashbackRate: "Up to 40%", category: "Shopping", website: "https://rakuten.com" },
+  { id: "shopify", name: "Shopify", logo: "S", cashbackRate: "Up to 200%", category: "E-commerce", website: "https://shopify.com" },
 ];
 
 const categories = [
@@ -59,27 +85,59 @@ export default function EarnNew() {
   const { user, isAuthenticated } = useAuth();
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("");
+  const [activeTab, setActiveTab] = useState("international");
 
   const { data: userStats } = useQuery({
     queryKey: ['/api/user/stats'],
     retry: false,
   });
 
-  const filteredStores = featuredStores.filter(store => {
-    const matchesSearch = store.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         store.category.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesCategory = !selectedCategory || store.category.toLowerCase().includes(selectedCategory.toLowerCase());
-    return matchesSearch && matchesCategory;
-  });
+  const filterStores = (stores: Store[]) => {
+    return stores.filter(store => {
+      const matchesSearch = store.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                           store.category.toLowerCase().includes(searchTerm.toLowerCase());
+      const matchesCategory = !selectedCategory || store.category.toLowerCase().includes(selectedCategory.toLowerCase());
+      return matchesSearch && matchesCategory;
+    });
+  };
+
+  const filteredDomesticStores = filterStores(domesticStores);
+  const filteredInternationalStores = filterStores(internationalStores);
 
   const handleEarnClick = (store: Store) => {
     if (!isAuthenticated) {
       window.location.href = '/api/login';
       return;
     }
-    // Open store website in new tab
     window.open(store.website, '_blank');
   };
+
+  const renderStoreList = (stores: Store[]) => (
+    <div className="space-y-2">
+      {stores.map((store) => (
+        <div key={store.id} className="flex items-center justify-between p-4 border-b border-border bg-background hover:bg-muted/30 transition-colors rounded-lg">
+          <div className="flex items-center gap-4 flex-1">
+            <div className="w-10 h-10 bg-gradient-to-br from-primary to-purple-600 rounded-lg flex items-center justify-center shadow-sm">
+              <span className="text-white font-bold text-sm">{store.logo}</span>
+            </div>
+            <div className="flex items-center gap-6 flex-1">
+              <div className="font-semibold text-foreground min-w-[120px]">{store.name}</div>
+              <div className="text-sm text-muted-foreground">{store.cashbackRate}</div>
+            </div>
+          </div>
+          <Button 
+            variant="outline" 
+            size="sm"
+            className="text-primary border-primary hover:bg-primary hover:text-white rounded-lg px-6 transition-colors"
+            onClick={() => handleEarnClick(store)}
+            data-testid={`button-shop-${store.id}`}
+          >
+            Shop
+          </Button>
+        </div>
+      ))}
+    </div>
+  );
 
   return (
     <div className="min-h-screen bg-background dark:bg-background">
@@ -132,309 +190,47 @@ export default function EarnNew() {
               <div className="relative max-w-md mb-4">
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                 <Input
-                  placeholder=""
+                  placeholder="Search stores..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   className="pl-10 h-10 bg-gradient-to-r from-muted/80 to-muted/60 dark:from-muted/40 dark:to-muted/60 border border-border/30 focus:border-primary/50 shadow-sm transition-all"
+                  data-testid="input-search-stores"
                 />
-              </div>
-              <div className="mb-6">
-                <Button variant="outline" size="sm" className="rounded-md border bg-gradient-to-r from-background to-muted/20 hover:from-muted/30 hover:to-muted/50 transition-all duration-200 shadow-sm">
-                  All Stores <span className="ml-1">⌄</span>
-                </Button>
               </div>
             </div>
 
-            {/* Store List - BitBack Desktop Style */}
-            <div className="space-y-0 border border-border rounded-lg overflow-hidden">
-              <div className="flex items-center justify-between p-4 border-b border-border bg-background hover:bg-muted/30 transition-colors">
-                <div className="flex items-center gap-4">
-                  <div className="w-10 h-10 bg-black rounded-full flex items-center justify-center">
-                    <span className="text-white font-bold">A</span>
-                  </div>
-                  <div className="flex-1">
-                    <div className="font-medium">Adidas</div>
-                  </div>
-                  <div className="text-sm text-muted-foreground">
-                    Up to 15% Back
-                  </div>
+            {/* Tabs for Domestic/International */}
+            <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+              <TabsList className="grid w-full max-w-md grid-cols-2 mb-6">
+                <TabsTrigger value="domestic" className="flex items-center gap-2" data-testid="tab-domestic">
+                  <MapPin className="h-4 w-4" />
+                  <span>국내</span>
+                </TabsTrigger>
+                <TabsTrigger value="international" className="flex items-center gap-2" data-testid="tab-international">
+                  <Globe className="h-4 w-4" />
+                  <span>해외</span>
+                </TabsTrigger>
+              </TabsList>
+
+              <TabsContent value="domestic" className="mt-0">
+                <div className="mb-4">
+                  <h3 className="text-lg font-semibold text-foreground mb-2">국내 매장</h3>
+                  <p className="text-sm text-muted-foreground">한국 주요 쇼핑몰에서 캐시백을 받으세요</p>
                 </div>
-                <Button 
-                  variant="outline" 
-                  size="sm"
-                  className="text-primary border-primary hover:bg-primary hover:text-white rounded-md px-6"
-                  onClick={() => handleEarnClick(featuredStores[2])}
-                >
-                  Shop
-                </Button>
-              </div>
-              
-              <div className="flex items-center justify-between p-4 border-b border-border bg-background hover:bg-muted/30 transition-colors">
-                <div className="flex items-center gap-4">
-                  <div className="w-10 h-10 bg-purple-600 rounded-full flex items-center justify-center">
-                    <span className="text-white font-bold">U</span>
-                  </div>
-                  <div className="flex-1">
-                    <div className="font-medium">Udemy</div>
-                  </div>
-                  <div className="text-sm text-muted-foreground">
-                    Up to 12% Back
-                  </div>
+                {renderStoreList(filteredDomesticStores)}
+              </TabsContent>
+
+              <TabsContent value="international" className="mt-0">
+                <div className="mb-4">
+                  <h3 className="text-lg font-semibold text-foreground mb-2">해외 매장 ({internationalStores.length}개)</h3>
+                  <p className="text-sm text-muted-foreground">글로벌 브랜드에서 최대 200% 캐시백</p>
                 </div>
-                <Button 
-                  variant="outline" 
-                  size="sm"
-                  className="text-primary border-primary hover:bg-primary hover:text-white rounded-md px-6"
-                  onClick={() => handleEarnClick(featuredStores[9])}
-                >
-                  Shop
-                </Button>
-              </div>
-              
-              <div className="flex items-center justify-between p-4 border-b border-border bg-background hover:bg-muted/30 transition-colors">
-                <div className="flex items-center gap-4">
-                  <div className="w-10 h-10 bg-black rounded-full flex items-center justify-center">
-                    <span className="text-white font-bold">E</span>
-                  </div>
-                  <div className="flex-1">
-                    <div className="font-medium">Everlane</div>
-                  </div>
-                  <div className="text-sm text-muted-foreground">
-                    Up to 8% Back
-                  </div>
-                </div>
-                <Button 
-                  variant="outline" 
-                  size="sm"
-                  className="text-primary border-primary hover:bg-primary hover:text-white rounded-md px-6"
-                  onClick={() => handleEarnClick(featuredStores[14])}
-                >
-                  Shop
-                </Button>
-              </div>
-              
-              <div className="flex items-center justify-between p-4 border-b border-border bg-background hover:bg-muted/30 transition-colors">
-                <div className="flex items-center gap-4">
-                  <div className="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center">
-                    <span className="text-white font-bold">G</span>
-                  </div>
-                  <div className="flex-1">
-                    <div className="font-medium">Groupon</div>
-                  </div>
-                  <div className="text-sm text-muted-foreground">
-                    Up to 8% Back
-                  </div>
-                </div>
-                <Button 
-                  variant="outline" 
-                  size="sm"
-                  className="text-primary border-primary hover:bg-primary hover:text-white rounded-md px-6"
-                  onClick={() => handleEarnClick(featuredStores[11])}
-                >
-                  Shop
-                </Button>
-              </div>
-              
-              <div className="flex items-center justify-between p-4 border-b border-border bg-background hover:bg-muted/30 transition-colors">
-                <div className="flex items-center gap-4">
-                  <div className="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center">
-                    <span className="text-white font-bold">B</span>
-                  </div>
-                  <div className="flex-1">
-                    <div className="font-medium">Booking.com</div>
-                  </div>
-                  <div className="text-sm text-muted-foreground">
-                    Up to 6% Back
-                  </div>
-                </div>
-                <Button 
-                  variant="outline" 
-                  size="sm"
-                  className="text-primary border-primary hover:bg-primary hover:text-white rounded-md px-6"
-                  onClick={() => handleEarnClick(featuredStores[12])}
-                >
-                  Shop
-                </Button>
-              </div>
-              
-              <div className="flex items-center justify-between p-4 bg-background hover:bg-muted/30 transition-colors">
-                <div className="flex items-center gap-4">
-                  <div className="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center">
-                    <span className="text-white font-bold">C</span>
-                  </div>
-                  <div className="flex-1">
-                    <div className="font-medium">Chewy</div>
-                  </div>
-                  <div className="text-sm text-muted-foreground">
-                    Up to 4% Back
-                  </div>
-                </div>
-                <Button 
-                  variant="outline" 
-                  size="sm"
-                  className="text-primary border-primary hover:bg-primary hover:text-white rounded-md px-6"
-                  onClick={() => handleEarnClick(featuredStores[13])}
-                >
-                  Shop
-                </Button>
-              </div>
-            </div>
+                {renderStoreList(filteredInternationalStores)}
+              </TabsContent>
+            </Tabs>
           </div>
         </div>
 
-        {/* Mobile layout removed - Desktop only */}
-        <div className="hidden">
-          {/* Search - Fixed on mobile */}
-          <div className="sticky top-0 bg-background z-10 py-4 border-b">
-            <div className="flex items-center gap-2">
-              <Button variant="ghost" size="sm">
-                ←
-              </Button>
-              <div className="flex-1 relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                <Input
-                  placeholder="Search Categories & Stores"
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                  className="pl-10 pr-12 bg-gradient-to-r from-muted/80 to-muted/60 dark:from-muted/40 dark:to-muted/60 border border-border/30 focus:border-primary/50 shadow-sm transition-all"
-                />
-                <Button size="sm" className="absolute right-1 top-1 h-8 w-8 p-0 bg-gradient-to-r from-primary to-primary/80 hover:from-primary/90 hover:to-primary shadow-sm">
-                  <Filter className="h-4 w-4" />
-                </Button>
-              </div>
-            </div>
-          </div>
-
-          {/* Online Offers */}
-          <div className="py-6">
-            <div className="mb-4">
-              <h2 className="font-semibold text-lg">Online Offers</h2>
-              <p className="text-sm text-muted-foreground">Shop online from the BitBack app</p>
-            </div>
-            
-            <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 bg-red-500 rounded-full flex items-center justify-center">
-                    <span className="text-white font-bold">A</span>
-                  </div>
-                  <div>
-                    <div className="font-semibold">Ace Hardware</div>
-                    <div className="text-sm text-primary">Up to 2.5%</div>
-                  </div>
-                </div>
-                <Button 
-                  variant="outline" 
-                  size="sm" 
-                  className="rounded-full border-primary text-primary hover:bg-primary hover:text-white"
-                  onClick={() => handleEarnClick(featuredStores[6])}
-                >
-                  Earn
-                </Button>
-              </div>
-              
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 bg-pink-500 rounded-full flex items-center justify-center">
-                    <span className="text-white font-bold">A</span>
-                  </div>
-                  <div>
-                    <div className="font-semibold">Alo Yoga</div>
-                    <div className="text-sm text-primary">Up to 7.5%</div>
-                  </div>
-                </div>
-                <Button 
-                  variant="outline" 
-                  size="sm" 
-                  className="rounded-full border-primary text-primary hover:bg-primary hover:text-white"
-                  onClick={() => handleEarnClick(featuredStores[7])}
-                >
-                  Earn
-                </Button>
-              </div>
-              
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 bg-black rounded-full flex items-center justify-center">
-                    <span className="text-white font-bold">A</span>
-                  </div>
-                  <div>
-                    <div className="font-semibold">Adidas</div>
-                    <div className="text-sm text-primary">Up to 5%</div>
-                  </div>
-                </div>
-                <Button 
-                  variant="outline" 
-                  size="sm" 
-                  className="rounded-full border-primary text-primary hover:bg-primary hover:text-white"
-                  onClick={() => handleEarnClick(featuredStores[2])}
-                >
-                  Earn
-                </Button>
-              </div>
-              
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center">
-                    <span className="text-white font-bold">C</span>
-                  </div>
-                  <div>
-                    <div className="font-semibold">Coinbase</div>
-                    <div className="text-sm text-primary">Up to $25</div>
-                  </div>
-                </div>
-                <Button 
-                  variant="outline" 
-                  size="sm" 
-                  className="rounded-full border-primary text-primary hover:bg-primary hover:text-white"
-                  onClick={() => handleEarnClick(featuredStores[8])}
-                >
-                  Earn
-                </Button>
-              </div>
-              
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center">
-                    <span className="text-white font-bold">U</span>
-                  </div>
-                  <div>
-                    <div className="font-semibold">Udemy</div>
-                    <div className="text-sm text-primary">Up to 16%</div>
-                  </div>
-                </div>
-                <Button 
-                  variant="outline" 
-                  size="sm" 
-                  className="rounded-full border-primary text-primary hover:bg-primary hover:text-white"
-                  onClick={() => handleEarnClick(featuredStores[9])}
-                >
-                  Earn
-                </Button>
-              </div>
-              
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 bg-green-600 rounded-full flex items-center justify-center">
-                    <span className="text-white font-bold">I</span>
-                  </div>
-                  <div>
-                    <div className="font-semibold">Instacart</div>
-                    <div className="text-sm text-primary">Up to 5%</div>
-                  </div>
-                </div>
-                <Button 
-                  variant="outline" 
-                  size="sm" 
-                  className="rounded-full border-primary text-primary hover:bg-primary hover:text-white"
-                  onClick={() => handleEarnClick(featuredStores[10])}
-                >
-                  Earn
-                </Button>
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
 
       <Footer />
