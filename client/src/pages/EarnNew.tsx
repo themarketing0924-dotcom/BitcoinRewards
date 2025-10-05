@@ -11,14 +11,9 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { 
   Search, 
-  Filter, 
-  Coins, 
   TrendingUp,
-  ArrowRight,
-  Gift,
-  Play,
   Wallet,
-  Calendar,
+  User,
   Globe,
   MapPin
 } from "lucide-react";
@@ -31,7 +26,6 @@ interface Store {
   category: string;
   website: string;
   featured?: boolean;
-  cardBoost?: boolean;
 }
 
 const domesticStores: Store[] = [
@@ -75,16 +69,10 @@ const internationalStores: Store[] = [
   { id: "shopify", name: "Shopify", logo: "S", cashbackRate: "Up to 200%", category: "E-commerce", website: "https://shopify.com" },
 ];
 
-const categories = [
-  "Travel", "Clothing", "Pet Supplies", "Health & Beauty", 
-  "mattress", "education", "software", "home essentials"
-];
-
 export default function EarnNew() {
   const { t } = useTranslation();
   const { user, isAuthenticated } = useAuth();
   const [searchTerm, setSearchTerm] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("");
   const [activeTab, setActiveTab] = useState("international");
 
   const { data: userStats } = useQuery({
@@ -96,15 +84,14 @@ export default function EarnNew() {
     return stores.filter(store => {
       const matchesSearch = store.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
                            store.category.toLowerCase().includes(searchTerm.toLowerCase());
-      const matchesCategory = !selectedCategory || store.category.toLowerCase().includes(selectedCategory.toLowerCase());
-      return matchesSearch && matchesCategory;
+      return matchesSearch;
     });
   };
 
   const filteredDomesticStores = filterStores(domesticStores);
   const filteredInternationalStores = filterStores(internationalStores);
 
-  const handleEarnClick = (store: Store) => {
+  const handleStoreClick = (store: Store) => {
     if (!isAuthenticated) {
       window.location.href = '/api/login';
       return;
@@ -112,125 +99,155 @@ export default function EarnNew() {
     window.open(store.website, '_blank');
   };
 
-  const renderStoreList = (stores: Store[]) => (
-    <div className="space-y-2">
-      {stores.map((store) => (
-        <div key={store.id} className="flex items-center justify-between p-4 border-b border-border bg-background hover:bg-muted/30 transition-colors rounded-lg">
-          <div className="flex items-center gap-4 flex-1">
-            <div className="w-10 h-10 bg-gradient-to-br from-primary to-purple-600 rounded-lg flex items-center justify-center shadow-sm">
-              <span className="text-white font-bold text-sm">{store.logo}</span>
-            </div>
-            <div className="flex items-center gap-6 flex-1">
-              <div className="font-semibold text-foreground min-w-[120px]">{store.name}</div>
-              <div className="text-sm text-muted-foreground">{store.cashbackRate}</div>
-            </div>
-          </div>
-          <Button 
-            variant="outline" 
-            size="sm"
-            className="text-primary border-primary hover:bg-primary hover:text-white rounded-lg px-6 transition-colors"
-            onClick={() => handleEarnClick(store)}
-            data-testid={`button-shop-${store.id}`}
-          >
-            Shop
-          </Button>
-        </div>
-      ))}
-    </div>
-  );
-
   return (
     <div className="min-h-screen bg-background dark:bg-background">
       <Header />
       
-      {/* Mobile Hero Section - Removed */}
-      <div className="hidden lg:hidden">
-      </div>
-
-      {/* Desktop Hero Section */}
-      <div className="hidden lg:block bg-gradient-to-br from-primary/20 via-primary/10 to-purple-500/20 dark:from-primary/30 dark:via-primary/20 dark:to-purple-500/30 py-16">
-        <div className="container mx-auto px-4 text-center">
-          <h1 className="text-5xl font-bold text-white mb-8">
-            Earn from 25,000+ stores.
-          </h1>
-        </div>
-      </div>
-
-      {/* Main Content */}
-      <div className="container mx-auto px-4 py-8">
-        {/* Desktop Layout - Only version shown */}
-        <div className="flex gap-8">
-          {/* Sidebar */}
-          <div className="w-64 bg-primary dark:bg-primary/90 rounded-lg p-6 text-white h-fit">
-            <div className="text-2xl font-bold mb-2">bitback</div>
-            <div className="text-sm mb-1 text-white/80">$Satoshi</div>
-            <div className="text-xl font-bold mb-1">$772,057</div>
-            <div className="text-sm mb-6 text-white/80">${(userStats as any)?.totalEarnings || '339.89'}</div>
-            
-            <div className="space-y-4">
-              <div className="flex items-center gap-3 bg-white/10 rounded-lg p-3">
-                <TrendingUp className="h-5 w-5" />
-                <span className="font-medium">Earn</span>
-              </div>
-              <div className="flex items-center gap-3 text-white/70 hover:text-white transition-colors cursor-pointer">
-                <Wallet className="h-5 w-5" />
-                <span>Wallet</span>
-              </div>
-              <div className="flex items-center gap-3 text-white/70 hover:text-white transition-colors cursor-pointer">
-                <Calendar className="h-5 w-5" />
-                <span>Profile</span>
+      <div className="container mx-auto px-4 py-4 lg:py-8">
+        {/* Mobile & Tablet Optimized Layout */}
+        <div className="flex gap-4 lg:gap-6">
+          {/* Left Wallet Card - Mobile Optimized */}
+          <div className="w-32 sm:w-40 lg:w-48 flex-shrink-0">
+            <div className="bg-primary rounded-2xl p-4 lg:p-6 text-white sticky top-4">
+              <div className="text-lg lg:text-2xl font-bold mb-2">bitback</div>
+              <div className="text-xs text-white/80 mb-1">$Satoshi</div>
+              <div className="text-base lg:text-xl font-bold mb-1">$772,057</div>
+              <div className="text-xs text-white/80 mb-4">${(userStats as any)?.totalEarnings || '339.89'}</div>
+              
+              <div className="space-y-2">
+                <button 
+                  className="w-full flex items-center gap-2 bg-white/10 hover:bg-white/20 rounded-lg p-2 lg:p-3 transition-colors text-sm lg:text-base"
+                  data-testid="button-earn"
+                >
+                  <TrendingUp className="h-4 w-4" />
+                  <span>Earn</span>
+                </button>
+                <button 
+                  className="w-full flex items-center gap-2 text-white/70 hover:text-white hover:bg-white/10 rounded-lg p-2 lg:p-3 transition-colors text-sm lg:text-base"
+                  data-testid="button-wallet"
+                >
+                  <Wallet className="h-4 w-4" />
+                  <span>Wallet</span>
+                </button>
+                <button 
+                  className="w-full flex items-center gap-2 text-white/70 hover:text-white hover:bg-white/10 rounded-lg p-2 lg:p-3 transition-colors text-sm lg:text-base"
+                  data-testid="button-profile"
+                >
+                  <User className="h-4 w-4" />
+                  <span>Profile</span>
+                </button>
               </div>
             </div>
           </div>
 
-          {/* Main Content */}
-          <div className="flex-1">
+          {/* Right Content Area - Mobile Optimized */}
+          <div className="flex-1 min-w-0">
             {/* Search Bar */}
-            <div className="mb-6">
-              <div className="relative max-w-md mb-4">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+            <div className="mb-4 lg:mb-6">
+              <div className="relative">
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 lg:h-5 lg:w-5 text-muted-foreground" />
                 <Input
                   placeholder="Search stores..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="pl-10 h-10 bg-gradient-to-r from-muted/80 to-muted/60 dark:from-muted/40 dark:to-muted/60 border border-border/30 focus:border-primary/50 shadow-sm transition-all"
+                  className="pl-9 lg:pl-10 h-10 lg:h-12 bg-muted/50 dark:bg-muted/30 border-0 focus:ring-2 focus:ring-primary/50 text-sm lg:text-base"
                   data-testid="input-search-stores"
                 />
               </div>
             </div>
 
-            {/* Tabs for Domestic/International */}
+            {/* Tab Indicator */}
+            <div className="flex items-center gap-2 mb-3 lg:mb-4">
+              <MapPin className="h-4 w-4 text-muted-foreground" />
+              <span className="text-sm text-muted-foreground">
+                {activeTab === "domestic" ? "국내" : "해외"}
+              </span>
+            </div>
+
+            {/* Section Title */}
+            <div className="mb-4 lg:mb-6">
+              <h2 className="text-lg lg:text-2xl font-bold text-foreground">
+                {activeTab === "domestic" ? "국내 매장" : `해외 매장 (${internationalStores.length}개)`}
+              </h2>
+              <p className="text-xs lg:text-sm text-muted-foreground mt-1">
+                {activeTab === "domestic" ? "한국 주요 쇼핑몰에서 캐시백을 받으세요" : "글로벌 브랜드에서 최대 200% 캐시백"}
+              </p>
+            </div>
+
+            {/* Tabs - Minimal Style */}
             <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-              <TabsList className="grid w-full max-w-md grid-cols-2 mb-6">
-                <TabsTrigger value="domestic" className="flex items-center gap-2" data-testid="tab-domestic">
-                  <MapPin className="h-4 w-4" />
-                  <span>국내</span>
-                </TabsTrigger>
-                <TabsTrigger value="international" className="flex items-center gap-2" data-testid="tab-international">
-                  <Globe className="h-4 w-4" />
-                  <span>해외</span>
-                </TabsTrigger>
+              <TabsList className="hidden">
+                <TabsTrigger value="domestic">국내</TabsTrigger>
+                <TabsTrigger value="international">해외</TabsTrigger>
               </TabsList>
 
+              {/* Store List - Mobile Optimized */}
               <TabsContent value="domestic" className="mt-0">
-                <div className="mb-4">
-                  <h3 className="text-lg font-semibold text-foreground mb-2">국내 매장</h3>
-                  <p className="text-sm text-muted-foreground">한국 주요 쇼핑몰에서 캐시백을 받으세요</p>
+                <div className="space-y-2 lg:space-y-3">
+                  {filteredDomesticStores.map((store) => (
+                    <button
+                      key={store.id}
+                      onClick={() => handleStoreClick(store)}
+                      className="w-full flex items-center gap-3 lg:gap-4 p-3 lg:p-4 bg-background hover:bg-muted/50 dark:hover:bg-muted/30 rounded-xl transition-colors text-left border border-border/50"
+                      data-testid={`button-store-${store.id}`}
+                    >
+                      <div className="w-10 h-10 lg:w-12 lg:h-12 bg-gradient-to-br from-primary to-blue-600 rounded-xl flex items-center justify-center shadow-sm flex-shrink-0">
+                        <span className="text-white font-bold text-sm lg:text-base">{store.logo}</span>
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="font-semibold text-foreground text-sm lg:text-base truncate">{store.name}</div>
+                      </div>
+                    </button>
+                  ))}
                 </div>
-                {renderStoreList(filteredDomesticStores)}
               </TabsContent>
 
               <TabsContent value="international" className="mt-0">
-                <div className="mb-4">
-                  <h3 className="text-lg font-semibold text-foreground mb-2">해외 매장 ({internationalStores.length}개)</h3>
-                  <p className="text-sm text-muted-foreground">글로벌 브랜드에서 최대 200% 캐시백</p>
+                <div className="space-y-2 lg:space-y-3">
+                  {filteredInternationalStores.map((store) => (
+                    <button
+                      key={store.id}
+                      onClick={() => handleStoreClick(store)}
+                      className="w-full flex items-center gap-3 lg:gap-4 p-3 lg:p-4 bg-background hover:bg-muted/50 dark:hover:bg-muted/30 rounded-xl transition-colors text-left border border-border/50"
+                      data-testid={`button-store-${store.id}`}
+                    >
+                      <div className="w-10 h-10 lg:w-12 lg:h-12 bg-gradient-to-br from-primary to-purple-600 rounded-xl flex items-center justify-center shadow-sm flex-shrink-0">
+                        <span className="text-white font-bold text-sm lg:text-base">{store.logo}</span>
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="font-semibold text-foreground text-sm lg:text-base truncate">{store.name}</div>
+                      </div>
+                    </button>
+                  ))}
                 </div>
-                {renderStoreList(filteredInternationalStores)}
               </TabsContent>
             </Tabs>
+
+            {/* Tab Switcher at Bottom - Mobile Style */}
+            <div className="mt-6 lg:mt-8 flex gap-2 justify-center">
+              <Button
+                variant={activeTab === "domestic" ? "default" : "outline"}
+                size="sm"
+                onClick={() => setActiveTab("domestic")}
+                className="rounded-full px-6"
+                data-testid="tab-domestic"
+              >
+                <MapPin className="h-4 w-4 mr-2" />
+                국내
+              </Button>
+              <Button
+                variant={activeTab === "international" ? "default" : "outline"}
+                size="sm"
+                onClick={() => setActiveTab("international")}
+                className="rounded-full px-6"
+                data-testid="tab-international"
+              >
+                <Globe className="h-4 w-4 mr-2" />
+                해외
+              </Button>
+            </div>
           </div>
         </div>
-
       </div>
 
       <Footer />
