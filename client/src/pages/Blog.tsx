@@ -112,7 +112,7 @@ export default function Blog() {
                 <div className="md:w-1/2">
                   <CardContent className="p-8">
                     <div className="flex items-center gap-4 mb-4">
-                      <Badge className="bg-primary/20 text-primary">
+                      <Badge className="bg-primary/20 text-primary dark:bg-primary/30 dark:text-primary-foreground">
                         {featuredPost.category}
                       </Badge>
                       <div className="flex items-center text-sm text-muted-foreground">
@@ -168,7 +168,7 @@ export default function Blog() {
                 
                 <CardContent className="p-6">
                   <div className="flex items-center gap-2 mb-3">
-                    <Badge variant="outline" className="text-xs">
+                    <Badge className="text-xs bg-primary/20 text-primary dark:bg-primary/30 dark:text-primary-foreground">
                       {post.category}
                     </Badge>
                     <div className="flex items-center text-xs text-muted-foreground">
@@ -206,8 +206,8 @@ export default function Blog() {
         </section>
 
         {/* Newsletter Signup */}
-        <section className="mt-16 bg-gradient-to-r from-primary/10 to-blue-600/10 rounded-2xl p-8 text-center">
-          <h3 className="text-2xl font-bold mb-4">
+        <section className="mt-16 bg-gradient-to-r from-primary/10 to-blue-600/10 dark:from-primary/20 dark:to-blue-600/20 rounded-2xl p-8 text-center">
+          <h3 className="text-2xl font-bold mb-4 text-foreground">
             {t('blog.newsletter.title', '뉴스레터 구독')}
           </h3>
           <p className="text-muted-foreground mb-6 max-w-md mx-auto">
@@ -217,7 +217,7 @@ export default function Blog() {
             <input 
               type="email" 
               placeholder={t('blog.newsletter.placeholder', '이메일 주소')}
-              className="flex-1 px-4 py-2 rounded-lg border border-border bg-background"
+              className="flex-1 px-4 py-2 rounded-lg border border-border bg-background text-foreground"
             />
             <Button>
               {t('blog.newsletter.subscribe', '구독')}
