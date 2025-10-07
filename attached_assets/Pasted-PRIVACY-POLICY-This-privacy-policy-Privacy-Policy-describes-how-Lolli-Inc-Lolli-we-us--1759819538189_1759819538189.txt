@@ -1,0 +1,157 @@
+PRIVACY POLICY
+This privacy policy (“Privacy Policy”) describes how Lolli, Inc. (“Lolli,” “we,” “us,” or “our”), the owner and operator of the lolli.com business collects, uses, shares, and protects information in connection with the our websites, mobile websites, mobile applications, browser applications, and any related services that refer or link to this Privacy Policy (“Services”).
+
+Please read this policy carefully to understand our policies and practices regarding your information. If you do not agree with our policies and practices, you can choose not to use our Services. By accessing or using our Services, you agree to this Privacy Policy and the Terms and Conditions available at https://www.lolli.com/terms-and-conditions, which may be referenced herein. This Privacy Policy may change from time-to-time. Your continued use of our Services after we make changes is deemed acceptance of those changes, so please check this Privacy Policy periodically for updates.
+
+1. Collection of Information
+a. How We Collect Information From You
+
+We collect, process and use information about you depending on your actions:
+
+From Our Site or Mobile App
+
+Register for our Services or sign in to an existing account
+Visit our website(s)
+Access or interact with our Services through our application(s)
+Connect to our Services using third-party accounts, such as your email, social media, or payment account(s)
+Contact us for support
+Participate in the Program (as defined in the Terms and Conditions)
+From Our Browser Extension
+
+Display your profile
+Browse the web
+Participate in the Program Further, we and our service providers automatically collect certain information about you through:
+Interaction with our Services
+Cookies and other verification technology
+Monitoring and analyzing trends, usage, and activities
+Third parties including third-party data brokers, resellers, advertising networks, data analytics providers or other similar providers when you connect to a third-party service or Program Partner site or when information is shared by Program Partners with whom you have also interacted
+b. Types of Information We May Collect
+
+We collect the following types of information:
+
+Information you provide us including Personal Information. “Personal Information” means information that can be used to identify you (whether alone or in combination) including identifiers you provide us directly, such as your first and last name, email address, phone number, cryptocurrency account identifier or address, birthdate (optionally collected for personalization).
+Identifiers and technical usage information collected through your use of the Services or related to your interaction with our Services or Lolli Properties (as defined in the Terms and Conditions), such as unique online or device identifiers like a SatsTag, IP addresses, device or session IDs, and information regarding the operating system, system configuration, network and connected hardware (e.g., computer or mobile device).
+Commercial usage information about you or your device, such as the records and nature of products or services purchased from one of our Program Partners or types of Qualifying Activities (as defined in the Terms and Conditions) completed which were provided by one of our Program Partners, types of merchants, goods, services and activities considered or searched by you, and accrued Rewards (as defined in the Terms and Conditions).
+Usage and device information like click-stream data, the page-by-page paths you take as you browse through our Services, the page you visited before coming to our website, your URL to determine if you are on a Program Partner site and your browsing and search history.
+Financial/Bank account information for connected accounts through the Card-Linked Offer Program (as defined in the Terms and Conditions).
+Credit/Debit Card transaction data including account types, transaction categories, applicable merchants and data to qualify and calculate your Rewards. Note we may temporarily have access to, but neither process nor retain transaction data that is not relevant to issuing a Reward, such as data regarding a mortgage, loan, or retirement account.
+Geolocation data in connection with your use of the Services and for processing and verifying transactions while using the Services or detecting duplicate transactions across different accounts, so long as you opt-in to sharing of such information.
+2. Use of Information We Collect
+We may use your Personal Information and technical information in the following ways:
+
+a. Provide Our Services and Manage Your Account
+
+If you provide us Personal Information or technical information, we may use it to:
+
+Process your registration of our account, including verifying whether your email address is active and valid and enroll you into our Program (as defined in the Terms and Conditions)
+Manage your account and interaction preferences, including tracking your favorite Program Partners (as defined in the Terms and Conditions), your transaction history and earned Rewards
+Facilitate and manage your interactions with Program Partners’ Offers (as defined in the Terms and Conditions) or track your completion of Qualifying Activities
+Deliver you Rewards and identify opportunities for Offers, Qualifying Activities and Rewards
+Send you technical notices, updates, security alerts, and administrative messages
+Reply and address your questions, comments and requests
+Comply with legal and regulatory provisions in force and with the competent judicial authorities in each geographical jurisdiction we operate
+Use your information to assess risk and prevent fraud
+b. Personalize Our Services and Provide You with Marketing Information
+
+We may use information we collect about you to create a profile of your preferences to personalize and tailor our Services and content to interest you. For example, we may use your most frequently visited Program Partners or your Qualifying Activity history to display offers for similar Program Partners, Offers or Qualifying Activities or to promote special offers which are part of our Services. Our service providers, our Program Partners or we may send you newsletters, rewards, discounts, promotion codes, marketing material, events Offers and general information about the Service and personalized content. We may also use your information to advertise to you online, including targeting advertising to you on our website and other websites. You can learn more about the use of your Personal Information for targeted online advertising in Section 4.
+
+c. Improve our Services
+
+We also may use your information to improve our services, including to:
+
+Manage our content and improve our users’ experience and use of Lolli Properties; count and review the number of users of Lolli Properties and their usage patterns
+Track key performance indicators such as pages accessed, frequency of access, conversions (the number of users who click on our advertisements and then make a product purchase) and other statistical information related to Lolli Properties and the performance of our e-mail messages (for example, recording the popularity of certain content and verifying system and server integrity)
+Identify the portion of users who access Lolli Properties via different web browsers or mobile operating systems
+Recognize if a user is a return user of the Lolli Properties
+Store information about a user’s visits
+Remember a user’s preferences
+Performing research and development activities (for example, conducting data analyses to develop new or improve existing products and services; perform quality control activities)
+Improve and for similar purposes in connection with monitoring, operating, maintaining and improving, the Lolli Properties
+d. Administer Contests, Sweepstakes, and Promotions
+
+Occasionally, we may invite you to enter various contests, sweepstakes, questionnaires, surveys or promotions. If you participate in a contest or promotion, your Personal Information may be used to administer the contest, such as to determine your eligibility for the contest or to award a prize, which may be separate from or part of a Reward.
+
+e. Administer Referral Programs
+
+We may offer features which allow you to inform an individual about our Services. If you use our referral features, we will ask you for your referral’s email address to send them an electronic communication inviting them to join our Services. We store this information to send this email and track the success of our referral program. If you participate in our referral programs, you represent and warrant you have a personal relationship with your referral and that you may share their information with us to send this communication to invite them to join the Services.
+
+f. Aggregated or De-Identified Data We may convert or combine some Personal Information of users into de-identified or aggregated data that does not disclose any of the Personal Information of any individual user. We may use and disclose to third parties any such de-identified or aggregated data (including but not limited to traffic and usage data that does not identify you personally) for any lawful purpose.
+
+g. Geo-Location Services
+
+We may utilize location services on your mobile device or browser to collect and use location data, including the real-time geographic location of your device. We may obtain the physical location of your device by using satellite, cell phone tower, WiFi, or other technologies or signals. The physical location is used to provide you with a variety of services such as personalized content and/or advertising. We may communicate with you based on your location, and when we do so, we do that through push notifications. We will collect precise real-time geolocation data only if you consent. You may opt out of using location services using your device’s functionality to do so, but this may degrade the features and functionality we can provide. Separate from precise geo-location options, Lolli Properties approximates your device location solely for fraud detection purposes.
+
+3. Disclosure of Information
+We may share the information we collect, including your Personal Information, with third parties under the following circumstances:
+
+a. Service Providers
+
+We may share your Personal Information with our service providers that perform various business operations on our behalf, under our instructions and in compliance with appropriate contractual, technical and organizational security measures to protect your data from unauthorized use, retention and disclosure. For example, we may partner with other companies to provide you support services, provide authentication services, process mail, prevent fraud on our Services, process transactions, administer promotions or referral programs, facilitate or confirm completion of Qualifying Activities, perform analytics, maintain the accuracy of our databases and administer your Rewards. We may also share or facilitate sharing of your Personal Information with our service providers who provide third party services like the Card-Linked Offers through the Lolli Properties to facilitate your relationship with them in connection with our Services and the Program.
+
+b. Program Partners
+
+When you register for an account, participate in the Program, search for Offers or complete Qualifying Activities to earn Rewards, you direct us to provide information to our Program Partners who enable and provide such Offers and Qualifying Activities. For example, we may share information (like a unique identifier connected to your account or a particular Offer) in order for the Program Partner to connect your activation of an Offer and completion of the Qualifying Activity with your account. In addition, by participating in the Program or engaging in a Qualifying Activity, you are using the Program to intentionally interact with our Program Partners and such Program Partners can engage with you by sending you emails or collecting or using your Personal Information in accordance with their own privacy policies. The value you receive in participating in our Program and any accrued Rewards is calculated by and depends on the nature of your interaction with our Program Partners to complete Qualifying Activities. Your interaction with Program Partners is necessary to complete Qualifying Activities to earn Rewards through the Program. If you no longer want to share your Personal Information with all our Program Partners, please stop using the Services and delete your account.
+
+c. Protection of Rights and Other Legal Purposes
+
+We may share the information we collect, including Personal Information, to the extent permitted by applicable law, (i) in response to subpoenas or other legal process or if in our good faith opinion such disclosure is required or permitted by law; (ii) at the request of governmental authorities conducting an investigation; (iii) to defend our terms and conditions or other policies applicable to our Services; (iv) to protect the rights, property, life, health, security and safety of us or any third party; and (v) to enforce or apply any legal agreements between you and us.
+
+d. Affiliated Companies; Business Transfers
+
+We may disclose Personal Information to our subsidiaries and affiliates. We may share the information we collect, including Personal Information, with any third party in connection with, or during negotiations of, any proposed or actual merger, purchase, sale (including a liquidation, realization, foreclosure, or repossession), or any other type of acquisition of all or any portion of our assets, conveyance or transfer of all or a portion of our business to another company.
+
+e. Other Disclosures
+
+We may share your Personal Information with third parties and for reasons with your consent. If Lolli ceases operation, your Personal Information held by Lolli will be securely anonymized, destroyed or deleted.
+
+4. Advertising, Analytics, Tracking Technologies and Cookies
+a. Use of Google Analytics
+
+We use Google Analytics to track and analyze certain traffic and usage statistics regarding our customers’ use of our Services, such as number of visitors using our Services, how visitors are navigating to our Services, visitors’ general geographic region information, how long our visitors are visiting our Services, information about the equipment our visitors are using to access the Services, such as browser version and operating system and other demographic information, website visitors’ patterns and behaviors and segmentation of our audience. Google Analytics and Google Ads may use cookies, third party identifiers, tracking devices and may collect your IP address as part of this service. We use this traffic and usage information to learn, gauge and improve the effectiveness of our advertising efforts, marketing efforts and generally to the Services and allow our service providers to do the same. For example, to: (1) display targeted advertisements to individuals who viewed a product or service but did not purchase the product or service, (2) target visitors with certain ads in Google search results that have shown substantial success for similar consumers, (3) advertise our products and services across other websites you may visit, or (4) allow Google or other third-party vendors to show you ads on websites you visit after using Lolli Properties or clicking on an Offer or advertisement in one of our e-mails or on the Lolli Properties.
+
+Regarding our websites, we may use the following Google Analytics Advertising Features:
+Remarketing
+Google Analytics Demographics and Interest Reporting
+Google Ads (an integrated service with Google Analytics)
+Google Display Network Impression Reporting For more information, please review:
+Information about Google’s use of cookies: https://policies.google.com/technologies/cookies#types-of-cookies
+How Google uses information from sites or apps that use Google’s services: https://policies.google.com/technologies/partner-sites You can opt-out of our use of certain Google Analytics features by updating the Ad Settings in your browser (www.adssettings.google.com/authenticated) or mobile device (www.support.google.com/ads/answer/1660762#mob), by visiting the Network Advertising Initiative’s (NAI’s) Consumer Opt-Out page at http://optout.networkadvertising.org/, or by visiting Google’s available opt-outs over the web at https://tools.google.com/dlpage/gaoptout/ Because those opt-out and preference control pages are specific to the individual browser used to visit it, and because those pages are not operated by us, we are unable to perform the opt-outs on your behalf.
+b. Analytics, Targeting, Tracking
+
+We, and third parties with which we partner, may also use cookies, pixels, and other technologies to automatically collect information about your use of the Services, such as your click-stream data, IP address, web browser, pages viewed, time spent on pages, hovers, links clicked, and conversion information. Data collected from a particular browser or device may be used with another computer or device linked to the browser or device on which such data was collected (also known as cross-linking). Some Program Partners we engage or other third-parties may also place their own cookies on your browser while you are using Services but you are on the Program Partner’s site. Note that this Privacy Policy covers only our use of cookies and does not include use of cookies by such third parties. Please also note that if you disable cookies, it will prevent your use of certain features or functions which are part of our Service. If you do not want your information to be collected pursuant to the terms of this Privacy Policy, you may delete your account according to the instructions in Section 6 and stop using the Services.
+
+5. How We Protect Your Personal Information
+We take reasonable measures to protect information about you from loss, theft, misuse and unauthorized access, disclosure, alteration, and destruction. We use a secure, encrypted connection (using a TLS protocol) on all pages where you access or transmit Personal Information. Although we use reasonable efforts to help protect your information, transmission via the Internet is not completely secure and we cannot guarantee the security of your information collected through our Services. Except as otherwise set forth under applicable law, we assume no liability or responsibility for disclosure of your information due to errors in transmission, unauthorized third-party access, or other causes beyond our control. We retain the information collected via our Services until such time as you choose to close your account. After that time, we may anonymize and aggregate the data and retain it for analytical purposes. We may also retain your information on backup media to comply with applicable law, to support financial audits, to resolve disputes, to maintain compliance efforts, and for other legitimate business reasons. User Personal Information obtained through the Service shall not be used in any way as a consumer report or as a factor in establishing a consumer’s eligibility for credit, insurance, employment, or other purposes governed by the Fair Credit Reporting Act 15 U.S.C. §1681 (“FCRA”).
+
+6. Your Choices
+a. Accessing and Correcting Your Information
+
+We encourage you to maintain the accuracy of the information you submit to us. You may provide account updates by logging into your account and updating your information in Settings. Your Personal Information does not represent an official record of your account with any relevant financial institution. You can permanently delete your Lolli account at any time. If you choose to permanently delete your Lolli account, you may contact us at privacy@lolli.com requesting Lolli delete all personally identifiable information associated with your account. Lolli will comply with any such request without undue delay, and to the extent such request does not interfere with Lolli’s requirement to comply with its own legal obligations. Your Personal Information will be deleted within a reasonable amount of time within Lolli’s discretion, but no longer than ninety (90) days. Upon account deletion, Lolli will retain transaction data for financial and auditing purposes. Lolli will also retain a security and risk profile. In both instances, your Personal Information will not be included with such data. You may request Lolli delete your Personal Information transferred to a third party; however, Lolli may not be able to compel deletion in such cases, and additional delays may be incurred. When Lolli cannot compel the deletion of your Personal Information held by third parties, at your request, Lolli can provide a list of third-party entities with which Lolli has shared your Personal Information so you may independently request your information stored with such third party entities be deleted.
+
+b. Communications Preferences
+
+Email Marketing. We may send you periodic electronic communications and direct mailings when you sign up for an account. You can opt out of receiving promotional communications from us at any time by following the instructions in those communications to unsubscribe or stop them, modifying the settings of your account, or contacting us through the Services. Even if you opt out of receiving promotional communications, we may continue to send you non-promotional emails and other types of communications, as permitted by law, such as service emails relating to our ongoing business relationship. Service emails contain service-related announcements that affect your account, such as product order confirmations, activity status or completion, reward or payment updates, and responses to your comments and feedback submitted to us.
+
+Mobile Application Notifications. When using our mobile application, your preferences for receiving push notifications and other mobile alerts can be configured in the settings of your mobile device.
+
+SMS Messaging. If you elect to provide us a mobile number and consent to receive certain messaging, we may use SMS messaging to contact you when you make account updates, to provide you updates on your customer support tickets, and for account recovery purposes. You may opt out of such messages by removing your mobile number in your account preferences or replying STOP to any incoming messages.
+
+Mobile App/Browser Extension. You can prospectively stop all collection of information by our mobile application and/or browser extension by uninstalling our mobile application and/or browser extension. Because the browser extension and mobile application permit data about your online behavior on that device or browser to be collected when installed, even without interaction, they must be uninstalled to withdraw your consent to this data collection. Sometimes, you can opt out of certain data collection like geolocation data by updating your Settings within the browser extension or your mobile device settings.
+
+c. Rights Applicable to Certain Users
+
+California Residents. The California Civil Code permits California residents with whom we have an established business relationship to request that we provide a list of certain categories of Personal Information that we have disclosed to third parties for their direct marketing purposes during the preceding calendar year. To make such a request, please send an e-mail to privacy@lolli.com. Please mention you are making a “California Shine the Light” inquiry.
+
+Children. Our Services are not intended for users under the age of 18, and no one under the age of 18 may provide any information to the Services. We do not knowingly collect personal information from children under the age of 18. If you are under the age of 18, do not use or provide any information to the Services, make any purchases through the Services, use any of the interactive or public comment features of the Services, or provide any information about yourself to us, including your name, phone number, email address or any screen name or username you may use. If you believe we might have any information from or about a child under age 18, please contact us at privacy@lolli.com.
+
+7. Third-Party Data
+The Services contain hyperlinks to websites of partners and retailers and other websites or locations we do not control and are operated and controlled by third parties (“Third-Party Websites”). You should carefully review any terms, conditions and policies of such Third-Party Website before visiting them or supplying them with any personal information. Our Privacy Policy does not apply to these Third-Party Websites and we make no representations regarding the policies or business practices of any such Third-Party Websites.
+
+8. Social Features
+Certain functionalities on the Services are specifically designed to permit interactions you initiate between the Services and third-party websites or services, including third-party social networks (“Social Features”). If you post information on a third-party platform that references our Services (e.g., by using a hashtag associated with us in a tweet or status update), your post may be published on our Services in accordance with the terms of the third-party website or service. The information collected and stored by the third parties remains subject to those third parties’ privacy policies.
+
+9. Changes to This Privacy Policy
+This Privacy Policy is current as of the effective date set forth above. We reserve the right to change this privacy policy from time to time consistent with applicable privacy laws and principles. If we make changes to this Privacy Policy we will notify you by revising the date at the top of this Privacy Policy, and in some cases, we may provide you with additional notice (such as adding a statement to the homepages of our Services or sending you an email notification).
+
+10. Contact Us
+If you have questions regarding this Privacy Policy, please contact us by email at privacy@lolli.com or by mail at 2920 Forestville Rd Ste 100 #3222, Raleigh, NC 27616, Attention: Lolli Legal.
