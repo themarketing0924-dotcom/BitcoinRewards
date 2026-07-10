@@ -1,0 +1,1 @@
+- [Local email/password auth alongside Replit Auth](local-auth-session-compat.md) — session shape must match OIDC claims format for isAuthenticated middleware to work with both flows.

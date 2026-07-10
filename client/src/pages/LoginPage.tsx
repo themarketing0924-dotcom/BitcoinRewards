@@ -34,6 +34,13 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [rememberMe, setRememberMe] = useState(false);
   const [currentLang, setCurrentLang] = useState("en");
+  const [authError, setAuthError] = useState("");
+  const [authLoading, setAuthLoading] = useState(false);
+  const [showEmailSignup, setShowEmailSignup] = useState(false);
+  const [signupName, setSignupName] = useState("");
+  const [signupEmail, setSignupEmail] = useState("");
+  const [signupPassword, setSignupPassword] = useState("");
+  const [signupPassword2, setSignupPassword2] = useState("");
 
   useEffect(() => {
     const lang = norm(qs.get("lang") || localStorage.getItem("lang") || navigator.language || "en");
@@ -280,30 +287,74 @@ export default function LoginPage() {
   const content = getBrandingContent();
 
   const handleLogin = async () => {
+    setAuthError("");
+    if (!email.trim() || !password) {
+      setAuthError(currentLang === "ko" ? "이메일과 비밀번호를 입력해주세요." : "Please enter your email and password.");
+      return;
+    }
+    setAuthLoading(true);
     try {
-      // Try demo login first for easier testing
-      const response = await fetch('/api/demo-login', {
+      const response = await fetch('/api/login-local', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        credentials: 'include'
+        credentials: 'include',
+        body: JSON.stringify({ email: email.trim(), password }),
       });
-      
+
+      const data = await response.json().catch(() => ({}));
+
       if (response.ok) {
-        const data = await response.json();
         window.location.href = data.redirectTo || '/dashboard';
       } else {
-        // Fallback to Replit Auth if demo login fails
-        window.location.href = '/api/login';
+        setAuthError(data.message || (currentLang === "ko" ? "로그인에 실패했습니다." : "Login failed."));
       }
     } catch (error) {
-      // Fallback to Replit Auth on any error
-      window.location.href = '/api/login';
+      setAuthError(currentLang === "ko" ? "로그인 중 오류가 발생했습니다." : "An error occurred while logging in.");
+    } finally {
+      setAuthLoading(false);
     }
   };
-  
-  const handleSignUp = () => {
-    // Redirect to signup which uses the same Replit Auth
-    window.location.href = '/api/login';
+
+  const handleEmailSignup = async () => {
+    setAuthError("");
+    if (!signupName.trim()) {
+      setAuthError(currentLang === "ko" ? "이름을 입력하세요." : "Please enter your name.");
+      return;
+    }
+    if (!/\S+@\S+\.\S+/.test(signupEmail)) {
+      setAuthError(currentLang === "ko" ? "올바른 이메일 형식이 아닙니다." : "Invalid email format.");
+      return;
+    }
+    if (signupPassword.length < 8) {
+      setAuthError(currentLang === "ko" ? "비밀번호는 8자 이상이어야 합니다." : "Password must be at least 8 characters.");
+      return;
+    }
+    if (signupPassword !== signupPassword2) {
+      setAuthError(currentLang === "ko" ? "비밀번호가 일치하지 않습니다." : "Passwords do not match.");
+      return;
+    }
+
+    setAuthLoading(true);
+    try {
+      const response = await fetch('/api/signup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ name: signupName.trim(), email: signupEmail.trim(), password: signupPassword }),
+      });
+
+      const data = await response.json().catch(() => ({}));
+
+      if (response.ok) {
+        window.location.href = data.redirectTo || '/dashboard';
+      } else {
+        setAuthError(data.message || (currentLang === "ko" ? "회원가입에 실패했습니다." : "Signup failed."));
+      }
+    } catch (error) {
+      setAuthError(currentLang === "ko" ? "회원가입 중 오류가 발생했습니다." : "An error occurred during signup.");
+    } finally {
+      setAuthLoading(false);
+    }
   };
   
   const social = (p:"kakao"|"naver"|"google"|"apple"|"facebook") => { 
@@ -376,6 +427,12 @@ export default function LoginPage() {
                   <h2 className="text-3xl font-bold text-foreground">{content.brand}</h2>
                 </div>
 
+                {authError && activeTab === 'signin' && (
+                  <div className="p-3 rounded-md bg-destructive/10 text-destructive text-sm text-center" data-testid="text-auth-error">
+                    {authError}
+                  </div>
+                )}
+
                 <div className="space-y-4">
                   <Input
                     type="email"
@@ -395,8 +452,8 @@ export default function LoginPage() {
                   />
                 </div>
 
-                <Button onClick={handleLogin} className="w-full h-12 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold rounded-md" data-testid="button-login">
-                  {content.loginButton}
+                <Button onClick={handleLogin} disabled={authLoading} className="w-full h-12 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold rounded-md" data-testid="button-login">
+                  {authLoading ? '...' : content.loginButton}
                 </Button>
 
                 <div className="flex items-center justify-between text-sm">
@@ -446,45 +503,101 @@ export default function LoginPage() {
                   <p className="text-lg text-muted-foreground font-medium">{content.subtitle}</p>
                 </div>
 
-                <div className="space-y-4">
-                  <Button 
-                    onClick={()=>social('kakao')} 
-                    className="w-full h-12 bg-[#FEE500] hover:bg-[#F5D800] text-black font-semibold flex items-center justify-center gap-2 rounded-md transition-colors"
-                    data-testid="social-kakao-signup"
-                  >
-                    <span className="text-lg">💬</span>
-                    {content.kakaoStart}
-                  </Button>
+                {authError && activeTab === 'signup' && (
+                  <div className="p-3 rounded-md bg-destructive/10 text-destructive text-sm text-center" data-testid="text-signup-error">
+                    {authError}
+                  </div>
+                )}
 
-                  <Button 
-                    onClick={()=>social('naver')} 
-                    className="w-full h-12 bg-[#03C75A] hover:bg-[#02B74C] text-white font-semibold flex items-center justify-center gap-2 rounded-md transition-colors"
-                    data-testid="social-naver-signup"
-                  >
-                    <span className="font-bold">N</span>
-                    {content.naverStart}
-                  </Button>
+                {!showEmailSignup ? (
+                  <>
+                    <div className="space-y-4">
+                      <Button 
+                        onClick={()=>social('kakao')} 
+                        className="w-full h-12 bg-[#FEE500] hover:bg-[#F5D800] text-black font-semibold flex items-center justify-center gap-2 rounded-md transition-colors"
+                        data-testid="social-kakao-signup"
+                      >
+                        <span className="text-lg">💬</span>
+                        {content.kakaoStart}
+                      </Button>
 
-                  <Button 
-                    onClick={() => setActiveTab('signin')} 
-                    className="w-full h-12 bg-background hover:bg-secondary text-foreground font-medium border border-border rounded-md transition-colors"
-                    data-testid="email-signup"
-                  >
-                    {content.emailStart}
-                  </Button>
-                </div>
+                      <Button 
+                        onClick={()=>social('naver')} 
+                        className="w-full h-12 bg-[#03C75A] hover:bg-[#02B74C] text-white font-semibold flex items-center justify-center gap-2 rounded-md transition-colors"
+                        data-testid="social-naver-signup"
+                      >
+                        <span className="font-bold">N</span>
+                        {content.naverStart}
+                      </Button>
 
-                <div className="flex items-center justify-center gap-4 pt-2">
-                  <button onClick={()=>social('google')} className="w-12 h-12 rounded-full bg-secondary hover:bg-secondary/80 flex items-center justify-center border border-border transition-colors" data-testid="social-google-signup">
-                    <span className="text-foreground font-semibold">G</span>
-                  </button>
-                  <button onClick={()=>social('apple')} className="w-12 h-12 rounded-full bg-black hover:bg-gray-800 flex items-center justify-center transition-colors" data-testid="social-apple-signup">
-                    <span className="text-white">🍎</span>
-                  </button>
-                  <button onClick={()=>social('facebook')} className="w-12 h-12 rounded-full bg-[#1877F2] hover:bg-[#166FE5] flex items-center justify-center transition-colors" data-testid="social-facebook-signup">
-                    <span className="text-white font-semibold">f</span>
-                  </button>
-                </div>
+                      <Button 
+                        onClick={() => { setAuthError(""); setShowEmailSignup(true); }} 
+                        className="w-full h-12 bg-background hover:bg-secondary text-foreground font-medium border border-border rounded-md transition-colors"
+                        data-testid="email-signup"
+                      >
+                        {content.emailStart}
+                      </Button>
+                    </div>
+
+                    <div className="flex items-center justify-center gap-4 pt-2">
+                      <button onClick={()=>social('google')} className="w-12 h-12 rounded-full bg-secondary hover:bg-secondary/80 flex items-center justify-center border border-border transition-colors" data-testid="social-google-signup">
+                        <span className="text-foreground font-semibold">G</span>
+                      </button>
+                      <button onClick={()=>social('apple')} className="w-12 h-12 rounded-full bg-black hover:bg-gray-800 flex items-center justify-center transition-colors" data-testid="social-apple-signup">
+                        <span className="text-white">🍎</span>
+                      </button>
+                      <button onClick={()=>social('facebook')} className="w-12 h-12 rounded-full bg-[#1877F2] hover:bg-[#166FE5] flex items-center justify-center transition-colors" data-testid="social-facebook-signup">
+                        <span className="text-white font-semibold">f</span>
+                      </button>
+                    </div>
+                  </>
+                ) : (
+                  <div className="space-y-4">
+                    <Input
+                      type="text"
+                      placeholder={currentLang === "ko" ? "이름" : "Full name"}
+                      value={signupName}
+                      onChange={(e)=>setSignupName(e.target.value)}
+                      className="h-12 bg-background text-foreground placeholder:text-muted-foreground border-input focus:border-ring focus:ring-0 rounded-md"
+                      data-testid="input-signup-name"
+                    />
+                    <Input
+                      type="email"
+                      placeholder={content.emailPlaceholder}
+                      value={signupEmail}
+                      onChange={(e)=>setSignupEmail(e.target.value)}
+                      className="h-12 bg-background text-foreground placeholder:text-muted-foreground border-input focus:border-ring focus:ring-0 rounded-md"
+                      data-testid="input-signup-email"
+                    />
+                    <Input
+                      type="password"
+                      placeholder={content.passwordPlaceholder}
+                      value={signupPassword}
+                      onChange={(e)=>setSignupPassword(e.target.value)}
+                      className="h-12 bg-background text-foreground placeholder:text-muted-foreground border-input focus:border-ring focus:ring-0 rounded-md"
+                      data-testid="input-signup-password"
+                    />
+                    <Input
+                      type="password"
+                      placeholder={currentLang === "ko" ? "비밀번호 확인" : "Confirm password"}
+                      value={signupPassword2}
+                      onChange={(e)=>setSignupPassword2(e.target.value)}
+                      className="h-12 bg-background text-foreground placeholder:text-muted-foreground border-input focus:border-ring focus:ring-0 rounded-md"
+                      data-testid="input-signup-password2"
+                    />
+                    <Button onClick={handleEmailSignup} disabled={authLoading} className="w-full h-12 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold rounded-md" data-testid="button-submit-signup">
+                      {authLoading ? '...' : content.signUp}
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      onClick={() => { setAuthError(""); setShowEmailSignup(false); }}
+                      className="w-full h-10 text-muted-foreground"
+                      data-testid="button-back-signup"
+                    >
+                      {currentLang === "ko" ? "뒤로" : "Back"}
+                    </Button>
+                  </div>
+                )}
 
                 <div className="text-center text-sm text-muted-foreground pt-4">
                   {content.alreadyMember} <button onClick={() => setActiveTab('signin')} className="text-primary hover:text-primary/80 font-medium" data-testid="link-signin">{content.signIn}</button>

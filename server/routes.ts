@@ -3,7 +3,9 @@ import type { Express, Request, Response } from "express";
 import { createServer, type Server } from "http";
 import path from "path";
 import { fileURLToPath } from "url";
+import bcrypt from "bcryptjs";
 import { isAuthenticated } from "./replitAuth";
+import { storage } from "./storage";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -63,6 +65,101 @@ export async function registerRoutes(app: Express): Promise<Server> {
       profileImageUrl: user.claims?.profile_image_url,
       isAuthenticated: true
     });
+  });
+
+  // Email/password signup
+  app.post("/api/signup", async (req: Request, res: Response) => {
+    try {
+      const { name, email, password } = req.body || {};
+      if (!email || typeof email !== "string" || !/\S+@\S+\.\S+/.test(email)) {
+        return res.status(400).json({ message: "유효한 이메일을 입력해주세요." });
+      }
+      if (!password || typeof password !== "string" || password.length < 8) {
+        return res.status(400).json({ message: "비밀번호는 8자 이상이어야 합니다." });
+      }
+
+      const existing = await storage.getUserByEmail(email.trim().toLowerCase());
+      if (existing) {
+        return res.status(409).json({ message: "이미 가입된 이메일입니다." });
+      }
+
+      const hashed = await bcrypt.hash(password, 10);
+      const [firstName, ...rest] = (name || "").trim().split(" ");
+      const lastName = rest.join(" ");
+
+      const user = await storage.createLocalUser({
+        email: email.trim().toLowerCase(),
+        password: hashed,
+        firstName: firstName || undefined,
+        lastName: lastName || undefined,
+      });
+
+      const sessionUser = {
+        claims: {
+          sub: user.id,
+          email: user.email,
+          first_name: user.firstName,
+          last_name: user.lastName,
+          profile_image_url: user.profileImageUrl,
+        },
+        access_token: "local-session",
+        expires_at: Math.floor(Date.now() / 1000) + 7 * 24 * 60 * 60,
+      };
+
+      req.login(sessionUser, (err) => {
+        if (err) {
+          console.error("Signup login error:", err);
+          return res.status(500).json({ message: "회원가입은 완료됐지만 로그인에 실패했습니다." });
+        }
+        res.json({ success: true, redirectTo: "/dashboard" });
+      });
+    } catch (error) {
+      console.error("Signup error:", error);
+      res.status(500).json({ message: "회원가입 처리 중 오류가 발생했습니다." });
+    }
+  });
+
+  // Email/password login
+  app.post("/api/login-local", async (req: Request, res: Response) => {
+    try {
+      const { email, password } = req.body || {};
+      if (!email || !password) {
+        return res.status(400).json({ message: "이메일과 비밀번호를 입력해주세요." });
+      }
+
+      const user = await storage.getUserByEmail(email.trim().toLowerCase());
+      if (!user || !user.password) {
+        return res.status(401).json({ message: "이메일 또는 비밀번호가 올바르지 않습니다." });
+      }
+
+      const match = await bcrypt.compare(password, user.password);
+      if (!match) {
+        return res.status(401).json({ message: "이메일 또는 비밀번호가 올바르지 않습니다." });
+      }
+
+      const sessionUser = {
+        claims: {
+          sub: user.id,
+          email: user.email,
+          first_name: user.firstName,
+          last_name: user.lastName,
+          profile_image_url: user.profileImageUrl,
+        },
+        access_token: "local-session",
+        expires_at: Math.floor(Date.now() / 1000) + 7 * 24 * 60 * 60,
+      };
+
+      req.login(sessionUser, (err) => {
+        if (err) {
+          console.error("Login error:", err);
+          return res.status(500).json({ message: "로그인 처리 중 오류가 발생했습니다." });
+        }
+        res.json({ success: true, redirectTo: "/dashboard" });
+      });
+    } catch (error) {
+      console.error("Login error:", error);
+      res.status(500).json({ message: "로그인 처리 중 오류가 발생했습니다." });
+    }
   });
 
   // Demo login endpoint for testing (creates a session without full OAuth)
