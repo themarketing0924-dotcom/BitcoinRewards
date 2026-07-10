@@ -154,8 +154,11 @@ export default function Landing() {
               <div className="text-base md:text-lg text-background/60 font-medium">{t('stats.avgReward')}</div>
             </motion.div>
             <motion.div {...fadeUp} transition={{ ...fadeUp.transition, delay: 0.1 }}>
-              <div className="text-6xl md:text-7xl font-bold mb-3 counter-animate text-primary">
-                {t('stats.upTo')} {stats.maxReward}<span className="text-3xl md:text-4xl align-top">%</span>
+              <div className="mb-3 counter-animate text-primary flex items-baseline justify-center gap-1">
+                <span className="text-2xl md:text-3xl font-semibold">{t('stats.upTo')}</span>
+                <span className="text-6xl md:text-7xl font-bold">
+                  {stats.maxReward}<span className="text-3xl md:text-4xl align-top">%</span>
+                </span>
               </div>
               <div className="text-base md:text-lg text-background/60 font-medium">{t('stats.maxReward')}</div>
             </motion.div>
