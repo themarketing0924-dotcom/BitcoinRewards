@@ -69,7 +69,7 @@ export function Header() {
             </div>
 
             {isAuthenticated ? (
-              <div className="flex items-center space-x-3">
+              <div className="hidden md:flex items-center space-x-3">
                 <img
                   src={(user as any)?.profileImageUrl || '/api/placeholder/32/32'}
                   alt="user"
@@ -80,7 +80,7 @@ export function Header() {
                 </Button>
               </div>
             ) : (
-              <div className="flex items-center space-x-2">
+              <div className="hidden md:flex items-center space-x-2">
                 <a href={loginUrl} className="px-3 py-2 text-sm text-muted-foreground hover:text-foreground">
                   {t('auth.login','로그인')}
                 </a>
@@ -112,10 +112,33 @@ export function Header() {
                 <LanguageSelector />
               </div>
 
-              {!isAuthenticated && (
-                <div className="flex gap-2 pt-2">
-                  <a href={loginUrl} className="flex-1 text-center px-3 py-2 rounded-md border">{t('auth.login','로그인')}</a>
-                  <a href={signupUrl} className="flex-1 text-center px-3 py-2 rounded-md bg-primary text-primary-foreground">{t('auth.signup','가입하기')}</a>
+              {isAuthenticated ? (
+                <div className="flex items-center justify-between px-2 py-3 mt-2 border-t border-border">
+                  <div className="flex items-center gap-3">
+                    <img
+                      src={(user as any)?.profileImageUrl || '/api/placeholder/32/32'}
+                      alt="user"
+                      className="w-8 h-8 rounded-full object-cover"
+                    />
+                    <span className="text-sm text-foreground font-medium">
+                      {(user as any)?.firstName || (user as any)?.email || t('auth.myAccount', '내 계정')}
+                    </span>
+                  </div>
+                  <button
+                    onClick={() => (window.location.href = '/api/logout')}
+                    className="text-sm text-muted-foreground hover:text-foreground"
+                  >
+                    {t('auth.logout','로그아웃')}
+                  </button>
+                </div>
+              ) : (
+                <div className="flex gap-3 pt-3 mt-1 border-t border-border">
+                  <a href={loginUrl} className="flex-1 text-center h-11 flex items-center justify-center rounded-full border border-border text-sm font-medium text-foreground hover:bg-secondary transition-colors">
+                    {t('auth.login','로그인')}
+                  </a>
+                  <a href={signupUrl} className="flex-1 text-center h-11 flex items-center justify-center rounded-full bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90 transition-opacity">
+                    {t('auth.signup','가입하기')}
+                  </a>
                 </div>
               )}
             </nav>
