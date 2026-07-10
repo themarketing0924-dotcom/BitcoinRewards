@@ -63,8 +63,10 @@ export function Header() {
           </nav>
 
           <div className="flex items-center space-x-4">
-            <ThemeToggle />
-            <LanguageSelector />
+            <div className="hidden md:flex items-center space-x-4">
+              <ThemeToggle />
+              <LanguageSelector />
+            </div>
 
             {isAuthenticated ? (
               <div className="flex items-center space-x-3">
@@ -100,6 +102,16 @@ export function Header() {
               <a href="/earn" className="px-2 py-2 text-muted-foreground hover:text-foreground block">{t('nav.earn','적립')}</a>
               <a href="/blog" className="px-2 py-2 text-muted-foreground hover:text-foreground block">{t('nav.blog','블로그')}</a>
               <a href="/help" className="px-2 py-2 text-muted-foreground hover:text-foreground block">{t('nav.help','도움말')}</a>
+
+              <div className="flex items-center justify-between px-2 py-2 border-t border-border mt-2 pt-4">
+                <span className="text-sm text-muted-foreground">{t('settings.theme','테마')}</span>
+                <ThemeToggle />
+              </div>
+              <div className="flex items-center justify-between px-2 py-2">
+                <span className="text-sm text-muted-foreground">{t('settings.language','언어')}</span>
+                <LanguageSelector />
+              </div>
+
               {!isAuthenticated && (
                 <div className="flex gap-2 pt-2">
                   <a href={loginUrl} className="flex-1 text-center px-3 py-2 rounded-md border">{t('auth.login','로그인')}</a>
