@@ -5,6 +5,7 @@ import { ThemeToggle } from './ThemeToggle';
 import { useAuth } from '@/hooks/useAuth';
 import { Menu, X } from 'lucide-react';
 import { useState } from 'react';
+import bitbackIcon from '@assets/bitback-icon-square.png';
 
 // 언어코드 정규화
 const norm = (raw?: string) => {
@@ -46,7 +47,10 @@ export function Header() {
     <header className="bg-background/95 backdrop-blur-sm border-b border-border sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
-          <a href="/" className="text-xl font-bold text-primary">BitBack</a>
+          <a href="/" className="flex items-center gap-2 text-xl font-bold text-primary">
+            <img src={bitbackIcon} alt="BitBack" className="h-8 w-8 rounded-lg" />
+            BitBack
+          </a>
 
           <nav className="hidden md:flex space-x-8">
             <a href="/earn" className="text-muted-foreground hover:text-foreground">{t('nav.earn','적립')}</a>
