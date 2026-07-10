@@ -33,7 +33,7 @@ export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [rememberMe, setRememberMe] = useState(false);
-  const [currentLang, setCurrentLang] = useState("en");
+  const [currentLang, setCurrentLang] = useState("ko");
   const [authError, setAuthError] = useState("");
   const [authLoading, setAuthLoading] = useState(false);
   const [showEmailSignup, setShowEmailSignup] = useState(false);
@@ -43,7 +43,7 @@ export default function LoginPage() {
   const [signupPassword2, setSignupPassword2] = useState("");
 
   useEffect(() => {
-    const lang = norm(qs.get("lang") || localStorage.getItem("lang") || navigator.language || "en");
+    const lang = norm(qs.get("lang") || localStorage.getItem("lang") || navigator.language || "ko");
     localStorage.setItem("lang", lang);
     i18n.changeLanguage(lang);
     setCurrentLang(lang);

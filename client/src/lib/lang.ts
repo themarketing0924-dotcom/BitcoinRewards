@@ -1,6 +1,6 @@
 // client/src/lib/lang.ts
 export const normalizeLang = (raw?: string) => {
-  const v = (raw || localStorage.getItem("lang") || navigator.language || "en").toLowerCase();
+  const v = (raw || localStorage.getItem("lang") || navigator.language || "ko").toLowerCase();
   if (v.startsWith("zh")) return "zh";
   if (v.startsWith("pt")) return "pt";
   if (v.startsWith("en")) return "en";
@@ -13,7 +13,7 @@ export const normalizeLang = (raw?: string) => {
   if (v.startsWith("ar")) return "ar";
   if (v.startsWith("it")) return "it";
   if (v.startsWith("nl")) return "nl";
-  return "en";
+  return "ko";
 };
 
 export const getLangFromUrl = () =>

@@ -20,7 +20,8 @@ const norm = (raw?: string) => {
   if (v.startsWith('ar')) return 'ar';
   if (v.startsWith('it')) return 'it';
   if (v.startsWith('nl')) return 'nl';
-  return 'en';
+  if (v.startsWith('en')) return 'en';
+  return 'ko';
 };
 
 // 현재 언어를 보존한 로그인/가입 URL 생성
@@ -29,7 +30,7 @@ const buildLoginUrl = (tab: 'signin' | 'signup') => {
   const fromQS = url.searchParams.get('lang') || '';
   const fromLS = localStorage.getItem('lang') || '';
   const guess = navigator.language || '';
-  const lang = norm(fromQS || fromLS || guess || 'en');
+  const lang = norm(fromQS || fromLS || guess || 'ko');
   return `/login?tab=${tab}&lang=${lang}`;
 };
 
