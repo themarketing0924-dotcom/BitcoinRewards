@@ -70,7 +70,11 @@
 
 @layer components {
   .gradient-text {
-    @apply bg-gradient-to-r from-primary to-blue-400 bg-clip-text text-transparent;
+    background: linear-gradient(90deg, #7dd3c0 0%, #60a5fa 45%, #a78bfa 75%, #f472b6 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-weight: 800;
   }
 
   .card-hover {

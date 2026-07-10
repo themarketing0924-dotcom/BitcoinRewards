@@ -89,11 +89,11 @@ export default function Landing() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-            className="text-5xl sm:text-6xl md:text-8xl font-bold tracking-tight leading-[1.05] text-balance"
+            className="text-5xl sm:text-6xl md:text-8xl font-extrabold tracking-tight leading-[1.05] text-balance"
           >
-            <span className="text-foreground">{t('hero.title.part1')}</span>
+            <span className="text-foreground font-extrabold">{t('hero.title.part1')}</span>
             <br />
-            <span className="gradient-text">{t('hero.title.part2')}</span>
+            <span className="gradient-text font-extrabold">{t('hero.title.part2')}</span>
           </motion.h1>
 
           <motion.p
